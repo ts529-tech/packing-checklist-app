@@ -1,0 +1,610 @@
+# Activity-based item recommendations
+# Family: contextual_activity
+# Priority: Medium (100-140)
+
+rules:
+  # ========================================================================
+  # HIKING & OUTDOOR ACTIVITIES
+  # ========================================================================
+  - id: "rule.activity.hiking.boots_required.v1"
+    family: "contextual_activity"
+    priority: 130
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+
+    description: "Hiking activity requires proper hiking boots"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "contains"
+          value: "hiking"
+        - field: "context.activities"
+          operator: "contains"
+          value: "trekking"
+
+    then:
+      emit_items:
+        - item_id: "ACT-HIKING-BOOTS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "hiking"]
+          reason: "Hiking activity - sturdy hiking boots essential for trails"
+
+        - item_id: "ACT-HIKING-PACK"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "hiking"]
+          reason: "Hiking activity - day pack for water and supplies"
+
+  - id: "rule.activity.outdoor.water_bottle.v1"
+    family: "contextual_activity"
+    priority: 125
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities", "outdoor_intensive"]
+
+    description: "Outdoor activities need reusable water bottle"
+
+    when:
+      any:
+        - field: "context.outdoor_intensive"
+          operator: "=="
+          value: true
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["hiking", "camping", "cycling", "running"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-WATER"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "outdoor"]
+          reason: "Outdoor activities - reusable water bottle essential for hydration"
+
+  # ========================================================================
+  # BEACH & WATER ACTIVITIES
+  # ========================================================================
+  - id: "rule.activity.beach.swimwear.v1"
+    family: "contextual_activity"
+    priority: 128
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "common_sense"
+      context_keys: ["activities"]
+
+    description: "Beach activities require swimwear"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["beach", "swimming", "pool"]
+
+    then:
+      emit_items:
+        - item_id: "CLO-SWIMWEAR"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "beach"]
+          reason: "Beach/swimming activity - swimwear needed"
+
+        - item_id: "CLO-SANDALS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "beach"]
+          reason: "Beach activity - sandals or flip-flops for sand and water"
+
+        - item_id: "PER-SUNSCREEN"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "beach", "sun_protection"]
+          reason: "Beach activity - sun protection essential"
+
+  - id: "rule.activity.snorkeling.gear.v1"
+    family: "contextual_activity"
+    priority: 120
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+
+    description: "Snorkeling activity may benefit from personal gear"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "contains"
+          value: "snorkeling"
+        - field: "context.activities"
+          operator: "contains"
+          value: "diving"
+
+    then:
+      emit_items:
+        - item_id: "ACT-SNORKEL"
+          criticality: "optional"
+          placement: "checked"
+          flags: ["activity", "water_sports"]
+          reason: "Snorkeling activity - personal gear more hygienic than rentals"
+
+  # ========================================================================
+  # BUSINESS & PROFESSIONAL
+  # ========================================================================
+  - id: "rule.activity.business.formal_attire.v1"
+    family: "contextual_activity"
+    priority: 135
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "professional_standards"
+      context_keys: ["purpose", "formal_events"]
+
+    description: "Business travel requires professional attire"
+
+    when:
+      any:
+        - field: "context.purpose"
+          operator: "in"
+          value: ["Business", "Work"]
+        - field: "context.formal_events"
+          operator: "=="
+          value: true
+
+    then:
+      emit_items:
+        - item_id: "CLO-DRESS-SHIRT"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["business", "formal"]
+          reason: "Business travel - professional dress shirt required"
+
+        - item_id: "CLO-DRESS-PANTS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["business", "formal"]
+          reason: "Business travel - professional dress pants required"
+
+        - item_id: "CLO-SHOES-DRESS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["business", "formal"]
+          reason: "Business travel - dress shoes for professional appearance"
+
+        - item_id: "CLO-JACKET"
+          criticality: "optional"
+          placement: "any"
+          flags: ["business", "formal"]
+          reason: "Business travel - blazer or jacket for formal meetings"
+
+  - id: "rule.activity.business.laptop_required.v1"
+    family: "contextual_activity"
+    priority: 140
+    confidence: 0.98
+    enabled: true
+
+    metadata:
+      generalization_class: "essential_equipment"
+      evidence_type: "professional_standards"
+      context_keys: ["purpose"]
+
+    description: "Business travel typically requires laptop"
+
+    when:
+      - field: "context.purpose"
+        operator: "in"
+        value: ["Business", "Work"]
+
+    then:
+      emit_items:
+        - item_id: "ELE-LAPTOP-DEVICE"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["business", "electronics", "laptop_essentials"]
+          reason: "Business travel - laptop device essential for work"
+
+        - item_id: "ELE-LAPTOP-CHARGER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["business", "electronics", "laptop_essentials"]
+          reason: "Business travel - laptop charger required"
+
+        - item_id: "ELE-LAPTOP-CABLE"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["business", "electronics", "laptop_essentials"]
+          reason: "Business travel - laptop cable for connectivity"
+
+      emit_facts:
+        - predicate: "selected"
+          args: ["ELE-LAPTOP-DEVICE"]
+
+  # ========================================================================
+  # FITNESS & GYM
+  # ========================================================================
+  - id: "rule.activity.fitness.gym_clothes.v1"
+    family: "contextual_activity"
+    priority: 115
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["activities"]
+      parameterizable: true
+
+    description: "Gym/fitness activities need workout clothes"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["gym", "fitness", "running", "yoga"]
+
+    then:
+      emit_items:
+        - item_id: "ACT-GYM"
+          criticality: "optional"
+          placement: "any"
+          flags: ["activity", "fitness"]
+          reason: "Fitness activity - workout clothes and shoes"
+
+  - id: "rule.activity.yoga.mat.v1"
+    family: "contextual_activity"
+    priority: 110
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["activities"]
+
+    description: "Yoga activity benefits from personal mat"
+
+    when:
+      - field: "context.activities"
+        operator: "contains"
+        value: "yoga"
+
+    then:
+      emit_items:
+        - item_id: "ACT-YOGA"
+          criticality: "optional"
+          placement: "checked"
+          flags: ["activity", "fitness"]
+          reason: "Yoga activity - travel mat more hygienic than studio mats"
+
+  # ========================================================================
+  # SIGHTSEEING & GENERAL LEISURE
+  # ========================================================================
+  - id: "rule.activity.sightseeing.comfortable_shoes.v1"
+    family: "contextual_activity"
+    priority: 125
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "common_sense"
+      context_keys: ["activities", "purpose"]
+
+    description: "Sightseeing requires comfortable walking shoes"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "contains"
+          value: "sightseeing"
+        - field: "context.purpose"
+          operator: "=="
+          value: "Leisure"
+
+    then:
+      emit_items:
+        - item_id: "CLO-SHOES-CASUAL"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "comfort"]
+          reason: "Sightseeing - comfortable walking shoes essential"
+
+  - id: "rule.activity.sightseeing.daypack.v1"
+    family: "contextual_activity"
+    priority: 118
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["activities", "purpose"]
+
+    description: "Sightseeing benefits from daypack"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "contains"
+          value: "sightseeing"
+        - field: "context.purpose"
+          operator: "=="
+          value: "Leisure"
+
+    then:
+      emit_items:
+        - item_id: "TRV-BACKPACK"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "convenience"]
+          reason: "Sightseeing - daypack for water, snacks, and souvenirs"
+
+  # ========================================================================
+  # WILDLIFE & NATURE
+  # ========================================================================
+  - id: "rule.activity.wildlife.binoculars.v1"
+    family: "contextual_activity"
+    priority: 112
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "common_sense"
+      context_keys: ["activities"]
+
+    description: "Wildlife viewing enhanced by binoculars"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["safari", "birdwatching", "wildlife"]
+
+    then:
+      emit_items:
+        - item_id: "ACT-BINOCULARS"
+          criticality: "optional"
+          placement: "any"
+          flags: ["activity", "wildlife"]
+          reason: "Wildlife activity - binoculars enhance viewing experience"
+
+  # ========================================================================
+  # READING & ENTERTAINMENT
+  # ========================================================================
+  - id: "rule.activity.long_flights.entertainment.v1"
+    family: "contextual_activity"
+    priority: 108
+    confidence: 0.6
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "common_sense"
+      context_keys: ["travelType", "duration_days"]
+      parameterizable: true
+
+    description: "Long trips benefit from entertainment"
+
+    when:
+      any:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "context.duration_days"
+          operator: ">="
+          value: 5
+
+    then:
+      emit_items:
+        - item_id: "ELE-KINDLE"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["entertainment", "comfort"]
+          reason: "Long trip - e-reader for entertainment"
+
+        - item_id: "ELE-HEADPHONES"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["entertainment", "comfort"]
+          reason: "Long trip - headphones for music and movies"
+
+  # ========================================================================
+  # JOURNALING & DOCUMENTATION
+  # ========================================================================
+  - id: "rule.activity.journaling.v1"
+    family: "contextual_activity"
+    priority: 105
+    confidence: 0.5
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "personal_preference"
+      context_keys: ["purpose", "duration_days"]
+
+    description: "Travel journal for documenting trip"
+
+    when:
+      all:
+        - field: "context.purpose"
+          operator: "=="
+          value: "Leisure"
+        - field: "context.duration_days"
+          operator: ">="
+          value: 3
+
+    then:
+      emit_items:
+        - item_id: "ACT-JOURNAL"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["personal", "comfort"]
+          reason: "Leisure trip - journal for memories and experiences"
+
+  # ========================================================================
+  # BEACH TOYS (Family travel)
+  # ========================================================================
+  - id: "rule.activity.beach_toys.v1"
+    family: "contextual_activity"
+    priority: 110
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "personal_preference"
+      context_keys: ["activities", "specialNeeds"]
+
+    description: "Beach toys for children at beach destinations"
+
+    when:
+      all:
+        - field: "context.activities"
+          operator: "contains"
+          value: "beach"
+        - field: "context.specialNeeds"
+          operator: "=="
+          value: "Children"
+
+    then:
+      emit_items:
+        - item_id: "ACT-BEACH-TOYS"
+          criticality: "optional"
+          placement: "checked"
+          flags: ["activity", "children", "entertainment"]
+          reason: "Beach with children - toys keep kids entertained and active"
+
+  # ========================================================================
+  # SKI / SNOWBOARD GEAR
+  # ========================================================================
+  - id: "rule.activity.skiing.v1"
+    family: "contextual_activity"
+    priority: 130
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+
+    description: "Ski/snowboard gear for winter sports"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["skiing", "snowboarding"]
+
+    then:
+      emit_items:
+        - item_id: "ACT-SKI"
+          criticality: "recommended"
+          placement: "checked"
+          flags: ["activity", "winter_sports", "equipment"]
+          reason: "Skiing/snowboarding activity - bring personal gear or plan to rent at destination"
+
+  # ========================================================================
+  # CLIMBING GEAR
+  # ========================================================================
+  - id: "rule.activity.climbing.v1"
+    family: "contextual_activity"
+    priority: 130
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+
+    description: "Climbing gear for rock climbing activities"
+
+    when:
+      - field: "context.activities"
+        operator: "contains"
+        value: "climbing"
+
+    then:
+      emit_items:
+        - item_id: "ACT-CLIMBING"
+          criticality: "recommended"
+          placement: "checked"
+          flags: ["activity", "climbing", "equipment", "safety"]
+          reason: "Climbing activity - personal gear essential for safety (harness, shoes, chalk)"
+
+  # ========================================================================
+  # BEACH TOWEL
+  # ========================================================================
+  - id: "rule.activity.beach_towel.v1"
+    family: "contextual_activity"
+    priority: 120
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+
+    description: "Compact beach towel for water activities"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["beach", "swimming", "snorkeling"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-BEACH-TOWEL"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "beach", "water"]
+          reason: "Water activities - compact quick-dry beach towel essential"
+
+  # ========================================================================
+  # DRY BAG (Water protection)
+  # ========================================================================
+  - id: "rule.activity.dry_bag.v1"
+    family: "contextual_activity"
+    priority: 125
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+
+    description: "Dry bag to protect valuables from water"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["kayaking", "rafting", "beach", "boating", "sailing"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-DRY-BAG"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["activity", "water", "protection"]
+          reason: "Water activities - dry bag protects electronics and valuables from water damage"

@@ -1,0 +1,107 @@
+# Hotel or resort accommodation rules
+# Family: contextual
+# Priority: Medium (108-116)
+
+rules:
+- id: rule.accommodation.hotel.minimal_toiletries.v1
+  family: contextual
+  priority: 108
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+  description: Hotels provide basic toiletries
+  when:
+  - field: context.accommodation
+    operator: ==
+    value: Hotel or Resort
+  then:
+    emit_facts:
+    - predicate: hotel_provides_toiletries
+      args:
+      - true
+- id: rule.accommodation.hotel.international_amenities.v1
+  family: contextual
+  priority: 114
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+    - travelType
+  description: International hotel stays may need adapters and extras
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Hotel or Resort
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_items:
+    - item_id: ELE-POWER
+      criticality: optional
+      placement: carry_on
+      flags:
+      - hotel
+      - electronics
+      - convenience
+      reason: International hotel - power bank for outlets that may not be convenient
+- id: rule.accommodation.hotel.business_amenities.v1
+  family: contextual
+  priority: 116
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: business
+    evidence_type: professional_standards
+    context_keys:
+    - accommodation
+    - purpose
+  description: Business travelers at hotels may need work amenities
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Hotel or Resort
+    - field: context.purpose
+      operator: in
+      value:
+      - Business
+      - Work
+  then:
+    emit_tasks:
+    - task.hotel_wifi_verification
+    - task.hotel_workspace_request
+- id: rule.accommodation.extended_stay.laundry_supplies.v1
+  family: contextual
+  priority: 110
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Extended stays at any accommodation may need laundry
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+    - field: context.accommodation
+      operator: in
+      value:
+      - Hotel or Resort
+      - Short-Term Rental
+  then:
+    emit_tasks:
+    - task.laundry_service_check
+    - task.laundry_detergent_travel_size

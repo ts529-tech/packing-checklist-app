@@ -1,0 +1,148 @@
+# TSA electronics screening rules
+# Family: regulatory_tsa
+# Priority: Medium (140-150)
+
+rules:
+  - id: "rule.tsa.electronics.laptop_removal_required.v1"
+    family: "regulatory_tsa"
+    priority: 148
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["luggage", "has_tsa_precheck"]
+      parameterizable: false
+
+    description: "Laptops and large electronics must be removed from bag for screening (unless TSA PreCheck)"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - any:
+            - field: "context.has_tsa_precheck"
+              operator: "=="
+              value: false
+            - field: "context.has_tsa_precheck"
+              operator: "=="
+              value: null
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_remove_electronics"
+
+      add_facts:
+        - predicate: "must_remove_electronics"
+          args: [true]
+
+  - id: "rule.tsa.electronics.power_on_requirement.v1"
+    family: "regulatory_tsa"
+    priority: 145
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["travelType"]
+
+    description: "TSA may require you to power on electronic devices"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_power_on_devices"
+
+  - id: "rule.tsa.electronics.checkpoint_friendly_bag.v1"
+    family: "regulatory_tsa"
+    priority: 142
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["luggage", "has_tsa_precheck"]
+
+    description: "TSA checkpoint-friendly bags allow laptop to remain inside during screening"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - any:
+            - field: "context.has_tsa_precheck"
+              operator: "=="
+              value: false
+            - field: "context.has_tsa_precheck"
+              operator: "=="
+              value: null
+
+    then:
+      emit_items:
+        - item_id: "TRV-CHECKPOINT-FRIENDLY-BAG"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["tsa_optimized", "convenience"]
+          reason: "TSA checkpoint-friendly bag - laptop can stay inside (unfolds flat for X-ray)"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_checkpoint_bag_info"
+
+  - id: "rule.tsa.electronics.lithium_battery_carry_on.v1"
+    family: "regulatory_tsa"
+    priority: 150
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: []
+      parameterizable: false
+
+    description: "Devices with lithium batteries should be in carry-on (fire safety)"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_electronics_carry_on_recommended"
+
+  - id: "rule.tsa.electronics.smart_luggage_battery.v1"
+    family: "regulatory_tsa"
+    priority: 152
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: []
+
+    description: "Smart luggage with non-removable batteries prohibited in checked bags"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_smart_luggage_battery_rule"

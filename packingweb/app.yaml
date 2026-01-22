@@ -1,0 +1,26 @@
+runtime: python313
+service: packing-checklist
+
+env_variables:
+  ENV: production
+  DJANGO_SETTINGS_MODULE: packingweb.settings.production
+  DJANGO_SECRET_KEY: "^pd(zdd)2n=2-)y8m)q(r)i23c60mavw8n2b5e=%hucoe6ar)#"
+
+handlers:
+- url: /static
+  static_dir: staticfiles/
+  secure: always
+
+- url: /.*
+  script: auto
+  secure: always
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 10
+  target_cpu_utilization: 0.6
+
+resources:
+  cpu: 1
+  memory_gb: 1
+  disk_size_gb: 10

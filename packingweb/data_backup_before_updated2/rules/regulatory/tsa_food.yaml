@@ -1,0 +1,172 @@
+# TSA food screening rules
+# Family: regulatory_tsa
+# Priority: Medium (145-155)
+
+rules:
+  - id: "rule.tsa.food.solid_vs_liquid.v1"
+    family: "regulatory_tsa"
+    priority: 152
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+      parameterizable: false
+
+    description: "Solid food allowed in carry-on, liquid/gel food subject to 3-1-1 rule"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - field: "context.duration_days"
+          operator: ">="
+          value: 1
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_food_solid_vs_liquid"
+
+      add_facts:
+        - predicate: "carrying_food"
+          args: [true]
+
+  - id: "rule.tsa.food.ice_packs_frozen_solid.v1"
+    family: "regulatory_tsa"
+    priority: 150
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["luggage", "specialNeeds"]
+
+    description: "Ice packs must be completely frozen solid to pass through checkpoint"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - any:
+            - field: "context.specialNeeds"
+              operator: "in"
+              value: ["Medical", "Children"]
+            - field: "facts"
+              operator: "contains_fact"
+              value:
+                predicate: "carrying_food"
+                args: [true]
+
+    then:
+      emit_items:
+        - item_id: "TRV-ICE-PACK"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["tsa_conditional", "medical_support"]
+          reason: "Ice pack for medications or baby formula - must be frozen solid at checkpoint"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_ice_packs_frozen"
+
+  - id: "rule.tsa.food.international_restrictions.v1"
+    family: "regulatory_tsa"
+    priority: 155
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["travelType"]
+
+    description: "International travelers face customs restrictions on food items"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_food_international_customs"
+
+  - id: "rule.tsa.food.hawaii_puerto_rico_usvi.v1"
+    family: "regulatory_tsa"
+    priority: 153
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["destination"]
+
+    description: "Flights from Hawaii, Puerto Rico, USVI to mainland have fruit/plant restrictions"
+
+    when:
+      - field: "context.destination"
+        operator: "in"
+        value: ["Hawaii", "Puerto Rico", "US Virgin Islands", "Guam"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_food_hawaii_mainland_restriction"
+
+  - id: "rule.tsa.food.checkpoint_screening.v1"
+    family: "regulatory_tsa"
+    priority: 148
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["luggage"]
+
+    description: "Food items may require additional screening and bag uncluttering"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - field: "context.duration_days"
+          operator: ">="
+          value: 2
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_food_screening_tips"
+
+  - id: "rule.tsa.food.live_lobster.v1"
+    family: "regulatory_tsa"
+    priority: 145
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["activities", "destination"]
+
+    description: "Live lobster allowed in carry-on with airline approval"
+
+    when:
+      - field: "context.destination"
+        operator: "in"
+        value: ["Maine", "Boston", "New England"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_live_lobster_rules"

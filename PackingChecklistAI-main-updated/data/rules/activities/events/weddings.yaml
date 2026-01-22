@@ -1,0 +1,162 @@
+# Wedding and formal ceremony rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.activity.wedding.formal_attire.v1
+  family: activities
+  priority: 138
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: social_norms
+    context_keys:
+    - activities
+  description: Weddings and formal ceremonies require special attire
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - wedding
+    - gala
+  then:
+    emit_items:
+    - item_id: TRV-GARMENT-BAG
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - protection
+      reason: Formal event - garment bag protects formal attire during travel
+    - item_id: CLO-JEWELRY
+      criticality: optional
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - accessory
+      reason: Formal event - jewelry for dressy occasions
+- id: rule.activity.wedding.formal_attire_mens.v1
+  family: activities
+  priority: 136
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: social_norms
+    context_keys:
+    - activities
+    - gender
+  description: Men attending weddings need specific formal items
+  when:
+    all:
+    - field: context.activities
+      operator: intersects
+      value:
+      - wedding
+      - gala
+    - field: context.gender
+      operator: in
+      value:
+      - Male
+      - male
+      - M
+  then:
+    emit_items:
+    - item_id: CLO-FORMAL-SUIT
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - clothing
+      - gender_specific
+      reason: Formal event - suit or tuxedo for ceremony
+    - item_id: CLO-TIE
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - accessory
+      - gender_specific
+      reason: Formal event - tie or bow tie for formal attire
+    - item_id: CLO-CUFFLINKS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - accessory
+      reason: Formal event - cufflinks complete formal look
+    - item_id: CLO-SHOES-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - footwear
+      reason: Formal event - dress shoes required for formal attire
+    - item_id: CLO-DRESS-BELT
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - accessory
+      reason: Formal event - dress belt completes formal look
+- id: rule.activity.wedding.formal_attire_womens.v1
+  family: activities
+  priority: 136
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: social_norms
+    context_keys:
+    - activities
+    - gender
+  description: Women attending weddings need specific formal items
+  when:
+    all:
+    - field: context.activities
+      operator: intersects
+      value:
+      - wedding
+      - gala
+    - field: context.gender
+      operator: in
+      value:
+      - Female
+      - female
+      - F
+  then:
+    emit_items:
+    - item_id: CLO-FORMAL-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - clothing
+      - gender_specific
+      reason: Formal event - formal dress or gown for ceremony
+    - item_id: CLO-SHOES-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - footwear
+      reason: Formal event - dress shoes or heels for formal attire
+    - item_id: CLO-EVENING-CLUTCH
+      criticality: optional
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - accessory
+      - gender_specific
+      reason: Formal event - evening clutch for essentials

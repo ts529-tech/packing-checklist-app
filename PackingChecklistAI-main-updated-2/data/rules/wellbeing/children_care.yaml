@@ -1,0 +1,82 @@
+# Children care and safety rules
+# Family: wellbeing
+# Priority: High (160-170)
+
+rules:
+  # ========================================================================
+  # TRAVELING WITH CHILDREN - MEDICAL
+  # ========================================================================
+  - id: "rule.special.children.medical_essentials.v1"
+    family: "wellbeing"
+    priority: 170
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Children require additional medical supplies"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["Children"]
+
+    then:
+      emit_items:
+        - item_id: "MED-THERMOMETER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - thermometer for monitoring illness"
+
+        - item_id: "MED-OTC"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - pain/fever medication for kids"
+
+        - item_id: "MED-FIRSTAID"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - first aid kit for minor injuries"
+
+      emit_tasks:
+        - "task.child_medical_docs"
+        - "task.child_entertainment"
+
+  - id: "rule.special.children.comfort_items.v1"
+    family: "wellbeing"
+    priority: 160
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Children benefit from comfort items during travel"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["Children"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-SNACKS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["children", "comfort"]
+          reason: "Traveling with children - snacks for hunger and distraction"
+
+      emit_tasks:
+        - "task.child_documents"

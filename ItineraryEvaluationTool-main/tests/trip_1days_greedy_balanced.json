@@ -1,0 +1,42 @@
+{
+  "itinerary_id": "519e5fcd-4117-4446-bc1c-1663cf3ae21c",
+  "places": [
+    {
+      "place_id": "LosAngeles-CA-US-3",
+      "place_name": "Santa Monica Pier",
+      "from_timestamp_sec": 1736960400,
+      "to_timestamp_sec": 1736967600,
+      "place_category": [
+        "amusement",
+        "landmark",
+        "beach"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-1",
+      "place_name": "The Getty Center",
+      "from_timestamp_sec": 1736968200,
+      "to_timestamp_sec": 1736979000,
+      "place_category": [
+        "landmark",
+        "museum",
+        "culture"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-27",
+      "place_name": "The Annenberg Space for Photography",
+      "from_timestamp_sec": 1736979900,
+      "to_timestamp_sec": 1736985300,
+      "place_category": [
+        "museum",
+        "culture"
+      ]
+    }
+  ],
+  "planning_algo": "GREEDY",
+  "algo_version": "0.5-multiday-adapted",
+  "trip_start_date": "2025-01-15T09:00:00",
+  "days_requested": 1,
+  "note": "Single-day trip planning"
+}

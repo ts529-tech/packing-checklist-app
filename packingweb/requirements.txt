@@ -1,0 +1,4 @@
+Django==6.0
+djangorestframework==3.15.2
+google-cloud-bigquery==3.28.0
+PyYAML==6.0.1

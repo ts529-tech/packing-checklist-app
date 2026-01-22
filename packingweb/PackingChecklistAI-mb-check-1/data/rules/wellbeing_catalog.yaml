@@ -1,0 +1,1790 @@
+# Wellbeing (Health & Safety) Rules Catalog
+# Consolidated from 8 files
+# Total rules: 32
+
+rules:
+- id: rule.accessibility.mobility.walking_aids.v1
+  family: wellbeing
+  priority: 172
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: accessibility
+    context_keys:
+    - special_needs
+  description: Accessibility needs require mobility aids
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-MOBILITY-CANE
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - mobility
+      - accessibility
+      - medical
+      reason: Mobility needs - collapsible walking cane for support
+    - item_id: TRV-ACCESSIBILITY-DOCS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - mobility
+      - accessibility
+      - documentation
+      reason: Mobility needs - medical documentation for accessibility services
+    emit_tasks:
+    - task.mobility_airline_notification
+    - task.mobility_airport_assistance
+    emit_facts:
+    - predicate: requires_mobility_assistance
+      args:
+      - true
+- id: rule.accessibility.wheelchair.essential_equipment.v1
+  family: wellbeing
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: accessibility
+    context_keys:
+    - special_needs
+  description: Wheelchair users need essential equipment
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-WHEELCHAIR-CUSHION
+      criticality: recommended
+      placement: any
+      flags:
+      - mobility
+      - accessibility
+      - comfort
+      reason: Wheelchair user - pressure-relief cushion for extended sitting
+    - item_id: MED-TRANSFER-BOARD
+      criticality: recommended
+      placement: any
+      flags:
+      - mobility
+      - accessibility
+      reason: Wheelchair user - transfer board for safe transfers
+    emit_tasks:
+    - task.wheelchair_battery_check
+    - task.wheelchair_dimensions_airline
+- id: rule.accessibility.powered_mobility.charger.v1
+  family: wellbeing
+  priority: 173
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: necessity
+    context_keys:
+    - special_needs
+  description: Powered mobility devices require charging equipment
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-MOBILITY-CHARGER
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - mobility
+      - accessibility
+      - electronics
+      reason: Powered mobility device - battery charger critical for independence
+    emit_tasks:
+    - task.mobility_power_adapter_international
+    - task.mobility_backup_battery
+- id: rule.accessibility.hearing.aid_supplies.v1
+  family: wellbeing
+  priority: 168
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: accessibility
+    evidence_type: common_sense
+    context_keys:
+    - special_needs
+  description: Hearing accessibility needs require backup supplies
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-HEARING-AID-BATTERIES
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - accessibility
+      - medical
+      - electronics
+      reason: Accessibility needs - extra batteries for hearing aids
+- id: rule.accessibility.visual.aids.v1
+  family: wellbeing
+  priority: 165
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: accessibility
+    evidence_type: common_sense
+    context_keys:
+    - special_needs
+  description: Visual accessibility needs require reading aids
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: PER-GLASSES
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - accessibility
+      - personal_care
+      reason: Accessibility needs - prescription glasses essential
+    - item_id: MED-MAGNIFYING-GLASS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - accessibility
+      - senior
+      reason: Accessibility needs - magnifying glass for reading small text
+- id: rule.accessibility.hotel.bathroom_safety.v1
+  family: wellbeing
+  priority: 162
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+    - accommodation
+  description: Hotel accessibility may require portable bathroom aids
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Mobility
+    - field: context.accommodation
+      operator: ==
+      value: Hotel or Resort
+  then:
+    emit_items:
+    - item_id: MED-SHOWER-CHAIR
+      criticality: optional
+      placement: checked
+      flags:
+      - mobility
+      - accessibility
+      - comfort
+      reason: Hotel stay - portable shower chair if room not accessible
+    emit_tasks:
+    - task.mobility_hotel_accessibility
+    - task.mobility_room_layout_request
+- id: rule.accessibility.medication.management.v1
+  family: wellbeing
+  priority: 170
+  confidence: 0.88
+  enabled: true
+  metadata:
+    generalization_class: medical
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Accessibility needs often involve medication management
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-PILL-ORGANIZER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - accessibility
+      reason: Accessibility needs - pill organizer for medication management
+    - item_id: MED-MEDICATION-REMINDER
+      criticality: optional
+      placement: carry_on
+      flags:
+      - accessibility
+      - medical
+      - electronics
+      reason: Accessibility needs - medication reminder device helpful
+- id: rule.accessibility.international.extra_planning.v1
+  family: wellbeing
+  priority: 169
+  confidence: 0.92
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+    - travelType
+  description: International accessibility travel requires extra preparation
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Mobility
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_tasks:
+    - task.accessibility_international_medical_letter
+    - task.accessibility_destination_services
+    - task.accessibility_travel_insurance
+- id: rule.medical.prescription_meds_mandatory.v1
+  family: wellbeing
+  priority: 180
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: medical_necessity
+    context_keys:
+    - specialNeeds
+  description: Medical special needs require prescription medications
+  when:
+  - field: context.specialNeeds
+    operator: ==
+    value: Medical
+  then:
+    emit_items:
+    - item_id: MED-RX
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - safety_critical
+      reason: Medical needs - prescription medications must be in carry-on
+    emit_tasks:
+    - task.verify_prescriptions
+    - task.carry_prescription_copies
+- id: rule.medical.otc_recommended.v1
+  family: wellbeing
+  priority: 150
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    - duration_days
+  description: OTC medications recommended for all trips
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: MED-OTC
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - safety
+      reason: Travel prep - OTC meds for pain, allergies, stomach issues
+- id: rule.medical.first_aid_outdoor.v1
+  family: wellbeing
+  priority: 145
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+    - outdoor_intensive
+  description: Outdoor activities need first aid kit
+  when:
+    any:
+    - field: context.outdoor_intensive
+      operator: ==
+      value: true
+    - field: context.activities
+      operator: intersects
+      value:
+      - hiking
+      - camping
+      - safari
+  then:
+    emit_items:
+    - item_id: MED-FIRSTAID
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - safety
+      - outdoor
+      reason: Outdoor activities - first aid kit for minor injuries
+- id: rule.medical.masks_recommended.v1
+  family: wellbeing
+  priority: 155
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: public_health
+    context_keys:
+    - travelType
+  description: Face masks recommended for air travel
+  when:
+  - field: context.travelType
+    operator: in
+    value:
+    - Domestic
+    - International
+  then:
+    emit_items:
+    - item_id: MED-MASK
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - hygiene
+      reason: Air travel - face masks for airports and flights
+    - item_id: MED-SANITIZER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - hygiene
+      - tsa_liquid
+      reason: Air travel - hand sanitizer for hygiene
+- id: rule.medical.international_health_prep.v1
+  family: wellbeing
+  priority: 165
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: public_health
+    context_keys:
+    - travelType
+  description: International travel requires health preparation
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.check_vaccinations
+    - task.health_insurance
+- id: rule.medical.insect_protection_tropical.v1
+  family: wellbeing
+  priority: 155
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: public_health
+    context_keys:
+    - climate_zone
+  description: Tropical destinations need insect protection
+  when:
+    any:
+    - field: context.climate_zone
+      operator: in
+      value:
+      - tropical
+      - tropical_monsoon
+      - tropical_subtropical
+  then:
+    emit_items:
+    - item_id: MED-INSECT
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - safety
+      - tropical
+      - tsa_liquid
+      reason: Tropical destination - insect repellent for mosquito-borne diseases
+    emit_tasks:
+    - task.malaria_prophylaxis
+- id: rule.medical.thermometer_children.v1
+  family: wellbeing
+  priority: 148
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - specialNeeds
+  description: Traveling with children benefits from thermometer
+  when:
+  - field: context.specialNeeds
+    operator: in
+    value:
+    - Children
+    - Medical
+  then:
+    emit_items:
+    - item_id: MED-THERMOMETER
+      criticality: optional
+      placement: any
+      flags:
+      - medical
+      - children
+      reason: Traveling with children - thermometer for monitoring illness
+- id: rule.medical.vitamins_long_trip.v1
+  family: wellbeing
+  priority: 140
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: wellness
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    parameterizable: true
+  description: Long trips benefit from vitamins/supplements
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 7
+  then:
+    emit_items:
+    - item_id: MED-VITAMINS
+      criticality: optional
+      placement: any
+      flags:
+      - medical
+      - wellness
+      reason: Long trip - vitamins help maintain health during travel
+- id: rule.medical.glasses_backup.v1
+  family: wellbeing
+  priority: 152
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: common_sense
+    context_keys:
+    - travelType
+    - duration_days
+  description: Eyeglasses recommended as backup for contacts
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: PER-GLASSES
+      criticality: optional
+      placement: carry_on
+      flags:
+      - medical
+      - vision
+      reason: Long/international trip - backup eyeglasses in case of contact lens
+        issues
+- id: rule.medical.pain_reliever.v1
+  family: wellbeing
+  priority: 150
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+  description: OTC pain relievers for common travel ailments
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 2
+  then:
+    emit_items:
+    - item_id: MED-PAIN
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - otc
+      reason: OTC pain relievers - very common need for headaches, minor pain, fever
+- id: rule.medical.bandaids.v1
+  family: wellbeing
+  priority: 145
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+    - duration_days
+  description: Band-aids for minor cuts and blisters
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - hiking
+      - camping
+      - climbing
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: MED-BANDAIDS
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - first_aid
+      reason: Band-aids - minor cuts/blisters common when traveling, especially with
+        outdoor activities
+- id: rule.medical.allergy_meds.v1
+  family: wellbeing
+  priority: 160
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+    - climate_zone
+    parameterizable: true
+  description: Allergy medication for outdoor activities or new environments
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - hiking
+      - camping
+      - outdoor
+      - nature
+    - field: context.climate_zone
+      operator: in
+      value:
+      - tropical
+      - temperate
+  then:
+    emit_items:
+    - item_id: MED-ALLERGY
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - otc
+      - allergy
+      reason: Allergy medication - new environments and outdoor activities increase
+        allergy triggers
+- id: rule.medical.motion_sickness.v1
+  family: wellbeing
+  priority: 150
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+    parameterizable: true
+  description: Motion sickness medication for boats and winding roads
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - sailing
+    - boating
+    - cruise
+    - kayaking
+    - rafting
+  then:
+    emit_items:
+    - item_id: MED-MOTION
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - otc
+      - motion_sickness
+      reason: Motion sickness medication - boats and water activities can trigger
+        nausea
+- id: rule.special.children.medical_essentials.v1
+  family: wellbeing
+  priority: 170
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: expert_knowledge
+    context_keys:
+    - specialNeeds
+  description: Children require additional medical supplies
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Children
+  then:
+    emit_items:
+    - item_id: MED-THERMOMETER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - children
+      reason: Traveling with children - thermometer for monitoring illness
+    - item_id: MED-OTC
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - children
+      reason: Traveling with children - pain/fever medication for kids
+    - item_id: MED-FIRSTAID
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - children
+      reason: Traveling with children - first aid kit for minor injuries
+    emit_tasks:
+    - task.child_medical_docs
+    - task.child_entertainment
+- id: rule.special.children.comfort_items.v1
+  family: wellbeing
+  priority: 160
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - specialNeeds
+  description: Children benefit from comfort items during travel
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Children
+  then:
+    emit_items:
+    - item_id: TRV-SNACKS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - children
+      - comfort
+      reason: Traveling with children - snacks for hunger and distraction
+    emit_tasks:
+    - task.child_documents
+- id: rule.special.infant.essentials.v1
+  family: wellbeing
+  priority: 175
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: expert_knowledge
+    context_keys:
+    - specialNeeds
+  description: Infants require specialized items and preparation
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Infant
+  then:
+    emit_items:
+    - item_id: MED-INFANT-FORMULA
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - infant
+      - medical
+      - essential
+      reason: Traveling with infant - formula/baby food essential
+    - item_id: CLO-DIAPERS
+      criticality: mandatory
+      placement: any
+      flags:
+      - infant
+      - essential
+      reason: Traveling with infant - diapers mandatory (pack extras)
+    - item_id: MED-BABY-WIPES
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - hygiene
+      reason: Traveling with infant - baby wipes for cleaning and diaper changes
+    - item_id: MED-THERMOMETER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - infant
+      reason: Traveling with infant - thermometer for monitoring illness
+    emit_tasks:
+    - task.infant_travel_docs
+    - task.infant_airline_notification
+    - task.tsa_formula_exemption
+- id: rule.special.pet.preparation.v1
+  family: wellbeing
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: regulatory
+    context_keys:
+    - specialNeeds
+  description: Pet travel requires extensive preparation
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Pet
+  then:
+    emit_tasks:
+    - task.pet_health_certificate
+    - task.pet_carrier
+    - task.pet_vaccinations
+    - task.pet_destination_rules
+    - task.pet_supplies
+    emit_tasks:
+    - task.pregnancy_doctor_clearance
+    - task.pregnancy_medical_records
+    - task.pregnancy_insurance
+    - task.pregnancy_comfortable_clothes
+- id: rule.service_animal.essentials.identification.v1
+  family: wellbeing
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: regulatory
+    context_keys:
+    - special_needs
+  description: Service animals require proper identification and documentation
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - ServiceAnimal
+  then:
+    emit_items:
+    - item_id: TRV-SERVICE-VEST
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - service_animal
+      - identification
+      - regulatory
+      reason: Service animal - identification vest required for public access
+    - item_id: TRV-SERVICE-DOCS
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - service_animal
+      - documentation
+      - regulatory
+      reason: Service animal - documentation holder for vaccination records and service
+        certification
+    - item_id: TRV-PET-LEASH
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - service_animal
+      - safety
+      - regulatory
+      reason: Service animal - leash required for control in public spaces
+    emit_tasks:
+    - task.service_animal_airline_notification
+    - task.service_animal_vaccination_records
+    - task.service_animal_certification
+    emit_facts:
+    - predicate: traveling_with_service_animal
+      args:
+      - true
+- id: rule.service_animal.care.daily_needs.v1
+  family: wellbeing
+  priority: 172
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Service animals need daily care items
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - ServiceAnimal
+  then:
+    emit_items:
+    - item_id: TRV-PET-BOWLS
+      criticality: mandatory
+      placement: any
+      flags:
+      - service_animal
+      - care
+      - essential
+      reason: Service animal - collapsible bowls for food and water
+    - item_id: TRV-WASTE-BAGS
+      criticality: mandatory
+      placement: any
+      flags:
+      - service_animal
+      - hygiene
+      - essential
+      reason: Service animal - waste disposal bags required for cleanup
+    - item_id: TRV-PET-FIRSTAID
+      criticality: recommended
+      placement: any
+      flags:
+      - service_animal
+      - medical
+      - safety
+      reason: Service animal - first aid kit for animal emergencies
+- id: rule.service_animal.international.relief_pads.v1
+  family: wellbeing
+  priority: 168
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+    - travelType
+  description: International travel with service animal needs relief options
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - ServiceAnimal
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_items:
+    - item_id: TRV-RELIEF-PADS
+      criticality: recommended
+      placement: any
+      flags:
+      - service_animal
+      - hygiene
+      - international
+      reason: International travel - relief pads for long flights with service animal
+    emit_tasks:
+    - task.service_animal_destination_regulations
+    - task.service_animal_quarantine_check
+- id: rule.service_animal.accommodation.hotel_prep.v1
+  family: wellbeing
+  priority: 165
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+    - accommodation
+  description: Service animal travelers need accommodation preparation
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - ServiceAnimal
+    - field: context.accommodation
+      operator: in
+      value:
+      - Hotel or Resort
+      - Short-Term Rental
+  then:
+    emit_tasks:
+    - task.service_animal_hotel_notification
+    - task.service_animal_pet_friendly_verification
+- id: rule.service_animal.duration.extended_supplies.v1
+  family: wellbeing
+  priority: 170
+  confidence: 0.88
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: common_sense
+    context_keys:
+    - special_needs
+    - duration_days
+  description: Extended trips with service animals need extra supplies
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - ServiceAnimal
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+  then:
+    emit_tasks:
+    - task.service_animal_food_supply
+    - task.service_animal_medication_refill
+    - task.service_animal_vet_locator
+- id: rule.special.vulnerability.extra_precautions.v1
+  family: wellbeing
+  priority: 162
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - specialNeeds
+  description: Vulnerable travelers need extra health precautions
+  when:
+    any:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Medical
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Elderly
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Pregnant
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Children
+  then:
+    emit_items:
+    - item_id: MED-MASK
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - safety
+      reason: Vulnerable traveler - face masks reduce infection risk
+    - item_id: MED-SANITIZER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - safety
+      - tsa_liquid
+      reason: Vulnerable traveler - hand hygiene especially important
+    emit_tasks:
+    - task.emergency_contacts
+- id: rule.medical.cpap_required.v1
+  family: wellbeing
+  priority: 185
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: medical_necessity
+    context_keys:
+    - special_needs
+  description: Sleep apnea requires CPAP machine
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Medical
+  then:
+    emit_items:
+    - item_id: ELE-CPAP
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - electronics
+      - safety_critical
+      reason: Sleep apnea - CPAP machine with power supply and cleaning supplies essential
+    emit_tasks:
+    - task.cpap_airline_notification
+    - task.cpap_power_adapter
+- id: rule.medical.diabetes_management.v1
+  family: wellbeing
+  priority: 185
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: medical_necessity
+    context_keys:
+    - special_needs
+  description: Diabetes requires glucose monitoring and insulin storage
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Medical
+  then:
+    emit_items:
+    - item_id: ELE-GLUCOSE-MONITOR
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - electronics
+      - safety_critical
+      reason: Diabetes - blood glucose monitoring device with test strips
+    - item_id: MED-INSULIN-COOLER
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - temperature_sensitive
+      - safety_critical
+      reason: Diabetes - cooling case for insulin and temperature-sensitive medications
+    emit_tasks:
+    - task.diabetes_travel_letter
+    - task.insulin_tsa_rules
+- id: rule.medical.respiratory_equipment.v1
+  family: wellbeing
+  priority: 185
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: medical_necessity
+    context_keys:
+    - special_needs
+  description: Respiratory conditions require specialized equipment
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Medical
+  then:
+    emit_items:
+    - item_id: ELE-NEBULIZER
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - electronics
+      - safety_critical
+      reason: Respiratory condition - portable nebulizer for treatments
+    - item_id: ELE-OXYGEN-SUPPLIES
+      criticality: mandatory
+      placement: any
+      flags:
+      - medical
+      - safety_critical
+      - respiratory
+      reason: Oxygen therapy - portable oxygen concentrator or tanks with supplies
+    emit_tasks:
+    - task.oxygen_airline_approval
+    - task.nebulizer_travel_documentation
+- id: rule.medical.allergy_emergency.v1
+  family: wellbeing
+  priority: 180
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: medical_necessity
+    context_keys:
+    - special_needs
+  description: Severe allergies require emergency medication
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Medical
+  then:
+    emit_items:
+    - item_id: MED-EPIPEN
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - safety_critical
+      - emergency
+      reason: Severe allergies - EpiPen or allergy injector essential for anaphylaxis
+    - item_id: MED-ALERT
+      criticality: recommended
+      placement: any
+      flags:
+      - medical
+      - safety
+      reason: Medical condition - medical alert bracelet for emergency identification
+    emit_tasks:
+    - task.epipen_tsa_declaration
+    - task.allergy_action_plan
+- id: rule.special.pet.food_and_supplies.v1
+  family: wellbeing
+  priority: 178
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: necessity
+    context_keys:
+    - special_needs
+  description: Pet travel requires food, records, and comfort items
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Pet
+  then:
+    emit_items:
+    - item_id: TRV-PET-FOOD
+      criticality: mandatory
+      placement: any
+      flags:
+      - pet
+      - essential
+      - food
+      reason: Pet travel - sufficient pet food for trip duration plus extra days
+    - item_id: TRV-PET-RECORDS
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - pet
+      - documentation
+      - regulatory
+      reason: Pet travel - current vaccination records required for accommodations and border crossings
+    - item_id: TRV-PET-BED
+      criticality: recommended
+      placement: any
+      flags:
+      - pet
+      - comfort
+      reason: Pet travel - familiar bedding for pet comfort in new environment
+    - item_id: TRV-PET-TOYS
+      criticality: recommended
+      placement: any
+      flags:
+      - pet
+      - entertainment
+      - comfort
+      reason: Pet travel - favorite toys for pet entertainment and stress relief
+    - item_id: MED-PET-MEDICATIONS
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - pet
+      - medical
+      - essential
+      reason: Pet travel - required medications and supplements
+    - item_id: MED-ANIMAL-FIRSTAID
+      criticality: recommended
+      placement: any
+      flags:
+      - pet
+      - medical
+      - safety
+      reason: Pet travel - first aid kit for animal emergencies
+- id: rule.special.pregnant.comfort_and_medical.v1
+  family: wellbeing
+  priority: 172
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: medical_necessity
+    context_keys:
+    - special_needs
+  description: Pregnancy requires medical essentials and comfort items for travel
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Pregnant
+  then:
+    emit_items:
+    - item_id: MED-VITAMINS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - pregnancy
+      - essential
+      reason: Pregnancy - prenatal vitamins essential for maternal and fetal health
+    - item_id: TRV-WATER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - pregnancy
+      - safety
+      - hydration
+      reason: Pregnancy - stay hydrated, especially important during flights
+    - item_id: TRV-PREGNANCY-SNACKS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - pregnancy
+      - food
+      - health
+      reason: Pregnancy - snacks for managing nausea, cravings, and blood sugar
+    - item_id: TRV-PREGNANCY-PILLOW
+      criticality: recommended
+      placement: any
+      flags:
+      - pregnancy
+      - comfort
+      - sleep
+      reason: Pregnancy - travel-sized pregnancy pillow or lumbar support for comfort
+    - item_id: PER-STRETCH-CREAM
+      criticality: optional
+      placement: any
+      flags:
+      - pregnancy
+      - personal_care
+      reason: Pregnancy - moisturizing cream for preventing stretch marks
+    - item_id: TRV-NURSING-COVER
+      criticality: recommended
+      placement: any
+      flags:
+      - pregnancy
+      - privacy
+      - postpartum
+      reason: Pregnancy/postpartum - privacy cover for breastfeeding
+- id: rule.special.infant.feeding_hygiene.v1
+  family: wellbeing
+  priority: 176
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: necessity
+    context_keys:
+    - special_needs
+  description: Infant travel requires feeding supplies and hygiene items
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Infant
+  then:
+    emit_items:
+    - item_id: TRV-BABY-BOTTLES
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - infant
+      - feeding
+      - essential
+      reason: Infant travel - feeding supplies including bottles, bibs, and sippy cups
+    - item_id: TRV-BABY-UTENSILS
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - feeding
+      reason: Infant travel - baby spoons, forks, and feeding accessories
+    - item_id: TRV-CHANGING-PAD
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - hygiene
+      reason: Infant travel - portable changing pad for diaper changes
+    - item_id: TRV-DIAPER-BAG
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - organization
+      reason: Infant travel - organized diaper bag with compartments
+    - item_id: TRV-CHILD-SNACKS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - infant
+      - food
+      reason: Infant travel - familiar child-appropriate snacks and comfort foods
+
+- id: rule.special.infant.care_items.v1
+  family: wellbeing
+  priority: 174
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Infant travel requires specialized care and monitoring items
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Infant
+  then:
+    emit_items:
+    - item_id: TRV-BABY-NAIL-CLIPPER
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - grooming
+      reason: Infant travel - baby-safe nail clippers or file
+    - item_id: TRV-TEETHING-TOYS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - infant
+      - comfort
+      reason: Infant travel - teething rings or toys for baby comfort
+    - item_id: MED-BABY-THERMOMETER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - infant
+      - medical
+      reason: Infant travel - digital baby thermometer for health monitoring
+    - item_id: ELE-BABY-MONITOR
+      criticality: optional
+      placement: any
+      flags:
+      - infant
+      - safety
+      - electronics
+      reason: Infant travel - portable baby monitor for hotel rooms
+
+- id: rule.special.infant.sun_protection.v1
+  family: wellbeing
+  priority: 168
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: medical_necessity
+    context_keys:
+    - special_needs
+    - activities
+  description: Infant sun protection for outdoor activities
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Infant
+    - any:
+      - field: context.activities
+        operator: intersects
+        value:
+        - beach
+        - outdoor
+        - pool
+      - field: context.temp_category
+        operator: in
+        value:
+        - warm
+        - hot
+  then:
+    emit_items:
+    - item_id: MED-BABY-SUNSCREEN
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - safety
+      - sun_protection
+      reason: Infant outdoor activities - baby-safe sunscreen SPF 50+ essential
+
+- id: rule.special.pet.hot_weather_care.v1
+  family: wellbeing
+  priority: 170
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+    - temp_category
+  description: Pet travel in hot weather requires cooling equipment
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Pet
+    - field: context.temp_category
+      operator: in
+      value:
+      - warm
+      - hot
+  then:
+    emit_items:
+    - item_id: TRV-COOLING-VEST
+      criticality: recommended
+      placement: any
+      flags:
+      - pet
+      - safety
+      - heat_protection
+      reason: Hot weather pet travel - cooling vest prevents overheating
+
+- id: rule.medical.comfort_medications.v1
+  family: wellbeing
+  priority: 158
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    - duration_days
+  description: Travel comfort medications for common ailments
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: MED-NAUSEA-RELIEF
+      criticality: optional
+      placement: carry_on
+      flags:
+      - medical
+      - comfort
+      - otc
+      reason: Travel - ginger candies, ginger chews, or acupressure wristbands for nausea
+    - item_id: MED-SLEEP-AID
+      criticality: optional
+      placement: any
+      flags:
+      - medical
+      - sleep
+      - otc
+      reason: Travel - sleep aid (melatonin) for jet lag and time zone adjustment
+    - item_id: MED-EYE-DROPS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - medical
+      - comfort
+      - otc
+      reason: Travel - eye drops for dry eyes on flights
+    - item_id: MED-EAR-PLUGS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - medical
+      - comfort
+      reason: Flight travel - earplugs for ear pressure relief during takeoff/landing
+
+- id: rule.accessibility.mobility.wheelchair_maintenance.v1
+  family: wellbeing
+  priority: 173
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Wheelchair users need repair tools and transfer aids
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-WHEELCHAIR-REPAIR
+      criticality: recommended
+      placement: any
+      flags:
+      - mobility
+      - accessibility
+      - tools
+      reason: Wheelchair user - basic repair tools and spare parts for emergencies
+    - item_id: MED-TRANSFER-BELT
+      criticality: recommended
+      placement: any
+      flags:
+      - mobility
+      - accessibility
+      - safety
+      reason: Mobility assistance - gait belt for assisted transfers
+    - item_id: MED-REACHER-TOOL
+      criticality: recommended
+      placement: any
+      flags:
+      - mobility
+      - accessibility
+      - convenience
+      reason: Limited mobility - grabber/reacher tool for independence
+
+- id: rule.accessibility.mobility.adaptive_tools.v1
+  family: wellbeing
+  priority: 170
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: accessibility
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Mobility and sensory limitations benefit from adaptive tools
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_items:
+    - item_id: MED-ADAPTIVE-UTENSILS
+      criticality: recommended
+      placement: any
+      flags:
+      - mobility
+      - accessibility
+      - dining
+      reason: Limited mobility - specialized eating utensils for independence
+    - item_id: PER-ORTHOPEDIC-INSOLES
+      criticality: optional
+      placement: any
+      flags:
+      - mobility
+      - comfort
+      reason: Mobility issues - supportive shoe inserts for comfort and stability
+    - item_id: MED-NECK-COLLAR
+      criticality: optional
+      placement: any
+      flags:
+      - mobility
+      - medical
+      - comfort
+      reason: Neck/mobility issues - neck support collar for travel comfort
+    - item_id: PER-READING-GLASSES-EXTRA
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - accessibility
+      - vision
+      - backup
+      reason: Vision needs - backup pair of reading glasses essential
+    - item_id: MED-BRAILLE-LABELS
+      criticality: optional
+      placement: any
+      flags:
+      - accessibility
+      - visual
+      - organization
+      reason: Visual impairment - braille labels or tactile markers for organization
+    - item_id: MED-COMMUNICATION-CARDS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - accessibility
+      - communication
+      reason: Communication disabilities - picture or text cards for essential needs
+    - item_id: ELE-ASSISTIVE-LISTENING
+      criticality: optional
+      placement: carry_on
+      flags:
+      - accessibility
+      - hearing
+      - electronics
+      reason: Hearing impairment - portable assistive listening device
+    - item_id: ELE-LARGE-BUTTON-PHONE
+      criticality: optional
+      placement: carry_on
+      flags:
+      - accessibility
+      - vision
+      - electronics
+      reason: Vision/mobility issues - phone with large buttons or voice activation
+
+# ========================================
+# SERVICE ANIMAL & PET REGULATORY RULES
+# ========================================
+
+- id: rule.service_animal.dot_forms.v1
+  family: wellbeing
+  priority: 176
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - special_needs
+  description: Service animal travel may require U.S. DOT forms
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - ServiceAnimal
+  then:
+    emit_tasks:
+    - task.service_animal_dot_form
+
+- id: rule.special.pet.us_entry_cdc.v1
+  family: wellbeing
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - special_needs
+    - travelType
+  description: Dogs entering US require CDC import documentation
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Pet
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_tasks:
+    - task.pet_cdc_dog_import_form
+
+# ========================================
+# ACCESSIBILITY - BATTERY-POWERED MOBILITY
+# ========================================
+
+- id: rule.accessibility.mobility.battery_notification.v1
+  family: wellbeing
+  priority: 173
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - special_needs
+  description: Battery-powered mobility devices require airline notification
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Mobility
+  then:
+    emit_tasks:
+    - task.wheelchair_battery_airline_notification
+

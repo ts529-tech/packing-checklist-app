@@ -1,0 +1,1369 @@
+# Regulatory (Tsa/Faa Compliance) Rules Catalog
+# Consolidated from 10 files
+# Total rules: 45
+
+rules:
+- id: rule.docs.passport_mandatory_international.v1
+  family: regulatory
+  priority: 200
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: International travel requires valid passport
+  when:
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_items:
+    - item_id: DOC-PASSPORT
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - documents
+      - safety_critical
+      reason: International travel requires valid passport
+    emit_facts:
+    - predicate: requires_passport
+      args:
+      - true
+    emit_tasks: []
+- id: rule.docs.id_mandatory_domestic.v1
+  family: regulatory
+  priority: 190
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: Domestic air travel requires government-issued ID
+  when:
+    - field: context.travelType
+      operator: ==
+      value: Domestic
+  then:
+    emit_items:
+    - item_id: DOC-ID
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - documents
+      - safety_critical
+      reason: Domestic air travel requires government-issued ID
+- id: rule.docs.visa_if_required.v1
+  family: regulatory
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+    - destination_requires_visa
+  description: Bring visa documentation if destination requires it
+  when:
+    all:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: destination_requires_visa
+        args:
+        - true
+  then:
+    emit_items:
+    - item_id: DOC-VISA
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - documents
+      - pretrip
+      reason: Destination requires visa - bring visa documents
+    emit_tasks:
+    - task.verify_visa
+- id: rule.docs.booking_confirmations.v1
+  family: regulatory
+  priority: 160
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+  description: Booking confirmations required for most trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: DOC-BOOKING
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - documents
+      - travel_prep
+      reason: Booking confirmations - hotels/airlines may request proof of reservation
+- id: rule.docs.travel_insurance.v1
+  family: regulatory
+  priority: 155
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    - duration_days
+  description: Travel insurance recommended for international or long trips
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+  then:
+    emit_items:
+    - item_id: DOC-INSURANCE
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - documents
+      - safety
+      reason: Travel insurance - important safety net for medical emergencies and
+        trip disruptions
+- id: rule.docs.vaccination_card.v1
+  family: regulatory
+  priority: 170
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety_critical
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: Vaccination card for international travel
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_items:
+    - item_id: DOC-VACCINATION
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - documents
+      - medical
+      - safety_critical
+      reason: Vaccination card - many countries require proof of vaccination (COVID,
+        yellow fever, etc.)
+    emit_tasks:
+    - task.check_vaccination_requirements
+- id: rule.docs.emergency_contacts.v1
+  family: regulatory
+  priority: 160
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+  description: Emergency contact information for international travel
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_items:
+    - item_id: DOC-EMERGENCY
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - documents
+      - safety
+      reason: Emergency contacts - critical safety information including local embassy,
+        medical contacts
+- id: rule.docs.itinerary.v1
+  family: regulatory
+  priority: 145
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    - purpose
+  description: Travel itinerary helps stay organized
+  when:
+    any:
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+    - field: context.purpose
+      operator: ==
+      value: Business
+  then:
+    emit_items:
+    - item_id: DOC-ITINERARY
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - documents
+      - organization
+      reason: Travel itinerary - stay organized with flight times, hotel addresses,
+        reservations
+- id: rule.tsa.aerosols.carry_on_limit.v1
+  family: regulatory_tsa
+  priority: 158
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    parameterizable: false
+  description: Aerosols in carry-on limited to 3.4oz per TSA 3-1-1 rule
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - field: context.duration_days
+      operator: '>='
+      value: 1
+  then:
+    emit_tasks:
+    - task.tsa_aerosols_carry_on
+    add_facts:
+    - predicate: aerosols_restricted
+      args:
+      - true
+- id: rule.tsa.aerosols.checked_limits.v1
+  family: regulatory_tsa
+  priority: 155
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+  description: Aerosols in checked baggage limited to 18oz per container, 70oz total
+    (FAA regulation)
+  when:
+  - field: context.luggage
+    operator: ==
+    value: Checked
+  then:
+    emit_tasks:
+    - task.tsa_aerosols_checked_limits
+- id: rule.tsa.aerosols.flammable_prohibited.v1
+  family: regulatory_tsa
+  priority: 160
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+      - duration_days
+    parameterizable: false
+  description: Flammable aerosols prohibited in both carry-on and checked bags
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_flammable_aerosols_prohibited
+- id: rule.tsa.aerosols.solid_alternatives.v1
+  family: regulatory_tsa
+  priority: 150
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - luggage
+  description: Suggest solid alternatives to aerosols for carry-on travelers
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: PER-SOLID-DEODORANT
+      criticality: recommended
+      placement: any
+      flags:
+      - tsa_unrestricted
+      - toiletries
+      reason: Solid deodorant (stick) - no TSA liquid restrictions, easier for carry-on
+    emit_tasks:
+    - task.tsa_solid_toiletries_tip
+- id: rule.tsa.electronics.laptop_removal_required.v1
+  family: regulatory_tsa
+  priority: 148
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    - has_tsa_precheck
+    parameterizable: false
+  description: Laptops and large electronics must be removed from bag for screening
+    (unless TSA PreCheck)
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - any:
+      - field: context.has_tsa_precheck
+        operator: ==
+        value: false
+      - field: context.has_tsa_precheck
+        operator: ==
+        value: null
+  then:
+    emit_tasks:
+    - task.tsa_remove_electronics
+    add_facts:
+    - predicate: must_remove_electronics
+      args:
+      - true
+- id: rule.tsa.electronics.power_on_requirement.v1
+  family: regulatory_tsa
+  priority: 145
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: TSA may require you to power on electronic devices
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.tsa_power_on_devices
+- id: rule.tsa.electronics.checkpoint_friendly_bag.v1
+  family: regulatory_tsa
+  priority: 142
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - luggage
+    - has_tsa_precheck
+  description: TSA checkpoint-friendly bags allow laptop to remain inside during screening
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - any:
+      - field: context.has_tsa_precheck
+        operator: ==
+        value: false
+      - field: context.has_tsa_precheck
+        operator: ==
+        value: null
+  then:
+    emit_items:
+    - item_id: TRV-CHECKPOINT-FRIENDLY-BAG
+      criticality: optional
+      placement: carry_on
+      flags:
+      - tsa_optimized
+      - convenience
+      reason: TSA checkpoint-friendly bag - laptop can stay inside (unfolds flat for
+        X-ray)
+    emit_tasks:
+    - task.tsa_checkpoint_bag_info
+- id: rule.tsa.electronics.lithium_battery_carry_on.v1
+  family: regulatory_tsa
+  priority: 150
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys: []
+    parameterizable: false
+  description: Devices with lithium batteries should be in carry-on (fire safety)
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_electronics_carry_on_recommended
+- id: rule.tsa.electronics.smart_luggage_battery.v1
+  family: regulatory_tsa
+  priority: 152
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys: []
+  description: Smart luggage with non-removable batteries prohibited in checked bags
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_smart_luggage_battery_rule
+- id: rule.tsa.firearms.hunting_shooting_trip.v1
+  family: regulatory_tsa
+  priority: 178
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - activities
+    parameterizable: false
+  description: Firearms and hunting equipment require special TSA procedures
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - hunting
+    - shooting
+    - firearms
+  then:
+    emit_tasks:
+    - task.tsa_firearms_declaration
+    - task.tsa_firearms_legal_compliance
+    - task.tsa_firearms_airline_policy
+    add_facts:
+    - predicate: traveling_with_firearm
+      args:
+      - true
+- id: rule.tsa.firearms.ammunition_rules.v1
+  family: regulatory_tsa
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - activities
+  description: Ammunition must be securely packed in checked baggage only
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - hunting
+    - shooting
+    - firearms
+  then:
+    emit_tasks:
+    - task.tsa_ammunition_packing
+- id: rule.tsa.firearms.prohibited_carry_on.v1
+  family: regulatory_tsa
+  priority: 180
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys: []
+  description: Firearms, ammunition, and firearm parts absolutely prohibited in carry-on
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_firearms_carry_on_prohibited
+- id: rule.tsa.firearms.bb_guns_air_guns.v1
+  family: regulatory_tsa
+  priority: 172
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - activities
+  description: BB guns, pellet guns, and paintball markers allowed in checked bags
+    only
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - shooting
+    - hunting
+    - paintball
+    - airsoft
+  then:
+    emit_tasks:
+    - task.tsa_air_guns_rules
+- id: rule.tsa.firearms.hunting_knives.v1
+  family: regulatory_tsa
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - activities
+  description: Hunting knives and tools must be in checked baggage
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - hunting
+    - fishing
+    - camping
+  then:
+    emit_tasks:
+    - task.tsa_hunting_knives_checked
+- id: rule.tsa.food.solid_vs_liquid.v1
+  family: regulatory_tsa
+  priority: 152
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    parameterizable: false
+  description: Solid food allowed in carry-on, liquid/gel food subject to 3-1-1 rule
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - field: context.duration_days
+      operator: '>='
+      value: 1
+  then:
+    emit_tasks:
+    - task.tsa_food_solid_vs_liquid
+    add_facts:
+    - predicate: carrying_food
+      args:
+      - true
+- id: rule.tsa.food.ice_packs_frozen_solid.v1
+  family: regulatory_tsa
+  priority: 150
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    - specialNeeds
+  description: Ice packs must be completely frozen solid to pass through checkpoint
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - any:
+      - field: context.specialNeeds
+        operator: in
+        value:
+        - Medical
+        - Children
+      - field: facts
+        operator: contains_fact
+        value:
+          predicate: carrying_food
+          args:
+          - true
+  then:
+    emit_items:
+    - item_id: TRV-ICE-PACK
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - tsa_conditional
+      - medical_support
+      reason: Ice pack for medications or baby formula - must be frozen solid at checkpoint
+    emit_tasks:
+    - task.tsa_ice_packs_frozen
+- id: rule.tsa.food.international_restrictions.v1
+  family: regulatory_tsa
+  priority: 155
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: International travelers face customs restrictions on food items
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.tsa_food_international_customs
+- id: rule.tsa.food.hawaii_puerto_rico_usvi.v1
+  family: regulatory_tsa
+  priority: 153
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - destination
+  description: Flights from Hawaii, Puerto Rico, USVI to mainland have fruit/plant
+    restrictions
+  when:
+  - field: context.destination
+    operator: in
+    value:
+    - Hawaii
+    - Puerto Rico
+    - US Virgin Islands
+    - Guam
+  then:
+    emit_tasks:
+    - task.tsa_food_hawaii_mainland_restriction
+- id: rule.tsa.food.checkpoint_screening.v1
+  family: regulatory_tsa
+  priority: 148
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - luggage
+  description: Food items may require additional screening and bag uncluttering
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - field: context.duration_days
+      operator: '>='
+      value: 2
+  then:
+    emit_tasks:
+    - task.tsa_food_screening_tips
+- id: rule.tsa.food.live_lobster.v1
+  family: regulatory_tsa
+  priority: 145
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - activities
+    - destination
+  description: Live lobster allowed in carry-on with airline approval
+  when:
+  - field: context.destination
+    operator: in
+    value:
+    - Maine
+    - Boston
+    - New England
+  then:
+    emit_tasks:
+    - task.tsa_live_lobster_rules
+- id: rule.tsa.liquids.quart_bag.v1
+  family: regulatory_tsa
+  priority: 160
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+  description: Carry-on liquids require TSA-compliant quart bag (3-1-1 rule)
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_liquids
+        args:
+        - true
+  then:
+    emit_items:
+    - item_id: TRV-TSA-QUART-BAG
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - tsa_compliant
+      - regulatory
+      - organization
+      reason: TSA 3-1-1 rule - quart-size clear bag required for liquids in carry-on
+    emit_tasks:
+    - task.pack_quart_bag
+- id: rule.tsa.liquids.travel_size_recommendation.v1
+  family: regulatory_tsa
+  priority: 155
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    - duration_days
+  description: Short trips with carry-on should use travel-size toiletries
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - field: context.duration_days
+      operator: <=
+      value: 7
+  then:
+    emit_facts:
+    - predicate: recommend_travel_size
+      args:
+      - true
+    emit_tasks:
+    - task.get_travel_size
+- id: rule.tsa.liquids.checked_no_restriction.v1
+  family: regulatory_tsa
+  priority: 150
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+  description: Checked luggage has no liquid size restrictions
+  when:
+    all:
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_facts:
+    - predicate: tsa_liquids_unrestricted
+      args:
+      - true
+- id: rule.tsa.medical_liquids_exemption.v1
+  family: regulatory_tsa
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    - specialNeeds
+    parameterizable: false
+  description: Medically necessary liquids exempt from 3-1-1 rule but must be declared
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - any:
+      - field: context.specialNeeds
+        operator: in
+        value:
+        - Medical
+        - Children
+        - Pregnant
+      - field: facts
+        operator: contains_fact
+        value:
+          predicate: has_prescriptions
+          args:
+          - true
+  then:
+    emit_tasks:
+    - task.tsa_declare_medical_liquids
+    add_facts:
+    - predicate: has_medical_liquid_exemption
+      args:
+      - true
+- id: rule.tsa.baby_formula_breast_milk.v1
+  family: regulatory_tsa
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - specialNeeds
+  description: Baby formula and breast milk exempt from liquid limits
+  when:
+  - field: context.specialNeeds
+    operator: ==
+    value: Children
+  then:
+    emit_items:
+    - item_id: MED-BABY-FORMULA
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical_exemption
+      - tsa_liquid_exempt
+      - children
+      reason: Baby formula/breast milk - TSA allows any quantity, must be declared
+        at checkpoint
+    emit_tasks:
+    - task.tsa_baby_formula_screening
+- id: rule.tsa.powders_screening.v1
+  family: regulatory_tsa
+  priority: 160
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    parameterizable: false
+  description: Powders over 12oz subject to additional TSA screening
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_tasks:
+    - task.tsa_powder_screening
+    add_facts:
+    - predicate: has_powders_carryon
+      args:
+      - true
+- id: rule.tsa.baby_powder_makeup.v1
+  family: regulatory_tsa
+  priority: 155
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    - specialNeeds
+  description: Baby powder and makeup powders allowed but may require additional screening
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+    - any:
+      - field: context.specialNeeds
+        operator: ==
+        value: Children
+      - field: context.purpose
+        operator: in
+        value:
+        - Business
+        - Formal
+  then:
+    emit_tasks:
+    - task.tsa_powder_containers_accessible
+- id: rule.tsa.precheck.expedited_screening.v1
+  family: contextual_tsa_precheck
+  priority: 145
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - has_tsa_precheck
+    parameterizable: false
+  description: TSA PreCheck allows expedited screening with fewer restrictions
+  when:
+  - field: context.has_tsa_precheck
+    operator: ==
+    value: true
+  then:
+    emit_items:
+    - item_id: DOC-GLOBAL-ENTRY-CARD
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - documents
+      - tsa_precheck
+      - expedited_screening
+      reason: TSA PreCheck - bring Known Traveler Number card or have it in airline
+        profile
+    emit_tasks:
+    - task.tsa_precheck_benefits
+    add_facts:
+    - predicate: tsa_precheck_enrolled
+      args:
+      - true
+    - predicate: laptop_removal_waived
+      args:
+      - true
+    - predicate: liquids_bag_waived
+      args:
+      - true
+- id: rule.tsa.precheck.laptop_stays_in_bag.v1
+  family: contextual_tsa_precheck
+  priority: 140
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - has_tsa_precheck
+  description: TSA PreCheck members can keep laptops in bag during screening
+  when:
+  - field: context.has_tsa_precheck
+    operator: ==
+    value: true
+  then:
+    emit_tasks:
+    - task.tsa_precheck_laptop_in_bag
+- id: rule.tsa.precheck.liquids_relaxed.v1
+  family: contextual_tsa_precheck
+  priority: 138
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - has_tsa_precheck
+  description: TSA PreCheck members still follow 3-1-1 but don't need to remove liquids
+    bag
+  when:
+  - field: context.has_tsa_precheck
+    operator: ==
+    value: true
+  then:
+    emit_tasks:
+    - task.tsa_precheck_liquids_note
+- id: rule.tsa.no_precheck.standard_screening.v1
+  family: contextual_tsa_precheck
+  priority: 135
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - has_tsa_precheck
+  description: Without TSA PreCheck, prepare for standard screening procedures
+  when:
+  - field: context.has_tsa_precheck
+    operator: ==
+    value: false
+  then:
+    emit_tasks:
+    - task.tsa_standard_screening_prep
+    add_facts:
+    - predicate: standard_tsa_screening
+      args:
+      - true
+- id: rule.tsa.sharp_objects.carry_on_prohibited.v1
+  family: regulatory_tsa
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    parameterizable: false
+  description: Sharp objects prohibited in carry-on baggage per TSA regulations
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_tasks:
+    - task.tsa_sharp_objects_warning
+    add_facts:
+    - predicate: tsa_sharp_objects_restricted
+      args:
+      - true
+- id: rule.tsa.scissors_small_allowed.v1
+  family: regulatory_tsa
+  priority: 172
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+  description: Scissors under 4 inches allowed in carry-on
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_tasks:
+    - task.tsa_scissors_guideline
+- id: rule.tsa.safety_razors.v1
+  family: regulatory_tsa
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+  description: Safety razors allowed if blade removed, disposable razors fully allowed
+  when:
+    all:
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_tasks:
+    - task.tsa_razor_guideline
+- id: rule.tsa.sports_bludgeon.checked_only.v1
+  family: regulatory_tsa
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+    - activities
+    parameterizable: false
+  description: Sports equipment that can be used as a bludgeon must be checked
+  when:
+    all:
+    - field: context.activities
+      operator: intersects
+      value:
+      - skiing
+      - snowboarding
+      - baseball
+      - golf
+      - hockey
+      - climbing
+      - hiking
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_tasks:
+    - task.tsa_sports_equipment_checked
+    add_facts:
+    - predicate: has_large_sports_equipment
+      args:
+      - true
+- id: rule.tsa.ice_axes_crampons.v1
+  family: regulatory_tsa
+  priority: 168
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - activities
+  description: Ice axes and climbing equipment with sharp points must be checked
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - climbing
+    - mountaineering
+    - ice climbing
+  then:
+    emit_tasks:
+    - task.tsa_climbing_sharp_tools
+- id: rule.tsa.fishing_equipment.v1
+  family: regulatory_tsa
+  priority: 165
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - activities
+  description: Fishing hooks and tackle with sharp points must be checked
+  when:
+  - field: context.activities
+    operator: contains
+    value: fishing
+  then:
+    emit_tasks:
+    - task.tsa_fishing_sharp_tackle
+
+# ========================================
+# PASSPORT VALIDITY & DOCUMENTATION RULES
+# ========================================
+
+- id: rule.docs.passport_validity_warning.v1
+  family: regulatory
+  priority: 195
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: Passport must be valid 6+ months beyond return date for international travel
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.passport_validity_check
+
+- id: rule.docs.passport_blank_pages.v1
+  family: regulatory
+  priority: 190
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: Passport requires blank pages for visa stamps
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.passport_blank_pages_check
+
+- id: rule.docs.child_travel_consent.v1
+  family: regulatory
+  priority: 178
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+    - special_needs
+  description: Children traveling internationally may need consent documentation
+  when:
+    all:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Children
+  then:
+    emit_tasks:
+    - task.child_travel_consent_letter
+
+# ========================================
+# TSA BATTERY & ELECTRONICS RULES
+# ========================================
+
+- id: rule.tsa.batteries.spare_carryon_mandatory.v1
+  family: regulatory_tsa
+  priority: 185
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - duration_days
+  description: Spare lithium batteries and power banks must be in carry-on only
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_spare_batteries_carryon
+
+- id: rule.tsa.vapes.carryon_only.v1
+  family: regulatory_tsa
+  priority: 175
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - duration_days
+  description: E-cigarettes and vapes must be in carry-on only
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_vapes_carryon
+
+# ========================================
+# TSA PROHIBITED & RESTRICTED ITEMS
+# ========================================
+
+- id: rule.tsa.lighters.one_allowed.v1
+  family: regulatory_tsa
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - duration_days
+  description: Lighter restrictions - one allowed, torch prohibited
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_lighter_rules
+
+- id: rule.tsa.matches.safety_only.v1
+  family: regulatory_tsa
+  priority: 168
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - duration_days
+  description: Matches restrictions - safety matches only, carry-on only
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_matches_rules
+
+- id: rule.tsa.tools.length_restrictions.v1
+  family: regulatory_tsa
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - luggage
+  description: Tools must be 7 inches or less for carry-on
+  when:
+  - field: context.luggage
+    operator: in
+    value:
+    - Carry-on
+    - Personal
+  then:
+    emit_tasks:
+    - task.tsa_tools_length
+
+- id: rule.tsa.explosives.prohibited_items.v1
+  family: regulatory_tsa
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: regulatory
+    context_keys:
+    - duration_days
+    - activities
+  description: Fireworks and flares prohibited in all baggage
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.tsa_fireworks_flares_prohibited

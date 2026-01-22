@@ -1,0 +1,127 @@
+# Snow sports and winter activity rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.activity.skiing.v1
+  family: activities
+  priority: 130
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Ski/snowboard gear for winter sports
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - skiing
+    - snowboarding
+  then:
+    emit_items:
+    - item_id: ACT-SKI
+      criticality: recommended
+      placement: checked
+      flags:
+      - activity
+      - winter_sports
+      - equipment
+      reason: Skiing/snowboarding activity - bring personal gear or plan to rent at
+        destination
+- id: rule.activity.snow_sports.essential_gear.v1
+  family: activities
+  priority: 132
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Snow sports require specific cold-weather gear
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - skiing
+    - snowboarding
+  then:
+    emit_items:
+    - item_id: ACT-SKI-GOGGLES
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - safety
+      - vision
+      reason: Snow sports - ski goggles protect eyes and enhance visibility
+    - item_id: ACT-SNOW-GLOVES
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - safety
+      reason: Snow sports - waterproof insulated gloves essential for warmth
+    - item_id: ACT-THERMAL-BASE-LAYER
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - clothing
+      reason: Snow sports - thermal base layers for temperature regulation
+    - item_id: ACT-NECK-GAITER
+      criticality: optional
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - accessory
+      reason: Snow sports - neck gaiter protects face from wind and cold
+    - item_id: ACT-WATERPROOF-PANTS
+      criticality: recommended
+      placement: checked
+      flags:
+      - snow_sports
+      - warmth
+      - waterproof
+      reason: Snow sports - waterproof pants keep you dry on slopes
+- id: rule.activity.snow_sports.comfort_items.v1
+  family: activities
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Snow sports comfort and safety items
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - skiing
+    - snowboarding
+  then:
+    emit_items:
+    - item_id: ACT-HAND-WARMERS
+      criticality: optional
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - comfort
+      reason: Snow sports - hand warmers for extra warmth on cold days
+    - item_id: ACT-SKI-SOCKS
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - comfort
+      reason: Snow sports - specialized ski socks prevent blisters and cold feet

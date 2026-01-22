@@ -1,0 +1,243 @@
+# Weather-conditional item rules
+# Family: contextual_weather
+# Priority: Medium (120-140)
+
+rules:
+  - id: "rule.weather.cold_triggers_layers.v1"
+    family: "contextual_weather"
+    priority: 135
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "expert_knowledge"
+      context_keys:
+        - "temperature_f"
+        - "duration_days"
+      parameterizable: true  # Can be personalized
+
+    description: "Cold weather requires warm layers"
+
+    parameters:
+      temp_threshold_cold: 45  # Can be learned per-user
+      temp_threshold_freezing: 32
+
+    when:
+      any:
+        - field: "context.temperature_f"
+          operator: "<="
+          value: "{{ parameters.temp_threshold_cold }}"
+        - field: "context.temp_category"
+          operator: "in"
+          value: ["cold", "freezing"]
+
+    then:
+      emit_items:
+        - item_id: "CLO-WEATHER"
+          criticality: "recommended"
+          placement: "any"
+          flags:
+            - "weather"
+            - "cold"
+            - "comfort"
+          reason: "Cold weather ({{context.temperature_f}}°F) - bring warm layers"
+          context_match_score: "{{ (45 - context.temperature_f) / 45 }}"  # 0-1
+
+      emit_facts:
+        - predicate: "cold_weather"
+          args: [true]
+
+  - id: "rule.weather.freezing_requires_insulation.v1"
+    family: "contextual_weather"
+    priority: 140
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys:
+        - "temperature_f"
+
+    description: "Freezing temperatures require serious insulation"
+
+    when:
+      any:
+        - field: "context.temperature_f"
+          operator: "<"
+          value: 32
+        - field: "context.temp_category"
+          operator: "=="
+          value: "freezing"
+
+    then:
+      emit_items:
+        - item_id: "CLO-WEATHER"
+          criticality: "mandatory"
+          placement: "any"
+          flags:
+            - "weather"
+            - "freezing"
+            - "safety"
+          reason: "Freezing temperatures - insulated clothing essential for safety"
+
+      emit_facts:
+        - predicate: "freezing_weather"
+          args: [true]
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.cold_weather_prep"
+
+  - id: "rule.weather.rain_triggers_protection.v1"
+    family: "contextual_weather"
+    priority: 130
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "statistical_correlation"
+      context_keys:
+        - "precip_prob"
+      parameterizable: true
+
+    description: "Rain risk requires rain protection gear"
+
+    parameters:
+      rain_prob_threshold: 0.4  # 40% probability threshold
+
+    when:
+      any:
+        - field: "context.precip_prob"
+          operator: ">="
+          value: "{{ parameters.rain_prob_threshold }}"
+        - field: "context.weather_condition"
+          operator: "in"
+          value: ["rain", "showers", "thunderstorms"]
+
+    then:
+      emit_items:
+        - item_id: "CLO-WEATHER"
+          criticality: "recommended"
+          placement: "any"
+          flags:
+            - "weather"
+            - "rain"
+            - "comfort"
+          reason: "Rain likely ({{context.precip_prob}}% chance) - bring rain protection"
+          context_match_score: "{{ context.precip_prob }}"
+
+      emit_facts:
+        - predicate: "rain_risk"
+          args: [true]
+
+  - id: "rule.weather.hot_humid_requires_breathable.v1"
+    family: "contextual_weather"
+    priority: 125
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "expert_knowledge"
+      context_keys:
+        - "temperature_f"
+        - "humidity"
+
+    description: "Hot and humid weather requires breathable, light clothing"
+
+    when:
+      all:
+        - field: "context.temperature_f"
+          operator: ">="
+          value: 80
+        - field: "context.humidity"
+          operator: ">="
+          value: 0.65
+
+    then:
+      emit_facts:
+        - predicate: "hot_humid_weather"
+          args: [true]
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.hot_weather_clothing"
+
+  - id: "rule.weather.sun_protection.v1"
+    family: "contextual_weather"
+    priority: 120
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys:
+        - "temperature_f"
+        - "outdoor_ratio"
+
+    description: "Sun exposure requires protection"
+
+    when:
+      all:
+        - field: "context.temperature_f"
+          operator: ">="
+          value: 70
+        - any:
+            - field: "context.outdoor_ratio"
+              operator: ">="
+              value: 0.5
+            - field: "context.activities"
+              operator: "intersects"
+              value: ["beach", "hiking", "sightseeing", "outdoor"]
+
+    then:
+      emit_items:
+        - item_id: "PER-SUNSCREEN"
+          criticality: "recommended"
+          placement: "any"
+          flags:
+            - "sun_protection"
+            - "safety"
+          reason: "Outdoor activities in warm weather - sun protection recommended"
+
+      emit_facts:
+        - predicate: "sun_exposure_risk"
+          args: [true]
+
+  # ========================================================================
+  # WINTER HAT / BEANIE
+  # ========================================================================
+  - id: "rule.weather.winter_hat.v1"
+    family: "contextual_weather"
+    priority: 135
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "expert_knowledge"
+      context_keys: ["temperature_f", "temp_category"]
+      parameterizable: true
+
+    description: "Winter hat/beanie for cold weather"
+
+    when:
+      any:
+        - field: "context.temperature_f"
+          operator: "<="
+          value: 40
+        - field: "context.temp_category"
+          operator: "in"
+          value: ["freezing", "cold"]
+
+    then:
+      emit_items:
+        - item_id: "CLO-BEANIE"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["cold_weather", "clothing"]
+          reason: "Winter hat/beanie - essential for cold weather heat retention (prevent 30-40% heat loss through head)"

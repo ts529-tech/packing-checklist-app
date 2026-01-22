@@ -1,0 +1,82 @@
+# TSA sports equipment restriction rules
+# Family: regulatory_tsa
+# Priority: High (165-170)
+
+rules:
+  - id: "rule.tsa.sports_bludgeon.checked_only.v1"
+    family: "regulatory_tsa"
+    priority: 170
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["luggage", "activities"]
+      parameterizable: false
+
+    description: "Sports equipment that can be used as a bludgeon must be checked"
+
+    when:
+      all:
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["skiing", "snowboarding", "baseball", "golf", "hockey", "climbing", "hiking"]
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_sports_equipment_checked"
+
+      add_facts:
+        - predicate: "has_large_sports_equipment"
+          args: [true]
+
+  - id: "rule.tsa.ice_axes_crampons.v1"
+    family: "regulatory_tsa"
+    priority: 168
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["activities"]
+
+    description: "Ice axes and climbing equipment with sharp points must be checked"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["climbing", "mountaineering", "ice climbing"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_climbing_sharp_tools"
+
+  - id: "rule.tsa.fishing_equipment.v1"
+    family: "regulatory_tsa"
+    priority: 165
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["activities"]
+
+    description: "Fishing hooks and tackle with sharp points must be checked"
+
+    when:
+      - field: "context.activities"
+        operator: "contains"
+        value: "fishing"
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_fishing_sharp_tackle"

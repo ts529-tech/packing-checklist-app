@@ -1,0 +1,142 @@
+# Camping activity rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.activity.camping.shelter_essentials.v1
+  family: activities
+  priority: 135
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Camping requires shelter and sleeping equipment
+  when:
+  - field: context.activities
+    operator: contains
+    value: camping
+  then:
+    emit_items:
+    - item_id: ACT-TENT
+      criticality: mandatory
+      placement: checked
+      flags:
+      - camping
+      - shelter
+      - essential
+      reason: Camping - tent provides shelter and protection
+    - item_id: ACT-SLEEPING-BAG
+      criticality: mandatory
+      placement: checked
+      flags:
+      - camping
+      - sleep
+      - essential
+      reason: Camping - sleeping bag essential for warmth and comfort
+    - item_id: ACT-SLEEPING-PAD
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - sleep
+      - comfort
+      reason: Camping - sleeping pad for insulation from ground
+    - item_id: ACT-CAMPING-PILLOW
+      criticality: optional
+      placement: any
+      flags:
+      - camping
+      - comfort
+      reason: Camping - inflatable pillow adds comfort to sleep
+- id: rule.activity.camping.cooking_gear.v1
+  family: activities
+  priority: 132
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Camping requires cooking and food preparation equipment
+  when:
+  - field: context.activities
+    operator: contains
+    value: camping
+  then:
+    emit_items:
+    - item_id: ACT-CAMPING-STOVE
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - cooking
+      - essential
+      reason: Camping - portable stove for meal preparation
+    - item_id: ACT-CAMPING-COOKWARE
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - cooking
+      reason: Camping - compact cookware set for preparing meals
+    - item_id: ACT-FIRE-STARTER
+      criticality: recommended
+      placement: any
+      flags:
+      - camping
+      - survival
+      - safety
+      reason: Camping - waterproof matches or fire starter for campfires
+- id: rule.activity.camping.survival_tools.v1
+  family: activities
+  priority: 130
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Camping requires safety and survival tools
+  when:
+  - field: context.activities
+    operator: contains
+    value: camping
+  then:
+    emit_items:
+    - item_id: ACT-FLASHLIGHT
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - camping
+      - safety
+      - lighting
+      reason: Camping - flashlight or headlamp essential for nighttime
+    - item_id: ACT-CAMPING-KNIFE
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - tool
+      - safety
+      reason: Camping - multi-tool or knife for various tasks (checked bag only)
+    - item_id: ACT-WATER-PURIFICATION
+      criticality: recommended
+      placement: any
+      flags:
+      - camping
+      - safety
+      - water
+      reason: Camping - water purification for safe drinking water
+    - item_id: MED-FIRSTAID
+      criticality: mandatory
+      placement: any
+      flags:
+      - camping
+      - medical
+      - safety
+      reason: Camping - comprehensive first aid kit for remote locations

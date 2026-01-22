@@ -1,0 +1,126 @@
+# TSA firearms and ammunition rules
+# Family: regulatory_tsa
+# Priority: Very High (170-180)
+
+rules:
+  - id: "rule.tsa.firearms.hunting_shooting_trip.v1"
+    family: "regulatory_tsa"
+    priority: 178
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["activities"]
+      parameterizable: false
+
+    description: "Firearms and hunting equipment require special TSA procedures"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["hunting", "shooting", "firearms"]
+
+    then:
+      # Task catalog references
+      emit_tasks:
+        - "task.tsa_firearms_declaration"
+        - "task.tsa_firearms_legal_compliance"
+        - "task.tsa_firearms_airline_policy"
+
+      add_facts:
+        - predicate: "traveling_with_firearm"
+          args: [true]
+
+  - id: "rule.tsa.firearms.ammunition_rules.v1"
+    family: "regulatory_tsa"
+    priority: 175
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["activities"]
+
+    description: "Ammunition must be securely packed in checked baggage only"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["hunting", "shooting", "firearms"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_ammunition_packing"
+
+  - id: "rule.tsa.firearms.prohibited_carry_on.v1"
+    family: "regulatory_tsa"
+    priority: 180
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: []
+
+    description: "Firearms, ammunition, and firearm parts absolutely prohibited in carry-on"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_firearms_carry_on_prohibited"
+
+  - id: "rule.tsa.firearms.bb_guns_air_guns.v1"
+    family: "regulatory_tsa"
+    priority: 172
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["activities"]
+
+    description: "BB guns, pellet guns, and paintball markers allowed in checked bags only"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["shooting", "hunting", "paintball", "airsoft"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_air_guns_rules"
+
+  - id: "rule.tsa.firearms.hunting_knives.v1"
+    family: "regulatory_tsa"
+    priority: 170
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["activities"]
+
+    description: "Hunting knives and tools must be in checked baggage"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["hunting", "fishing", "camping"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_hunting_knives_checked"

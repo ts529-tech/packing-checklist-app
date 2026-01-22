@@ -1,0 +1,32 @@
+# Hot weather and heat protection rules
+# Family: contextual
+# Priority: Medium (120-135)
+
+rules:
+- id: rule.weather.hot_humid_requires_breathable.v1
+  family: contextual
+  priority: 125
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - temperature_f
+    - humidity
+  description: Hot and humid weather requires breathable, light clothing
+  when:
+    all:
+    - field: context.temperature_f
+      operator: '>='
+      value: 80
+    - field: context.humidity
+      operator: '>='
+      value: 0.65
+  then:
+    emit_facts:
+    - predicate: hot_humid_weather
+      args:
+      - true
+    emit_tasks:
+    - task.hot_weather_clothing

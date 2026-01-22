@@ -1,0 +1,200 @@
+# International travel destination rules
+# Family: contextual
+# Priority: Medium (110-135)
+
+rules:
+- id: rule.destination.power_adapter_voltage_mismatch.v1
+  family: contextual
+  priority: 145
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: essential_equipment
+    evidence_type: technical_requirement
+    context_keys:
+    - destination_voltage
+    - plug_types
+  description: Different voltage or plug type requires adapter
+  when:
+    any:
+    - field: context.destination_voltage
+      operator: '!='
+      value: 120
+    - field: context.plug_types
+      operator: not_contains
+      value: A
+  then:
+    emit_items:
+    - item_id: ELE-ADAPTER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - electronics
+      - destination_specific
+      reason: Destination uses different voltage or plug types - adapter required
+    emit_tasks:
+    - task.verify_voltage_compatibility
+- id: rule.destination.universal_adapter_multiple_destinations.v1
+  family: contextual
+  priority: 140
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+  description: International travel benefits from universal adapter
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.universal_adapter_recommendation
+- id: rule.destination.tropical_monsoon_rain_gear.v1
+  family: contextual
+  priority: 135
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: weather_protection
+    evidence_type: climate_data
+    context_keys:
+    - climate_zone
+  description: Tropical monsoon climates need rain protection
+  when:
+  - field: context.climate_zone
+    operator: in
+    value:
+    - tropical_monsoon
+    - tropical_subtropical
+  then:
+    emit_items:
+    - item_id: CLO-RAIN-JACKET
+      criticality: recommended
+      placement: any
+      flags:
+      - weather
+      - rain_protection
+      reason: Tropical monsoon climate - rain gear essential for sudden downpours
+    - item_id: TRV-UMBRELLA
+      criticality: optional
+      placement: any
+      flags:
+      - weather
+      - rain_protection
+      reason: Tropical climate - umbrella for rain and sun protection
+- id: rule.destination.desert_climate_sun_protection.v1
+  family: contextual
+  priority: 142
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: climate_data
+    context_keys:
+    - climate_zone
+  description: Desert climates require extra sun protection
+  when:
+  - field: context.climate_zone
+    operator: in
+    value:
+    - desert
+    - arid
+  then:
+    emit_items:
+    - item_id: PER-SUNSCREEN
+      criticality: recommended
+      placement: any
+      flags:
+      - safety
+      - sun_protection
+      reason: Desert climate - high UV exposure requires sun protection
+    - item_id: CLO-HAT
+      criticality: recommended
+      placement: any
+      flags:
+      - safety
+      - sun_protection
+      reason: Desert climate - hat essential for sun protection
+    - item_id: PER-LIPBALM
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - comfort
+      - dry_climate
+      reason: Desert climate - dry conditions require lip protection
+    emit_tasks:
+    - task.desert_hydration
+- id: rule.destination.foreign_currency.v1
+  family: contextual
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: financial
+    evidence_type: common_sense
+    context_keys:
+    - travelType
+    - destination_currency
+  description: International travel requires currency preparation
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_items:
+    - item_id: TRV-CASH
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - financial
+      - security
+      reason: International travel - local currency for tips, small vendors
+    emit_tasks:
+    - task.notify_credit_card
+    - task.exchange_currency
+- id: rule.destination.rfid_blocking.v1
+  family: contextual
+  priority: 120
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: security
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    parameterizable: true
+  description: International travel benefits from RFID protection
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_items:
+    - item_id: TRV-RFID-WALLET
+      criticality: optional
+      placement: carry_on
+      flags:
+      - security
+      - technology
+      reason: International travel - RFID blocking prevents electronic pickpocketing
+- id: rule.destination.proof_of_onward_travel.v1
+  family: contextual
+  priority: 144
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: documentation
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: Some countries require proof of onward travel
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.onward_travel_proof

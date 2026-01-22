@@ -1,0 +1,117 @@
+# TSA aerosol restriction rules
+# Family: regulatory_tsa
+# Priority: Medium-High (150-160)
+
+rules:
+  - id: "rule.tsa.aerosols.carry_on_limit.v1"
+    family: "regulatory_tsa"
+    priority: 158
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+      parameterizable: false
+
+    description: "Aerosols in carry-on limited to 3.4oz per TSA 3-1-1 rule"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - field: "context.duration_days"
+          operator: ">="
+          value: 1
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_aerosols_carry_on"
+
+      add_facts:
+        - predicate: "aerosols_restricted"
+          args: [true]
+
+  - id: "rule.tsa.aerosols.checked_limits.v1"
+    family: "regulatory_tsa"
+    priority: 155
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+
+    description: "Aerosols in checked baggage limited to 18oz per container, 70oz total (FAA regulation)"
+
+    when:
+      - field: "context.luggage"
+        operator: "=="
+        value: "Checked"
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_aerosols_checked_limits"
+
+  - id: "rule.tsa.aerosols.flammable_prohibited.v1"
+    family: "regulatory_tsa"
+    priority: 160
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: []
+      parameterizable: false
+
+    description: "Flammable aerosols prohibited in both carry-on and checked bags"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_flammable_aerosols_prohibited"
+
+  - id: "rule.tsa.aerosols.solid_alternatives.v1"
+    family: "regulatory_tsa"
+    priority: 150
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["luggage"]
+
+    description: "Suggest solid alternatives to aerosols for carry-on travelers"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - field: "context.duration_days"
+          operator: ">="
+          value: 3
+
+    then:
+      emit_items:
+        - item_id: "PER-SOLID-DEODORANT"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["tsa_unrestricted", "toiletries"]
+          reason: "Solid deodorant (stick) - no TSA liquid restrictions, easier for carry-on"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_solid_toiletries_tip"

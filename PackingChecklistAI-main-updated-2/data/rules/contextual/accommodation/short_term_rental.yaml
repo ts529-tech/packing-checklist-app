@@ -1,0 +1,110 @@
+# Short-term rental accommodation rules
+# Family: contextual
+# Priority: Medium (110-118)
+
+rules:
+- id: rule.accommodation.rental.kitchen_supplies.v1
+  family: contextual
+  priority: 115
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Short-term rentals with kitchen benefit from grocery supplies
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Short-Term Rental
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: TRV-REUSABLE-BAGS
+      criticality: optional
+      placement: any
+      flags:
+      - rental
+      - grocery
+      - convenience
+      reason: Rental - reusable bags for grocery shopping
+    emit_facts:
+    - predicate: has_kitchen_access
+      args:
+      - true
+- id: rule.accommodation.rental.check_in_preparation.v1
+  family: contextual
+  priority: 118
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+  description: Short-term rentals require specific check-in planning
+  when:
+  - field: context.accommodation
+    operator: ==
+    value: Short-Term Rental
+  then:
+    emit_tasks:
+    - task.rental_check_in_instructions
+    - task.rental_key_pickup_details
+    - task.rental_amenities_verification
+- id: rule.accommodation.extended_stay.laundry_supplies.v1
+  family: contextual
+  priority: 110
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Extended stays at any accommodation may need laundry
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+    - field: context.accommodation
+      operator: in
+      value:
+      - Hotel or Resort
+      - Short-Term Rental
+  then:
+    emit_tasks:
+    - task.laundry_service_check
+    - task.laundry_detergent_travel_size
+- id: rule.accommodation.rental.meal_planning.v1
+  family: contextual
+  priority: 112
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Extended rental stays benefit from meal planning
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Short-Term Rental
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_tasks:
+    - task.rental_kitchen_basics
+    - task.rental_grocery_delivery
+    - task.rental_local_markets

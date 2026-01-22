@@ -1,0 +1,134 @@
+# Men's grooming and personal care rules
+# Family: traveler
+# Priority: Medium (110-115)
+
+rules:
+- id: rule.demographic.gender.mens_grooming.v1
+  family: traveler
+  priority: 112
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: personal_care
+    evidence_type: common_sense
+    context_keys:
+    - gender
+    - duration_days
+  description: Men's grooming items for trips 3+ days
+  when:
+    all:
+    - field: context.gender
+      operator: in
+      value:
+      - Male
+      - male
+      - M
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: PER-SHAVING-KIT-MENS
+      criticality: optional
+      placement: any
+      flags:
+      - personal_care
+      - gender_specific
+      - grooming
+      reason: Men's grooming - shaving kit for maintaining appearance
+    - item_id: PER-BEARD-CARE
+      criticality: optional
+      placement: any
+      flags:
+      - personal_care
+      - gender_specific
+      - grooming
+      reason: Beard maintenance - beard care kit for grooming
+- id: rule.demographic.gender.womens_grooming.v1
+  family: traveler
+  priority: 112
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: personal_care
+    evidence_type: common_sense
+    context_keys:
+    - gender
+    - duration_days
+  description: Women's grooming and styling items
+  when:
+    all:
+    - field: context.gender
+      operator: in
+      value:
+      - Female
+      - female
+      - F
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: PER-MAKEUP-KIT
+      criticality: optional
+      placement: carry_on
+      flags:
+      - personal_care
+      - gender_specific
+      - grooming
+      reason: Women's grooming - makeup essentials
+    - item_id: PER-HAIR-STYLING
+      criticality: optional
+      placement: any
+      flags:
+      - personal_care
+      - gender_specific
+      - grooming
+      - electronics
+      reason: Women's grooming - hair styling tools and products
+    - item_id: PER-HAIR-ACCESSORIES
+      criticality: optional
+      placement: any
+      flags:
+      - personal_care
+      - gender_specific
+      - accessory
+      reason: Women's grooming - hair ties, clips, and accessories
+- id: rule.demographic.gender.womens_athletic.v1
+  family: traveler
+  priority: 114
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: athletic
+    evidence_type: expert_knowledge
+    context_keys:
+    - gender
+    - activities
+  description: Women's athletic wear for fitness activities
+  when:
+    all:
+    - field: context.gender
+      operator: in
+      value:
+      - Female
+      - female
+      - F
+    - field: context.activities
+      operator: intersects
+      value:
+      - gym
+      - fitness
+      - running
+      - yoga
+      - hiking
+  then:
+    emit_items:
+    - item_id: CLO-SPORTS-BRA
+      criticality: recommended
+      placement: any
+      flags:
+      - clothing
+      - gender_specific
+      - athletic
+      reason: Athletic activities - sports bra for comfort and support

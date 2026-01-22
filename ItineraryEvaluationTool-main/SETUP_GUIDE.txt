@@ -1,0 +1,162 @@
+# Setup Guide for Itinerary Evaluation Tool
+
+This guide provides step-by-step instructions to set up the development environment and run the Django server.
+
+## Prerequisites
+
+- macOS with Homebrew installed
+- Python 3.10+ (required for union type syntax used in the codebase)
+
+## Step 1: Install Python 3.12
+
+The project requires Python 3.10+ due to modern type annotation syntax. Install Python 3.12 using Homebrew:
+
+```bash
+brew install python@3.12
+```
+
+Verify installation:
+```bash
+python3.12 --version
+# Should output: Python 3.12.12
+```
+
+## Step 2: Create Virtual Environment
+
+Navigate to the project directory and create a virtual environment:
+
+```bash
+cd /path/to/ItineraryEvaluationTool-main
+python3.12 -m venv venv
+```
+
+## Step 3: Activate Virtual Environment
+
+Activate the virtual environment (you'll need to do this every time you work on the project):
+
+```bash
+source venv/bin/activate
+```
+
+You should see `(venv)` at the beginning of your terminal prompt when activated.
+
+## Step 4: Install Required Dependencies
+
+Install all necessary Python packages:
+
+```bash
+pip install django djangorestframework django-cors-headers requests google-cloud-storage google-cloud-bigquery
+```
+
+## Step 5: Verify POI Data File
+
+Ensure the sample POI data file exists (this should already be set up):
+
+```bash
+ls djangobackend/dao/sample_poi_data.json
+```
+
+If the file doesn't exist, copy from the existing data file:
+```bash
+cp djangobackend/dao/rtdb-pois-export-trimmed.json djangobackend/dao/sample_poi_data.json
+```
+
+## Step 6: Start the Django Server
+
+Run the Django development server:
+
+```bash
+python manage.py runserver 0.0.0.0:8080
+```
+
+You should see output like:
+```
+### Loading POIs from sample_poi_data.json ###
+Loading POIs done
+System check identified no issues (0 silenced).
+...
+Starting development server at http://0.0.0.0:8080/
+```
+
+## Step 7: Test the API
+
+Test the API using curl or the provided test script:
+
+### Option A: Using curl
+```bash
+curl -X POST http://localhost:8080/single_algo/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "days": 1,
+    "destination_id": "Los_Angeles|California|United_States",
+    "experiences": ["CULTURE"],
+    "schedule": "BALANCED",
+    "algorithm": "GREEDY",
+    "budget": "$$",
+    "include_meal": false
+  }'
+```
+
+### Option B: Using the test script
+```bash
+cd tests
+python3 test_api_client.py
+```
+
+## Environment Details
+
+The application automatically runs in development mode with these settings:
+- POI data loaded from local JSON file (djangobackend/dao/sample_poi_data.json)
+- Configuration loaded from djangobackend/settings/config.json
+- Google Cloud services disabled (BigQuery and Cloud Storage)
+- Debug mode enabled
+
+## Common Issues and Solutions
+
+### Issue: "TypeError: unsupported operand type(s) for |"
+**Solution**: You're using Python < 3.10. Install Python 3.12 as shown in Step 1.
+
+### Issue: "ModuleNotFoundError: No module named 'google'"
+**Solution**: Install Google Cloud packages: `pip install google-cloud-storage google-cloud-bigquery`
+
+### Issue: "ValueError: 'BUDGET_MID' is not a valid Budget"
+**Solution**: Always include the "budget" parameter in API requests with values: "$", "$$", or "$$$"
+
+### Issue: Connection refused on port 8080
+**Solution**: Ensure the server is running and check for any startup errors in the console.
+
+## API Parameters
+
+### Required Parameters:
+- days: 1-7 (trip duration)
+- destination_id: "Los_Angeles|California|United_States"
+- experiences: Array of ["CULTURE", "MUSEUM", "LANDMARK", "AMUSEMENT", "BEACH", "HISTORY", "MOUNTAIN", "PARK", "OTHERS"]
+- schedule: "RELAXED", "BALANCED", or "PACKED"
+- algorithm: "GREEDY" or "DP"
+- budget: "$", "$$", or "$$$"
+- include_meal: true or false
+
+### Available Endpoints:
+- POST /single_algo/ - Generate itinerary with single algorithm
+- POST /all_algos/ - Generate itineraries with multiple algorithms
+- GET /single_algo_rating/ - User study rating interface
+- GET /user_choice/ - User preference input form
+
+## Stopping the Server
+
+To stop the Django server, press `Ctrl+C` in the terminal where it's running.
+
+## Deactivating Virtual Environment
+
+When done working, deactivate the virtual environment:
+
+```bash
+deactivate
+```
+
+## Development Notes
+
+- The server automatically reloads when code changes are detected
+- Use `black .` to format code before committing
+- POI data contains 30 locations in Los Angeles
+- The project uses Django 6.0 and Django REST Framework 3.16.1

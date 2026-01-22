@@ -1,0 +1,54 @@
+# Infant traveler rules (via age or special needs)
+# Family: traveler
+# Priority: Medium (115-120)
+
+rules:
+- id: rule.demographic.age.infant.comfort_items.v1
+  family: traveler
+  priority: 120
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: child_care
+    evidence_type: expert_knowledge
+    context_keys:
+    - age
+    - special_needs
+  description: Infants need specific comfort and transport items
+  when:
+    any:
+    - field: context.age
+      operator: <=
+      value: 2
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Infant
+  then:
+    emit_items:
+    - item_id: TRV-PACIFIER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - infant
+      - comfort
+      - age_specific
+      reason: Infant - pacifier for comfort and ear pressure relief during flights
+    - item_id: TRV-BABY-CARRIER
+      criticality: recommended
+      placement: any
+      flags:
+      - infant
+      - convenience
+      - age_specific
+      reason: Infant - baby carrier for hands-free transport
+    - item_id: TRV-STROLLER
+      criticality: optional
+      placement: checked
+      flags:
+      - infant
+      - convenience
+      - age_specific
+      reason: Infant - compact stroller for easier navigation

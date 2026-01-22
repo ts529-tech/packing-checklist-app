@@ -1,0 +1,552 @@
+# Comfort and convenience preference rules
+# Family: traveler
+# Priority: Medium (105-115)
+
+rules:
+- id: rule.comfort.travel_pillow.v1
+  family: traveler
+  priority: 110
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - travelType
+    - duration_days
+    parameterizable: true
+  description: Travel pillow for long flights or trips
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: TRV-PILLOW
+      criticality: optional
+      placement: carry_on
+      flags:
+      - comfort
+      - sleep
+      reason: Long travel - neck pillow for better sleep on flights
+- id: rule.comfort.sleep_aids.v1
+  family: traveler
+  priority: 105
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    - duration_days
+    parameterizable: true
+  description: Eye mask and earplugs for better sleep
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: TRV-EYEMASK
+      criticality: optional
+      placement: carry_on
+      flags:
+      - comfort
+      - sleep
+      reason: Travel - eye mask for sleeping in bright environments
+    - item_id: TRV-EARPLUGS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - comfort
+      - sleep
+      reason: Travel - earplugs for noise reduction during sleep
+- id: rule.comfort.blanket_cold_climate.v1
+  family: traveler
+  priority: 95
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: common_sense
+    context_keys:
+    - temp_category
+    - duration_days
+    parameterizable: true
+  description: Travel blanket for cold destinations or long trips
+  when:
+    any:
+    - field: context.temp_category
+      operator: in
+      value:
+      - freezing
+      - cold
+    - all:
+      - field: context.travelType
+        operator: ==
+        value: International
+      - field: context.duration_days
+        operator: '>='
+        value: 7
+  then:
+    emit_items:
+    - item_id: TRV-BLANKET
+      criticality: optional
+      placement: any
+      flags:
+      - comfort
+      - warmth
+      reason: Long trip or cold climate - travel blanket for warmth and comfort
+- id: rule.comfort.snacks_flight.v1
+  family: traveler
+  priority: 100
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: common_sense
+    context_keys:
+    - travelType
+    - duration_days
+  description: Snacks for long flights or trips
+  when:
+    any:
+    - field: context.travelType
+      operator: in
+      value:
+      - International
+      - Domestic
+    - field: context.duration_days
+      operator: '>='
+      value: 2
+  then:
+    emit_items:
+    - item_id: TRV-SNACKS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - comfort
+      - food
+      reason: Travel - healthy snacks for hunger and energy
+- id: rule.comfort.water_bottle.v1
+  family: traveler
+  priority: 108
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - travelType
+  description: Reusable water bottle for all travel types
+  when:
+  - field: context.travelType
+    operator: in
+    value:
+    - Domestic
+    - International
+  then:
+    emit_items:
+    - item_id: TRV-WATER
+      criticality: optional
+      placement: any
+      flags:
+      - comfort
+      - hydration
+      reason: Travel - reusable bottle for staying hydrated
+- id: rule.comfort.entertainment_long_trip.v1
+  family: traveler
+  priority: 90
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: common_sense
+    context_keys:
+    - travelType
+    - duration_days
+    parameterizable: true
+  description: Entertainment for long trips
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: ELE-KINDLE
+      criticality: optional
+      placement: carry_on
+      flags:
+      - entertainment
+      - comfort
+      reason: Long trip - e-reader for books and entertainment
+    - item_id: ELE-HEADPHONES
+      criticality: optional
+      placement: carry_on
+      flags:
+      - entertainment
+      - comfort
+      reason: Long trip - headphones for music, movies, podcasts
+- id: rule.comfort.physical_books.v1
+  family: traveler
+  priority: 85
+  confidence: 0.5
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - purpose
+    - duration_days
+    parameterizable: true
+  description: Physical books for leisure reading
+  when:
+    all:
+    - field: context.purpose
+      operator: ==
+      value: Leisure
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: ACT-BOOK
+      criticality: optional
+      placement: any
+      flags:
+      - entertainment
+      - personal_preference
+      reason: Leisure trip - physical books for reading enjoyment
+- id: rule.comfort.games_entertainment.v1
+  family: traveler
+  priority: 88
+  confidence: 0.55
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - purpose
+    - duration_days
+    parameterizable: true
+  description: Card games or travel games for entertainment
+  when:
+    all:
+    - field: context.purpose
+      operator: in
+      value:
+      - Leisure
+      - Family
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: ACT-GAMES
+      criticality: optional
+      placement: any
+      flags:
+      - entertainment
+      - social
+      reason: Long leisure trip - card games for downtime entertainment
+- id: rule.comfort.compression_socks.v1
+  family: traveler
+  priority: 102
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: health
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    - duration_days
+  description: Compression socks for long flights
+  when:
+    any:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+  then:
+    emit_items:
+    - item_id: CLO-COMPRESSION
+      criticality: optional
+      placement: carry_on
+      flags:
+      - health
+      - comfort
+      reason: Long flight - compression socks improve circulation
+- id: rule.comfort.slippers.v1
+  family: traveler
+  priority: 92
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - duration_days
+    parameterizable: true
+  description: Slippers or comfortable footwear for hotel
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 5
+  then:
+    emit_items:
+    - item_id: CLO-SLIPPERS
+      criticality: optional
+      placement: any
+      flags:
+      - comfort
+      - hotel
+      reason: Multi-day trip - slippers for comfort in hotel room
+- id: rule.comfort.packing_cubes_organizer.v1
+  family: traveler
+  priority: 98
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: organization
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    - luggage
+    parameterizable: true
+  description: Packing cubes for organization
+  when:
+    any:
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_items:
+    - item_id: TRV-COMPRESS
+      criticality: optional
+      placement: any
+      flags:
+      - organization
+      - convenience
+      reason: Multi-day trip - packing cubes organize and compress clothing
+- id: rule.comfort.toiletry_bag.v1
+  family: traveler
+  priority: 115
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: organization
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Toiletry bag for organizing personal care items
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 2
+  then:
+    emit_items:
+    - item_id: TRV-TOILETRY-BAG
+      criticality: optional
+      placement: any
+      flags:
+      - organization
+      - convenience
+      reason: Multi-day trip - toiletry bag organizes personal care items
+- id: rule.comfort.reusable_shopping_bag.v1
+  family: traveler
+  priority: 87
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - purpose
+    - duration_days
+    parameterizable: true
+  description: Reusable bag for shopping and day trips
+  when:
+    any:
+    - field: context.purpose
+      operator: ==
+      value: Leisure
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: TRV-SHOPPING-BAG
+      criticality: optional
+      placement: any
+      flags:
+      - convenience
+      - eco_friendly
+      reason: Leisure trip - reusable bag for shopping and carrying items
+- id: rule.comfort.stain_remover.v1
+  family: traveler
+  priority: 82
+  confidence: 0.55
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - purpose
+    parameterizable: true
+  description: Stain remover pen for clothing emergencies
+  when:
+    any:
+    - field: context.purpose
+      operator: in
+      value:
+      - Business
+      - Formal
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+  then:
+    emit_items:
+    - item_id: TRV-STAIN
+      criticality: optional
+      placement: any
+      flags:
+      - convenience
+      - business
+      reason: Business trip or long trip - stain remover for clothing emergencies
+- id: rule.comfort.sewing_kit.v1
+  family: traveler
+  priority: 80
+  confidence: 0.5
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    parameterizable: true
+  description: Mini sewing kit for clothing repairs
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 10
+  then:
+    emit_items:
+    - item_id: TRV-SEWING
+      criticality: optional
+      placement: any
+      flags:
+      - convenience
+      - emergency
+      reason: Long trip - sewing kit for minor clothing repairs
+- id: rule.comfort.camera_leisure.v1
+  family: traveler
+  priority: 94
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - purpose
+    - activities
+    parameterizable: true
+  description: Camera for capturing memories on leisure trips
+  when:
+    any:
+    - field: context.purpose
+      operator: ==
+      value: Leisure
+    - field: context.activities
+      operator: intersects
+      value:
+      - sightseeing
+      - hiking
+      - safari
+      - beach
+  then:
+    emit_facts:
+    - predicate: want_camera
+      args:
+      - true
+- id: rule.comfort.packing_cubes.v1
+  family: traveler
+  priority: 105
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - duration_days
+    - luggage
+    parameterizable: true
+  description: Packing cubes for organization on longer trips
+  when:
+    any:
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_items:
+    - item_id: TRV-PACKING-CUBES
+      criticality: optional
+      placement: any
+      flags:
+      - organization
+      - comfort
+      reason: Packing cubes - keep clothes organized in luggage for longer trips or
+        checked bags
+- id: rule.comfort.luggage_scale.v1
+  family: traveler
+  priority: 100
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - travelType
+    - luggage
+    parameterizable: true
+  description: Luggage scale to avoid overweight baggage fees
+  when:
+    all:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_items:
+    - item_id: TRV-LUGGAGE-SCALE
+      criticality: optional
+      placement: carry_on
+      flags:
+      - organization
+      - comfort
+      - convenience
+      reason: Luggage scale - avoid overweight baggage fees on international flights
+        with checked bags

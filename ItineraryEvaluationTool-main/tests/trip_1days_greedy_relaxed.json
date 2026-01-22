@@ -1,0 +1,33 @@
+{
+  "itinerary_id": "71bfc618-55b8-4b8e-93ac-5ba094f18c8a",
+  "places": [
+    {
+      "place_id": "LosAngeles-CA-US-3",
+      "place_name": "Santa Monica Pier",
+      "from_timestamp_sec": 1736960400,
+      "to_timestamp_sec": 1736967600,
+      "place_category": [
+        "amusement",
+        "beach",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-17",
+      "place_name": "La Brea Tar Pits and Museum",
+      "from_timestamp_sec": 1736968500,
+      "to_timestamp_sec": 1736975700,
+      "place_category": [
+        "history",
+        "landmark",
+        "museum",
+        "culture"
+      ]
+    }
+  ],
+  "planning_algo": "GREEDY",
+  "algo_version": "0.5-multiday-adapted",
+  "trip_start_date": "2025-01-15T09:00:00",
+  "days_requested": 1,
+  "note": "Single-day trip planning"
+}

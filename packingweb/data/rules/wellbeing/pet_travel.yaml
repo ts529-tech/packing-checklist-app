@@ -1,0 +1,35 @@
+# Pet travel preparation rules
+# Family: wellbeing
+# Priority: Very High (175)
+
+rules:
+  # ========================================================================
+  # TRAVELING WITH PETS
+  # ========================================================================
+  - id: "rule.special.pet.preparation.v1"
+    family: "wellbeing"
+    priority: 175
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys: ["specialNeeds"]
+
+    description: "Pet travel requires extensive preparation"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["Pet"]
+
+    then:
+      emit_tasks:
+        - "task.pet_health_certificate"
+        - "task.pet_carrier"
+        - "task.pet_vaccinations"
+        - "task.pet_destination_rules"
+        - "task.pet_supplies"

@@ -1,0 +1,276 @@
+# Travel documents and identification rules
+# Family: regulatory
+# Priority: High (180-200)
+
+rules:
+  - id: "rule.docs.passport_mandatory_international.v1"
+    family: "regulatory"
+    priority: 200
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys:
+        - "travelType"
+
+    description: "International travel requires valid passport"
+
+    when:
+      all:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "catalog.items"
+          operator: "contains"
+          value: "DOC-PASSPORT"
+
+    then:
+      emit_items:
+        - item_id: "DOC-PASSPORT"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags:
+            - "documents"
+            - "safety_critical"
+          reason: "International travel requires valid passport"
+
+      emit_facts:
+        - predicate: "requires_passport"
+          args: [true]
+
+      emit_tasks: []
+
+  - id: "rule.docs.id_mandatory_domestic.v1"
+    family: "regulatory"
+    priority: 190
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys:
+        - "travelType"
+
+    description: "Domestic air travel requires government-issued ID"
+
+    when:
+      all:
+        - field: "context.travelType"
+          operator: "=="
+          value: "Domestic"
+        - field: "catalog.items"
+          operator: "contains"
+          value: "DOC-ID"
+
+    then:
+      emit_items:
+        - item_id: "DOC-ID"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags:
+            - "documents"
+            - "safety_critical"
+          reason: "Domestic air travel requires government-issued ID"
+
+  - id: "rule.docs.visa_if_required.v1"
+    family: "regulatory"
+    priority: 170
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys:
+        - "travelType"
+        - "destination_requires_visa"
+
+    description: "Bring visa documentation if destination requires it"
+
+    when:
+      all:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "destination_requires_visa"
+            args: [true]
+        - field: "catalog.items"
+          operator: "contains"
+          value: "DOC-VISA"
+
+    then:
+      emit_items:
+        - item_id: "DOC-VISA"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags:
+            - "documents"
+            - "pretrip"
+          reason: "Destination requires visa - bring visa documents"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.verify_visa"
+
+  # ========================================================================
+  # BOOKING CONFIRMATIONS
+  # ========================================================================
+  - id: "rule.docs.booking_confirmations.v1"
+    family: "regulatory"
+    priority: 160
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days"]
+
+    description: "Booking confirmations required for most trips"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      emit_items:
+        - item_id: "DOC-BOOKING"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["documents", "travel_prep"]
+          reason: "Booking confirmations - hotels/airlines may request proof of reservation"
+
+  # ========================================================================
+  # TRAVEL INSURANCE
+  # ========================================================================
+  - id: "rule.docs.travel_insurance.v1"
+    family: "regulatory"
+    priority: 155
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["travelType", "duration_days"]
+
+    description: "Travel insurance recommended for international or long trips"
+
+    when:
+      any:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "context.duration_days"
+          operator: ">="
+          value: 7
+
+    then:
+      emit_items:
+        - item_id: "DOC-INSURANCE"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["documents", "safety"]
+          reason: "Travel insurance - important safety net for medical emergencies and trip disruptions"
+
+  # ========================================================================
+  # VACCINATION CARD
+  # ========================================================================
+  - id: "rule.docs.vaccination_card.v1"
+    family: "regulatory"
+    priority: 170
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys: ["travelType"]
+
+    description: "Vaccination card for international travel"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      emit_items:
+        - item_id: "DOC-VACCINATION"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["documents", "medical", "safety_critical"]
+          reason: "Vaccination card - many countries require proof of vaccination (COVID, yellow fever, etc.)"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.check_vaccination_requirements"
+
+  # ========================================================================
+  # EMERGENCY CONTACTS
+  # ========================================================================
+  - id: "rule.docs.emergency_contacts.v1"
+    family: "regulatory"
+    priority: 160
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["travelType"]
+
+    description: "Emergency contact information for international travel"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      emit_items:
+        - item_id: "DOC-EMERGENCY"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["documents", "safety"]
+          reason: "Emergency contacts - critical safety information including local embassy, medical contacts"
+
+  # ========================================================================
+  # TRAVEL ITINERARY
+  # ========================================================================
+  - id: "rule.docs.itinerary.v1"
+    family: "regulatory"
+    priority: 145
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days", "purpose"]
+
+    description: "Travel itinerary helps stay organized"
+
+    when:
+      any:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 3
+        - field: "context.purpose"
+          operator: "=="
+          value: "Business"
+
+    then:
+      emit_items:
+        - item_id: "DOC-ITINERARY"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["documents", "organization"]
+          reason: "Travel itinerary - stay organized with flight times, hotel addresses, reservations"

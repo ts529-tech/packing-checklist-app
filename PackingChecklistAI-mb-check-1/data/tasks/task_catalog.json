@@ -1,0 +1,1480 @@
+{
+  "version": "1.0",
+  "updated": "2026-01-03",
+  "description": "Centralized task catalog for all static tasks (Stage 1 Seed Generator)",
+  "task_count": 134,
+  "categories": [
+    "special_needs",
+    "weather",
+    "cultural",
+    "medical",
+    "duration",
+    "other",
+    "clothing",
+    "documents",
+    "tsa_compliance"
+  ],
+  "tasks": {
+    "task.overnight_minimal": {
+      "task_id": "task.overnight_minimal",
+      "title": "Pack light for overnight trip",
+      "details": "Consider using hotel toiletries, packing minimal clothing changes",
+      "urgency": "normal",
+      "reason": "Overnight trip - many items can be skipped or borrowed",
+      "category": "other",
+      "tags": []
+    },
+    "task.weekend_carry_on": {
+      "task_id": "task.weekend_carry_on",
+      "title": "Weekend trip fits in carry-on",
+      "details": "Plan outfits carefully, use travel-size toiletries, wear bulky items",
+      "urgency": "normal",
+      "reason": "Weekend trip - carry-on avoids checked bag fees and wait time",
+      "category": "other",
+      "tags": []
+    },
+    "task.week_laundry_plan": {
+      "task_id": "task.week_laundry_plan",
+      "title": "Plan mid-trip laundry",
+      "details": "Check hotel laundry service, nearby laundromat, or plan sink washing",
+      "urgency": "normal",
+      "reason": "Week trip with carry-on - laundry allows packing fewer clothes",
+      "category": "clothing",
+      "tags": []
+    },
+    "task.long_trip_luggage": {
+      "task_id": "task.long_trip_luggage",
+      "title": "Consider checked luggage for long trip",
+      "details": "8+ day trip may be more comfortable with checked bag for full-size toiletries, more clothing options",
+      "urgency": "normal",
+      "reason": "Long trip - checked bag reduces daily packing constraints",
+      "category": "other",
+      "tags": []
+    },
+    "task.long_trip_prescription_buffer": {
+      "task_id": "task.long_trip_prescription_buffer",
+      "title": "Extra prescription medication buffer",
+      "details": "Bring extra days of prescription meds in case of travel delays",
+      "urgency": "soon",
+      "reason": "Long trip - travel delays could prevent refills",
+      "category": "other",
+      "tags": []
+    },
+    "task.extended_local_shopping": {
+      "task_id": "task.extended_local_shopping",
+      "title": "Plan to buy some items at destination",
+      "details": "Toiletries, some clothing, snacks can be purchased locally to reduce packing",
+      "urgency": "normal",
+      "reason": "Extended stay - local purchases reduce initial luggage weight",
+      "category": "duration",
+      "tags": []
+    },
+    "task.extended_laundry_access": {
+      "task_id": "task.extended_laundry_access",
+      "title": "Verify laundry facilities",
+      "details": "Confirm hotel/apartment has laundry or identify nearby laundromat",
+      "urgency": "soon",
+      "reason": "Extended stay - regular laundry access essential",
+      "category": "clothing",
+      "tags": []
+    },
+    "task.short_trip_overpack_warning": {
+      "task_id": "task.short_trip_overpack_warning",
+      "title": "Reconsider checked bag for short trip",
+      "details": "Weekend trips usually fit in carry-on - checked bag adds time and risk",
+      "urgency": "normal",
+      "reason": "Short trip with checked bag - may be overpacking",
+      "category": "clothing",
+      "tags": []
+    },
+    "task.clothing_layering_strategy": {
+      "task_id": "task.clothing_layering_strategy",
+      "title": "Plan clothing layering and mixing",
+      "details": "Bring versatile pieces that mix/match - reduces total items needed",
+      "urgency": "normal",
+      "reason": "Multi-day trip - strategic packing reduces luggage volume",
+      "category": "clothing",
+      "tags": []
+    },
+    "task.verify_voltage_compatibility": {
+      "task_id": "task.verify_voltage_compatibility",
+      "title": "Check device voltage compatibility",
+      "details": "Verify electronics support destination voltage (check labels for 100-240V)",
+      "urgency": "soon",
+      "reason": "Different voltage at destination - ensure devices compatible",
+      "category": "other",
+      "tags": []
+    },
+    "task.universal_adapter_recommendation": {
+      "task_id": "task.universal_adapter_recommendation",
+      "title": "Consider universal travel adapter",
+      "details": "Universal adapter works in multiple countries - good investment for frequent travelers",
+      "urgency": "normal",
+      "reason": "International travel - universal adapter more versatile than country-specific",
+      "category": "other",
+      "tags": []
+    },
+    "task.cultural_dress_codes": {
+      "task_id": "task.cultural_dress_codes",
+      "title": "Research destination dress codes",
+      "details": "Check specific dress requirements for religious sites, public spaces",
+      "urgency": "soon",
+      "reason": "Cultural sensitivity - dress codes vary by destination",
+      "category": "cultural",
+      "tags": []
+    },
+    "task.easy_remove_shoes": {
+      "task_id": "task.easy_remove_shoes",
+      "title": "Pack slip-on shoes for temple visits",
+      "details": "Many Asian temples require shoe removal - slip-on shoes more convenient",
+      "urgency": "normal",
+      "reason": "Asian destination - frequent shoe removal at temples and homes",
+      "category": "other",
+      "tags": []
+    },
+    "task.desert_hydration": {
+      "task_id": "task.desert_hydration",
+      "title": "Plan for extra hydration",
+      "details": "Desert climates cause rapid dehydration - bring reusable water bottle, electrolyte packets",
+      "urgency": "soon",
+      "reason": "Desert climate - dehydration risk high",
+      "category": "other",
+      "tags": []
+    },
+    "task.translation_app": {
+      "task_id": "task.translation_app",
+      "title": "Download offline translation app",
+      "details": "Download Google Translate with offline language pack for destination",
+      "urgency": "soon",
+      "reason": "Low English prevalence - translation tools essential",
+      "category": "other",
+      "tags": []
+    },
+    "task.phrasebook": {
+      "task_id": "task.phrasebook",
+      "title": "Learn basic phrases",
+      "details": "Learn hello, thank you, excuse me, bathroom, help in local language",
+      "urgency": "normal",
+      "reason": "Low English prevalence - basic phrases show respect and help communication",
+      "category": "other",
+      "tags": []
+    },
+    "task.address_cards": {
+      "task_id": "task.address_cards",
+      "title": "Prepare hotel address card",
+      "details": "Get hotel address written in local script for showing taxi drivers",
+      "urgency": "soon",
+      "reason": "Non-Latin alphabet - address card essential for navigation",
+      "category": "cultural",
+      "tags": []
+    },
+    "task.notify_credit_card": {
+      "task_id": "task.notify_credit_card",
+      "title": "Notify credit card companies of travel",
+      "details": "Inform banks of travel dates and destination to prevent fraud blocks",
+      "urgency": "soon",
+      "reason": "International travel - prevent credit card fraud blocks",
+      "category": "other",
+      "tags": []
+    },
+    "task.exchange_currency": {
+      "task_id": "task.exchange_currency",
+      "title": "Exchange some currency before departure",
+      "details": "Get small amount of local currency for immediate arrival needs (taxi, tips)",
+      "urgency": "normal",
+      "reason": "International travel - avoid airport exchange rate markups",
+      "category": "other",
+      "tags": []
+    },
+    "task.anti_theft_precautions": {
+      "task_id": "task.anti_theft_precautions",
+      "title": "Research anti-theft precautions",
+      "details": "Use crossbody bags, avoid displaying valuables, be aware in crowded areas",
+      "urgency": "soon",
+      "reason": "High-theft destination - prepare anti-pickpocket strategies",
+      "category": "other",
+      "tags": []
+    },
+    "task.obtain_visa": {
+      "task_id": "task.obtain_visa",
+      "title": "Obtain visa before travel",
+      "details": "Apply for visa well in advance (can take weeks) - check embassy requirements",
+      "urgency": "urgent",
+      "reason": "Visa required - cannot enter destination without it",
+      "category": "documents",
+      "tags": []
+    },
+    "task.onward_travel_proof": {
+      "task_id": "task.onward_travel_proof",
+      "title": "Prepare proof of onward travel",
+      "details": "Print return ticket or onward travel booking - some countries require at immigration",
+      "urgency": "soon",
+      "reason": "International travel - proof of departure may be required",
+      "category": "other",
+      "tags": []
+    },
+    "task.altitude_preparation": {
+      "task_id": "task.altitude_preparation",
+      "title": "Prepare for high altitude",
+      "details": "Consult doctor about altitude sickness medication, plan acclimatization days",
+      "urgency": "soon",
+      "reason": "High-altitude destination - altitude sickness risk",
+      "category": "other",
+      "tags": []
+    },
+    "task.altitude_hydration": {
+      "task_id": "task.altitude_hydration",
+      "title": "Extra hydration at altitude",
+      "details": "Bring reusable water bottle - altitude requires increased hydration",
+      "urgency": "normal",
+      "reason": "High altitude - dehydration accelerates altitude sickness",
+      "category": "other",
+      "tags": []
+    },
+    "task.pack_complete": {
+      "task_id": "task.pack_complete",
+      "title": "Pack everything you need",
+      "details": "Limited shopping availability - bring all essentials rather than buying at destination",
+      "urgency": "normal",
+      "reason": "Island destination - limited retail options for forgotten items",
+      "category": "clothing",
+      "tags": []
+    },
+    "task.tsa_precheck_benefits": {
+      "task_id": "task.tsa_precheck_benefits",
+      "title": "TSA PreCheck benefits - expedited screening",
+      "details": "With TSA PreCheck, you can: Keep shoes, belts, and light jackets ON. Keep laptops and liquids IN your bag. Use dedicated expedited screening lanes. Average wait time <5 minutes.",
+      "urgency": "normal",
+      "reason": "TSA PreCheck enrollment - enjoy faster screening",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_precheck_laptop_in_bag": {
+      "task_id": "task.tsa_precheck_laptop_in_bag",
+      "title": "TSA PreCheck - laptops stay in bag",
+      "details": "TSA PreCheck members do NOT need to remove laptops, tablets, e-readers, or liquids from carry-on bags. Simply place bag on conveyor belt.",
+      "urgency": "normal",
+      "reason": "TSA PreCheck benefit - streamlined screening process",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_precheck_liquids_note": {
+      "task_id": "task.tsa_precheck_liquids_note",
+      "title": "TSA PreCheck - liquids can stay in bag",
+      "details": "While 3-1-1 rule still applies (liquids \u22643.4oz in quart bag), TSA PreCheck members don't need to remove the liquids bag from carry-on. Keep it packed.",
+      "urgency": "normal",
+      "reason": "TSA PreCheck benefit - no need to separate liquids bag",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "liquids"
+      ]
+    },
+    "task.tsa_standard_screening_prep": {
+      "task_id": "task.tsa_standard_screening_prep",
+      "title": "Prepare for standard TSA screening",
+      "details": "Be ready to: Remove laptops/tablets from bag. Remove liquids bag for separate screening. Remove shoes, belt, jacket. Empty pockets completely. Place all items in bins. Consider TSA PreCheck enrollment ($78/5 years) to skip these steps.",
+      "urgency": "normal",
+      "reason": "Standard TSA screening requirements - allow extra time at checkpoint",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "checkpoint"
+      ]
+    },
+    "task.cold_weather_prep": {
+      "task_id": "task.cold_weather_prep",
+      "title": "Prepare for freezing weather",
+      "details": "Pack insulated jacket, gloves, hat, thermal layers",
+      "urgency": "soon",
+      "reason": "Freezing temperatures forecast",
+      "category": "weather",
+      "tags": []
+    },
+    "task.hot_weather_clothing": {
+      "task_id": "task.hot_weather_clothing",
+      "title": "Pack light, breathable clothing",
+      "details": "Choose moisture-wicking, quick-dry fabrics",
+      "urgency": "normal",
+      "reason": "Hot and humid conditions forecast",
+      "category": "weather",
+      "tags": []
+    },
+    "task.tsa_firearms_declaration": {
+      "task_id": "task.tsa_firearms_declaration",
+      "title": "CRITICAL: Declare firearms at airline check-in",
+      "details": "Firearms MUST be: 1) Declared to airline at check-in (cannot skip this step), 2) Unloaded completely, 3) Packed in locked hard-sided container, 4) In checked baggage only (NEVER carry-on), 5) Separate from ammunition. You will sign declaration form. Failure to declare is federal offense.",
+      "urgency": "urgent",
+      "reason": "Federal law requires firearm declaration - TSA/airline coordination mandatory",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "firearms"
+      ]
+    },
+    "task.tsa_firearms_legal_compliance": {
+      "task_id": "task.tsa_firearms_legal_compliance",
+      "title": "Verify firearm legal at destination",
+      "details": "Before traveling with firearm: Check destination state/local laws. Some states prohibit certain firearms. Some cities require permits. International travel with firearms extremely restricted. Non-compliance can result in arrest at destination.",
+      "urgency": "urgent",
+      "reason": "Legal compliance - laws vary by state/locality/country",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "firearms"
+      ]
+    },
+    "task.tsa_firearms_airline_policy": {
+      "task_id": "task.tsa_firearms_airline_policy",
+      "title": "Confirm airline firearm policy",
+      "details": "Call airline 24-48 hours before flight to: Confirm they accept firearms in checked bags (some don't). Ask about fees ($50-150 common). Confirm container requirements (some require specific TSA-approved cases). Ask about ammunition limits (varies by airline).",
+      "urgency": "urgent",
+      "reason": "Airline policies more restrictive than TSA - verify acceptance",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "firearms"
+      ]
+    },
+    "task.tsa_ammunition_packing": {
+      "task_id": "task.tsa_ammunition_packing",
+      "title": "Pack ammunition properly (checked bag only)",
+      "details": "Ammunition requirements: Checked baggage ONLY (never carry-on). Must be in original manufacturer packaging OR fiber/wood/metal box designed for ammo. Limit 11 lbs (5 kg) per passenger. Kept separate from firearm (different container). Ask airline about their specific limits.",
+      "urgency": "urgent",
+      "reason": "TSA/FAA ammunition regulations - improper packing will cause denial",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "firearms"
+      ]
+    },
+    "task.tsa_firearms_carry_on_prohibited": {
+      "task_id": "task.tsa_firearms_carry_on_prohibited",
+      "title": "PROHIBITED in carry-on: Firearms and parts",
+      "details": "The following are NEVER allowed in carry-on bags: Real firearms, realistic firearm replicas, firearm parts (frames, receivers, magazines, clips, bolts), ammunition, gunpowder, percussion caps, BB guns, pellet guns, airsoft guns, flare guns, starter pistols. All must be in checked baggage with proper declaration.",
+      "urgency": "urgent",
+      "reason": "Federal law - carrying firearm/ammo through checkpoint is serious crime",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "firearms"
+      ]
+    },
+    "task.tsa_air_guns_rules": {
+      "task_id": "task.tsa_air_guns_rules",
+      "title": "BB guns, air guns, paintball markers - checked only",
+      "details": "Compressed air guns (BB guns, pellet guns, airsoft, paintball markers) must be in checked baggage. Remove all compressed air cylinders - cylinder must be completely disconnected. Most airlines allow air guns but check policy. Some consider them same as firearms and require declaration.",
+      "urgency": "soon",
+      "reason": "TSA prohibits air guns in carry-on - treated as weapons",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_hunting_knives_checked": {
+      "task_id": "task.tsa_hunting_knives_checked",
+      "title": "Pack hunting knives and tools in checked baggage",
+      "details": "All knives, multi-tools with blades, hunting knives, fillet knives, and cutting tools must be in checked baggage. Sheathe all sharp objects securely. Axes, hatchets, and saws also prohibited in carry-on. Small pocket knives (<2.36 inches) still prohibited despite small size.",
+      "urgency": "soon",
+      "reason": "TSA prohibits all knives in carry-on regardless of size",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_aerosols_carry_on": {
+      "task_id": "task.tsa_aerosols_carry_on",
+      "title": "Aerosol toiletries limited to 3.4oz in carry-on",
+      "details": "Aerosol products (deodorant spray, dry shampoo, hairspray, shaving cream) follow 3-1-1 rule: \u22643.4oz (100ml) containers in quart-size bag. This includes spray sunscreen and body spray.",
+      "urgency": "soon",
+      "reason": "TSA treats aerosols as liquids - must fit in quart bag",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_aerosols_checked_limits": {
+      "task_id": "task.tsa_aerosols_checked_limits",
+      "title": "Checked bag aerosols - 18oz per item, 70oz total limit",
+      "details": "FAA limits aerosols in checked bags: Max 18oz (500ml) per container. Max 70oz (2L) total per passenger. Applies to toiletries (hairspray, deodorant, shaving cream). Caps must be secured to prevent accidental release.",
+      "urgency": "normal",
+      "reason": "FAA aerosol safety regulations for checked baggage",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_flammable_aerosols_prohibited": {
+      "task_id": "task.tsa_flammable_aerosols_prohibited",
+      "title": "Prohibited: Flammable aerosols and spray paint",
+      "details": "The following aerosols are PROHIBITED in both carry-on and checked bags: Spray paint, cooking spray, WD-40, aerosol insecticides (for spraying in air), butane refills. Only toiletry/medicinal aerosols are allowed.",
+      "urgency": "urgent",
+      "reason": "TSA/FAA prohibit flammable aerosols as hazmat",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_solid_toiletries_tip": {
+      "task_id": "task.tsa_solid_toiletries_tip",
+      "title": "Tip: Use solid toiletries to avoid liquid limits",
+      "details": "Solid alternatives bypass 3-1-1 rule: stick deodorant (not gel), bar soap, solid shampoo bars, solid perfume, powder makeup. No size restrictions on these items.",
+      "urgency": "normal",
+      "reason": "Solid toiletries simplify carry-on packing",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_remove_electronics": {
+      "task_id": "task.tsa_remove_electronics",
+      "title": "Remove laptops and tablets from bag at checkpoint",
+      "details": "TSA requires electronics larger than a cell phone to be removed and placed in separate bin: laptops, tablets, e-readers, portable DVD players, gaming devices. Small items like phones, chargers, cables can stay in bag.",
+      "urgency": "soon",
+      "reason": "TSA screening requirement - allows clear X-ray view",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "electronics"
+      ]
+    },
+    "task.tsa_power_on_devices": {
+      "task_id": "task.tsa_power_on_devices",
+      "title": "Ensure all electronics are charged and functional",
+      "details": "TSA officers may ask you to power on electronic devices (phones, laptops, tablets, cameras). Devices that cannot power on will not be permitted through checkpoint. Keep devices charged, especially for international flights.",
+      "urgency": "soon",
+      "reason": "TSA security measure - verify devices are functional",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_checkpoint_bag_info": {
+      "task_id": "task.tsa_checkpoint_bag_info",
+      "title": "Consider TSA checkpoint-friendly laptop bag",
+      "details": "Checkpoint-friendly bags have dedicated laptop compartment that unfolds flat, allowing laptop to remain inside during X-ray. Saves time if you don't have TSA PreCheck. Look for bags labeled 'TSA friendly' or 'checkpoint friendly'.",
+      "urgency": "normal",
+      "reason": "Convenience option - speeds up screening without PreCheck",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "checkpoint"
+      ]
+    },
+    "task.tsa_electronics_carry_on_recommended": {
+      "task_id": "task.tsa_electronics_carry_on_recommended",
+      "title": "Keep expensive electronics in carry-on",
+      "details": "While devices with installed lithium batteries can technically go in checked bags, FAA and TSA strongly recommend carry-on for: laptops, tablets, cameras, phones. Reasons: Fire safety (lithium battery fires), theft prevention, damage prevention.",
+      "urgency": "normal",
+      "reason": "FAA safety recommendation and valuable item protection",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "electronics"
+      ]
+    },
+    "task.tsa_smart_luggage_battery_rule": {
+      "task_id": "task.tsa_smart_luggage_battery_rule",
+      "title": "Smart luggage: battery must be removable",
+      "details": "If using smart luggage with built-in battery (charging ports, GPS tracking, weighing): Battery MUST be removable if checking the bag. Non-removable battery luggage can only be carried on. Remove battery before checking bag and carry battery separately.",
+      "urgency": "soon",
+      "reason": "FAA regulation - lithium battery fire risk in cargo hold",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.pack_quart_bag": {
+      "task_id": "task.pack_quart_bag",
+      "title": "Pack TSA quart-size liquids bag",
+      "details": "All liquids must be in containers \u22643.4oz (100ml) and fit in 1 quart-size clear zip bag",
+      "urgency": "soon",
+      "reason": "Carry-on luggage with liquids requires TSA-compliant packaging",
+      "category": "tsa_compliance",
+      "tags": []
+    },
+    "task.get_travel_size": {
+      "task_id": "task.get_travel_size",
+      "title": "Use travel-size toiletries",
+      "details": "Purchase or decant toiletries into 3.4oz (100ml) bottles",
+      "urgency": "normal",
+      "reason": "Short carry-on trip - travel sizes save space and comply with TSA",
+      "category": "tsa_compliance",
+      "tags": []
+    },
+    "task.tsa_declare_medical_liquids": {
+      "task_id": "task.tsa_declare_medical_liquids",
+      "title": "Declare medically necessary liquids at checkpoint",
+      "details": "Prescription medications, liquid medications, insulin, contact lens solution, baby formula, and breast milk are exempt from the 3.4oz limit. You must declare these items to TSA officers at the beginning of screening and remove them from your bag for separate inspection.",
+      "urgency": "soon",
+      "reason": "TSA requires declaration of medically necessary liquids >3.4oz",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "liquids"
+      ]
+    },
+    "task.tsa_baby_formula_screening": {
+      "task_id": "task.tsa_baby_formula_screening",
+      "title": "Inform TSA of baby formula/breast milk",
+      "details": "Baby formula, breast milk, and toddler drinks in quantities >3.4oz are allowed. Inform TSA officer at the start of screening. Remove from bag for separate inspection. Use clear bottles (not pouches) for faster screening. Ice packs must be frozen solid.",
+      "urgency": "soon",
+      "reason": "TSA medical exemption for baby nutrition - requires declaration",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "checkpoint"
+      ]
+    },
+    "task.tsa_food_solid_vs_liquid": {
+      "task_id": "task.tsa_food_solid_vs_liquid",
+      "title": "Food rules: Solids OK, liquids/gels follow 3-1-1",
+      "details": "ALLOWED in carry-on (solid food): Sandwiches, pizza, cookies, crackers, candy, nuts, dried fruit, bread, solid cheese, cooked meat/seafood (no sauce). RESTRICTED to 3.4oz (liquid/gel food): Peanut butter, jams, yogurt, hummus, salsa, gravy, liquid chocolate, creamy dips, canned foods, soups.",
+      "urgency": "normal",
+      "reason": "TSA food classification - solids unrestricted, liquids/gels limited",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "liquids"
+      ]
+    },
+    "task.tsa_ice_packs_frozen": {
+      "task_id": "task.tsa_ice_packs_frozen",
+      "title": "Ice packs must be frozen solid at checkpoint",
+      "details": "TSA allows frozen gel packs in carry-on ONLY if completely frozen solid when screened. Partially melted, slushy, or any liquid at bottom = subject to 3-1-1 limits. Exception: Medical ice packs (with medications/formula) allowed in any state with declaration.",
+      "urgency": "soon",
+      "reason": "TSA ice pack rule - liquid state triggers restriction",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_food_international_customs": {
+      "task_id": "task.tsa_food_international_customs",
+      "title": "International food restrictions at customs",
+      "details": "Bringing food internationally requires customs declaration: Most fresh fruits/vegetables PROHIBITED (plant pest risk). Most meat/animal products PROHIBITED (disease risk). Packaged/sealed processed foods usually OK. Candy, cookies, chips generally allowed. Declare ALL food items on customs form to avoid penalties.",
+      "urgency": "soon",
+      "reason": "Customs/agriculture regulations - undeclared food can result in fines",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "international"
+      ]
+    },
+    "task.tsa_food_hawaii_mainland_restriction": {
+      "task_id": "task.tsa_food_hawaii_mainland_restriction",
+      "title": "Flying from Hawaii/territories: Fresh produce prohibited",
+      "details": "TSA restricts most fresh fruits and vegetables on flights FROM Hawaii, Puerto Rico, USVI, Guam TO mainland US due to invasive plant pest risk. Passengers may NOT bring: Fresh fruits, vegetables, plants, flowers, seeds, soil. Allowed: Processed/packaged foods, coffee, macadamia nuts (roasted).",
+      "urgency": "urgent",
+      "reason": "USDA/TSA regulation - protect mainland agriculture from pests",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_food_screening_tips": {
+      "task_id": "task.tsa_food_screening_tips",
+      "title": "Pack food accessibly for TSA screening",
+      "details": "TSA may ask you to separate food items from carry-on for clearer X-ray: Place in separate bag or top of luggage. Large food items (pizza boxes, cakes, pies) may need additional screening. Powdery foods (spices, protein powder, baby formula) may be inspected. Pack food in clear containers when possible.",
+      "urgency": "normal",
+      "reason": "TSA screening efficiency - food can clutter X-ray images",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "checkpoint"
+      ]
+    },
+    "task.tsa_live_lobster_rules": {
+      "task_id": "task.tsa_live_lobster_rules",
+      "title": "Live lobster allowed in carry-on (with restrictions)",
+      "details": "TSA allows live lobster in clear, plastic, spill-proof container in carry-on. Requirements: Container must be inspectable without opening. Must be clearly visible. Check airline policy BEFORE purchasing - some prohibit. Live fish also allowed with same requirements.",
+      "urgency": "normal",
+      "reason": "Unique TSA allowance - airline approval required",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_sharp_objects_warning": {
+      "task_id": "task.tsa_sharp_objects_warning",
+      "title": "Pack sharp objects in checked baggage only",
+      "details": "TSA prohibits knives, scissors >4 inches, razor blades (not in cartridge), multi-tools with blades, and cutting implements in carry-on bags. These must be in checked baggage.",
+      "urgency": "urgent",
+      "reason": "TSA security regulations - sharp objects will be confiscated if found in carry-on",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_scissors_guideline": {
+      "task_id": "task.tsa_scissors_guideline",
+      "title": "Scissors in carry-on must be <4 inches from pivot point",
+      "details": "If bringing scissors in carry-on, measure from pivot point - must be less than 4 inches. Larger scissors must be in checked baggage.",
+      "urgency": "normal",
+      "reason": "TSA allows small scissors (<4 inches) in carry-on",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_razor_guideline": {
+      "task_id": "task.tsa_razor_guideline",
+      "title": "Razor guidelines for carry-on",
+      "details": "Disposable razors and electric razors are allowed in carry-on. Safety razors are allowed only if the blade is removed. Straight razors are prohibited in carry-on.",
+      "urgency": "normal",
+      "reason": "TSA razor regulations",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_sports_equipment_checked": {
+      "task_id": "task.tsa_sports_equipment_checked",
+      "title": "Large sports equipment must be in checked baggage",
+      "details": "TSA requires the following in checked baggage only: baseball bats, golf clubs, hockey sticks, ski poles, lacrosse sticks, pool cues, bows and arrows. These items cannot be in carry-on.",
+      "urgency": "urgent",
+      "reason": "TSA classifies these as potential bludgeons - prohibited in cabin",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_climbing_sharp_tools": {
+      "task_id": "task.tsa_climbing_sharp_tools",
+      "title": "Ice axes and sharp climbing tools must be checked",
+      "details": "Ice axes, ice picks, and crampons must be in checked baggage. Carabiners and harnesses are allowed in carry-on. Pack sharp items securely wrapped.",
+      "urgency": "soon",
+      "reason": "TSA prohibits sharp climbing tools in carry-on",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_fishing_sharp_tackle": {
+      "task_id": "task.tsa_fishing_sharp_tackle",
+      "title": "Large fish hooks must be in checked baggage",
+      "details": "Fishing rods are allowed in carry-on (check airline size limits). Large hooks and sharp tackle must be sheathed and packed in checked baggage. Small flies are allowed in carry-on.",
+      "urgency": "normal",
+      "reason": "TSA requires sharp fishing tackle in checked bags",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.tsa_powder_screening": {
+      "task_id": "task.tsa_powder_screening",
+      "title": "Powders >12oz require additional screening",
+      "details": "Powder-like substances greater than 12 oz (350 mL) must be placed in separate bin for X-ray screening. May require container opening. Consider placing large powder items (protein powder, baby formula, makeup) in checked bags.",
+      "urgency": "normal",
+      "reason": "TSA powder screening requirements to expedite checkpoint",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "checkpoint"
+      ]
+    },
+    "task.tsa_powder_containers_accessible": {
+      "task_id": "task.tsa_powder_containers_accessible",
+      "title": "Keep powder containers accessible at checkpoint",
+      "details": "TSA may need to open powder containers (baby powder, makeup, protein powder) for inspection. Place in easily accessible location and expect possible additional screening time.",
+      "urgency": "normal",
+      "reason": "Powder screening may require container inspection",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa"
+      ]
+    },
+    "task.child_medical_docs": {
+      "task_id": "task.child_medical_docs",
+      "title": "Bring child's medical records",
+      "details": "Vaccination records, allergy information, pediatrician contact",
+      "urgency": "soon",
+      "reason": "Traveling with children - medical documentation important",
+      "category": "medical",
+      "tags": []
+    },
+    "task.child_entertainment": {
+      "task_id": "task.child_entertainment",
+      "title": "Pack entertainment for children",
+      "details": "Books, tablets, games, snacks to keep children occupied during travel",
+      "urgency": "normal",
+      "reason": "Traveling with children - entertainment essential for long trips",
+      "category": "special_needs",
+      "tags": []
+    },
+    "task.child_documents": {
+      "task_id": "task.child_documents",
+      "title": "Verify children's travel documents",
+      "details": "Birth certificates, passports if international, consent letters if traveling without both parents",
+      "urgency": "urgent",
+      "reason": "Traveling with children - proper documentation required",
+      "category": "documents",
+      "tags": []
+    },
+    "task.pet_health_certificate": {
+      "task_id": "task.pet_health_certificate",
+      "title": "Obtain pet health certificate",
+      "details": "Vet visit within 10 days of travel for health certificate",
+      "urgency": "urgent",
+      "reason": "Pet travel - health certificate required by airlines and destinations",
+      "category": "medical",
+      "tags": []
+    },
+    "task.pet_carrier": {
+      "task_id": "task.pet_carrier",
+      "title": "Verify pet carrier requirements",
+      "details": "Check airline size/weight limits, ensure carrier is airline-approved",
+      "urgency": "urgent",
+      "reason": "Pet travel - carrier must meet specific regulations",
+      "category": "special_needs",
+      "tags": []
+    },
+    "task.pet_vaccinations": {
+      "task_id": "task.pet_vaccinations",
+      "title": "Verify pet vaccinations current",
+      "details": "Rabies and other required vaccines must be up to date",
+      "urgency": "urgent",
+      "reason": "Pet travel - vaccination records required",
+      "category": "medical",
+      "tags": []
+    },
+    "task.pet_destination_rules": {
+      "task_id": "task.pet_destination_rules",
+      "title": "Research destination pet regulations",
+      "details": "Quarantine requirements, breed restrictions, import permits",
+      "urgency": "urgent",
+      "reason": "Pet travel - destination may have strict pet import rules",
+      "category": "special_needs",
+      "tags": []
+    },
+    "task.pet_supplies": {
+      "task_id": "task.pet_supplies",
+      "title": "Pack pet supplies",
+      "details": "Food, water, bowls, leash, waste bags, medications, comfort items",
+      "urgency": "soon",
+      "reason": "Pet travel - familiar items help reduce pet stress",
+      "category": "special_needs",
+      "tags": []
+    },
+    "task.pregnancy_doctor_clearance": {
+      "task_id": "task.pregnancy_doctor_clearance",
+      "title": "Get doctor clearance for travel",
+      "details": "Consult OB/GYN about travel plans, especially if 2nd/3rd trimester or international",
+      "urgency": "urgent",
+      "reason": "Pregnancy - medical clearance required for safe travel",
+      "category": "other",
+      "tags": []
+    },
+    "task.pregnancy_medical_records": {
+      "task_id": "task.pregnancy_medical_records",
+      "title": "Carry prenatal medical records",
+      "details": "Due date, blood type, pregnancy complications, doctor contact info",
+      "urgency": "urgent",
+      "reason": "Pregnancy - medical records essential in case of emergency",
+      "category": "medical",
+      "tags": []
+    },
+    "task.pregnancy_insurance": {
+      "task_id": "task.pregnancy_insurance",
+      "title": "Verify pregnancy coverage in insurance",
+      "details": "Check if travel insurance covers pregnancy-related complications",
+      "urgency": "urgent",
+      "reason": "Pregnancy - pregnancy complications may not be covered by standard insurance",
+      "category": "other",
+      "tags": []
+    },
+    "task.pregnancy_comfortable_clothes": {
+      "task_id": "task.pregnancy_comfortable_clothes",
+      "title": "Pack comfortable, loose clothing",
+      "details": "Comfortable shoes, loose layers, compression socks for circulation",
+      "urgency": "normal",
+      "reason": "Pregnancy - comfort and circulation important during travel",
+      "category": "other",
+      "tags": []
+    },
+    "task.mobility_airline_notification": {
+      "task_id": "task.mobility_airline_notification",
+      "title": "Notify airline of mobility needs",
+      "details": "Request wheelchair assistance, priority boarding, accessible seating",
+      "urgency": "urgent",
+      "reason": "Mobility needs - airlines need advance notice for assistance",
+      "category": "other",
+      "tags": []
+    },
+    "task.mobility_hotel_accessibility": {
+      "task_id": "task.mobility_hotel_accessibility",
+      "title": "Verify hotel accessibility",
+      "details": "Confirm accessible room, elevator access, bathroom grab bars",
+      "urgency": "soon",
+      "reason": "Mobility needs - ensure hotel can accommodate accessibility requirements",
+      "category": "weather",
+      "tags": []
+    },
+    "task.dietary_airline_meal": {
+      "task_id": "task.dietary_airline_meal",
+      "title": "Request special meal from airline",
+      "details": "Order vegetarian, vegan, gluten-free, or allergy-safe meal in advance",
+      "urgency": "soon",
+      "reason": "Dietary restrictions - airline special meals need advance request",
+      "category": "special_needs",
+      "tags": []
+    },
+    "task.dietary_translation_card": {
+      "task_id": "task.dietary_translation_card",
+      "title": "Prepare allergy translation card",
+      "details": "Card explaining dietary restrictions in destination language",
+      "urgency": "soon",
+      "reason": "Dietary restrictions - communication essential for safety abroad",
+      "category": "special_needs",
+      "tags": []
+    },
+    "task.emergency_contacts": {
+      "task_id": "task.emergency_contacts",
+      "title": "Prepare emergency contact list",
+      "details": "Doctor contacts, emergency contacts, medical facility locations at destination",
+      "urgency": "soon",
+      "reason": "Vulnerable traveler - emergency preparedness essential",
+      "category": "other",
+      "tags": []
+    },
+    "task.verify_prescriptions": {
+      "task_id": "task.verify_prescriptions",
+      "title": "Verify prescription supply",
+      "details": "Ensure you have enough medication for trip duration plus extra days",
+      "urgency": "urgent",
+      "reason": "Medical special needs - verify medication supply",
+      "category": "other",
+      "tags": []
+    },
+    "task.carry_prescription_copies": {
+      "task_id": "task.carry_prescription_copies",
+      "title": "Carry prescription copies",
+      "details": "Bring copies of prescriptions in case of loss or customs questions",
+      "urgency": "soon",
+      "reason": "Medical travel - documentation for controlled substances",
+      "category": "other",
+      "tags": []
+    },
+    "task.check_vaccinations": {
+      "task_id": "task.check_vaccinations",
+      "title": "Check vaccination requirements",
+      "details": "Verify required vaccinations for destination country",
+      "urgency": "urgent",
+      "reason": "International travel - some countries require specific vaccines",
+      "category": "medical",
+      "tags": []
+    },
+    "task.health_insurance": {
+      "task_id": "task.health_insurance",
+      "title": "Verify health insurance coverage",
+      "details": "Check if health insurance covers international medical care",
+      "urgency": "soon",
+      "reason": "International travel - medical emergencies abroad can be expensive",
+      "category": "medical",
+      "tags": []
+    },
+    "task.water_safety": {
+      "task_id": "task.water_safety",
+      "title": "Water safety precautions",
+      "details": "Only drink bottled water, avoid ice, brush teeth with bottled water",
+      "urgency": "soon",
+      "reason": "Destination has unsafe tap water - take precautions",
+      "category": "other",
+      "tags": []
+    },
+    "task.malaria_prophylaxis": {
+      "task_id": "task.malaria_prophylaxis",
+      "title": "Consider malaria prophylaxis",
+      "details": "Consult doctor about malaria prevention medication if traveling to high-risk areas",
+      "urgency": "urgent",
+      "reason": "Tropical destination - malaria risk in some regions",
+      "category": "other",
+      "tags": []
+    },
+    "task.verify_visa": {
+      "task_id": "task.verify_visa",
+      "title": "Verify visa requirements",
+      "details": "Check visa eligibility, timeline, and required paperwork",
+      "urgency": "urgent",
+      "reason": "Visa required for destination",
+      "category": "documents",
+      "tags": []
+    },
+    "task.check_vaccination_requirements": {
+      "task_id": "task.check_vaccination_requirements",
+      "title": "Verify destination vaccination requirements",
+      "details": "Check if destination requires specific vaccinations or proof of vaccination",
+      "urgency": "urgent",
+      "reason": "International travel - some destinations have mandatory vaccination requirements",
+      "category": "medical",
+      "tags": []
+    },
+    "task.pack_extra_clothes": {
+      "task_id": "task.pack_extra_clothes",
+      "title": "Pack extra clothing for week+ trip",
+      "details": "For 7+ day trips, pack at least 7 changes of underwear/socks, 5-7 shirts, 2-3 pants",
+      "urgency": "normal",
+      "reason": "Long trip - ensure sufficient clothing changes",
+      "category": "clothing",
+      "tags": []
+    },
+    "task.hotel_wifi_verification": {
+      "task_id": "task.hotel_wifi_verification",
+      "title": "Verify hotel WiFi availability",
+      "details": "Contact hotel to confirm WiFi availability, speed, and whether business center is available",
+      "urgency": "normal",
+      "reason": "Business travel - reliable internet essential for work",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "business"
+      ]
+    },
+    "task.hotel_workspace_request": {
+      "task_id": "task.hotel_workspace_request",
+      "title": "Request workspace in hotel room",
+      "details": "Request room with desk, good lighting, and comfortable chair for working",
+      "urgency": "normal",
+      "reason": "Business travel - dedicated workspace improves productivity",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "business"
+      ]
+    },
+    "task.laundry_service_check": {
+      "task_id": "task.laundry_service_check",
+      "title": "Check accommodation laundry services",
+      "details": "Verify if hotel/rental has laundry service, self-service machines, or nearby laundromat",
+      "urgency": "normal",
+      "reason": "Extended stay - laundry access allows packing lighter",
+      "category": "clothing",
+      "tags": [
+        "accommodation"
+      ]
+    },
+    "task.laundry_detergent_travel_size": {
+      "task_id": "task.laundry_detergent_travel_size",
+      "title": "Pack travel-size laundry detergent",
+      "details": "Bring small packets or travel bottle of detergent for sink/machine washing",
+      "urgency": "normal",
+      "reason": "Extended stay - enables mid-trip laundry to pack less",
+      "category": "clothing",
+      "tags": [
+        "accommodation"
+      ]
+    },
+    "task.rental_check_in_instructions": {
+      "task_id": "task.rental_check_in_instructions",
+      "title": "Get rental check-in instructions",
+      "details": "Confirm check-in time, key pickup location, lockbox code, or meeting point with host",
+      "urgency": "urgent",
+      "reason": "Rental - need clear instructions to access property",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "rental"
+      ]
+    },
+    "task.rental_key_pickup_details": {
+      "task_id": "task.rental_key_pickup_details",
+      "title": "Confirm rental key pickup details",
+      "details": "Verify exact location and hours for key pickup, save host contact information",
+      "urgency": "urgent",
+      "reason": "Rental - must have access method confirmed before arrival",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "rental"
+      ]
+    },
+    "task.rental_amenities_verification": {
+      "task_id": "task.rental_amenities_verification",
+      "title": "Verify rental amenities",
+      "details": "Confirm what's provided: linens, towels, kitchen supplies, toiletries, WiFi password",
+      "urgency": "normal",
+      "reason": "Rental - know what to pack vs what's provided",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "rental"
+      ]
+    },
+    "task.rental_kitchen_basics": {
+      "task_id": "task.rental_kitchen_basics",
+      "title": "Check rental kitchen basics",
+      "details": "Verify if basic cooking supplies, utensils, and cookware are provided or need to be purchased",
+      "urgency": "normal",
+      "reason": "Rental with kitchen - plan grocery shopping accordingly",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "rental"
+      ]
+    },
+    "task.rental_grocery_delivery": {
+      "task_id": "task.rental_grocery_delivery",
+      "title": "Research grocery delivery options",
+      "details": "Look up local grocery stores, delivery apps (Instacart, etc.), or nearby markets",
+      "urgency": "normal",
+      "reason": "Rental with kitchen - grocery delivery convenient for arrival",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "rental"
+      ]
+    },
+    "task.rental_local_markets": {
+      "task_id": "task.rental_local_markets",
+      "title": "Find local markets near rental",
+      "details": "Locate nearby supermarkets, farmers markets, or convenience stores for grocery shopping",
+      "urgency": "normal",
+      "reason": "Rental with kitchen - know where to shop for meals",
+      "category": "other",
+      "tags": [
+        "accommodation",
+        "rental"
+      ]
+    },
+    "task.senior_medical_clearance": {
+      "task_id": "task.senior_medical_clearance",
+      "title": "Get medical clearance for travel",
+      "details": "Consult doctor about fitness for travel, get written clearance if needed, discuss any precautions",
+      "urgency": "urgent",
+      "reason": "Senior traveler - medical clearance important for safe travel",
+      "category": "medical",
+      "tags": [
+        "senior",
+        "age_specific"
+      ]
+    },
+    "task.senior_travel_insurance": {
+      "task_id": "task.senior_travel_insurance",
+      "title": "Review travel insurance for seniors",
+      "details": "Ensure insurance covers pre-existing conditions, medical evacuation, and has adequate medical coverage limits",
+      "urgency": "urgent",
+      "reason": "Senior traveler - comprehensive medical coverage essential",
+      "category": "medical",
+      "tags": [
+        "senior",
+        "age_specific"
+      ]
+    },
+    "task.verify_visa_requirements": {
+      "task_id": "task.verify_visa_requirements",
+      "title": "Verify visa requirements for destination",
+      "details": "Check if your destination requires a visa. Verify visa type, application timeline, required documents, fees, and processing time. Apply early as some visas take weeks to process.",
+      "urgency": "urgent",
+      "reason": "International travel - visa may be required for entry",
+      "category": "documents",
+      "tags": [
+        "international",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.passport_validity_check": {
+      "task_id": "task.passport_validity_check",
+      "title": "Verify passport validity 6+ months beyond return",
+      "details": "Check that your passport is valid for at least 6 months after your planned return date. Many countries and airlines require this buffer. Renew early if needed.",
+      "urgency": "urgent",
+      "reason": "International travel - many countries require 6-month passport validity",
+      "category": "documents",
+      "tags": [
+        "international",
+        "regulatory",
+        "pretrip",
+        "passport"
+      ]
+    },
+    "task.passport_blank_pages_check": {
+      "task_id": "task.passport_blank_pages_check",
+      "title": "Verify passport has blank visa pages",
+      "details": "Check that your passport has at least 2-3 blank pages for visa stamps. Pages cannot be added later - you must renew the passport if pages are low.",
+      "urgency": "urgent",
+      "reason": "International travel - visa/stamp pages required",
+      "category": "documents",
+      "tags": [
+        "international",
+        "regulatory",
+        "pretrip",
+        "passport"
+      ]
+    },
+    "task.tsa_spare_batteries_carryon": {
+      "task_id": "task.tsa_spare_batteries_carryon",
+      "title": "Pack spare lithium batteries in carry-on only",
+      "details": "Spare lithium batteries and power banks MUST be in carry-on baggage only (never checked). Protect battery terminals from short-circuit with tape, cases, or packaging. If your carry-on is gate-checked, remove batteries and keep with you.",
+      "urgency": "urgent",
+      "reason": "TSA/FAA requirement - spare batteries prohibited in checked baggage",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "safety",
+        "electronics",
+        "batteries"
+      ]
+    },
+    "task.tsa_vapes_carryon": {
+      "task_id": "task.tsa_vapes_carryon",
+      "title": "E-cigarettes and vapes in carry-on only",
+      "details": "E-cigarettes, vapes, and vaping devices must be in carry-on baggage only - prohibited in checked bags. Prevent accidental activation. Do not charge devices or batteries on the aircraft.",
+      "urgency": "urgent",
+      "reason": "TSA/FAA requirement - vapes prohibited in checked baggage",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "safety"
+      ]
+    },
+    "task.tsa_lighter_rules": {
+      "task_id": "task.tsa_lighter_rules",
+      "title": "Lighter restrictions: one allowed, torch prohibited",
+      "details": "You may carry ONE disposable or Zippo-type lighter in carry-on or on your person. Torch lighters (jet flames, blue flames) are prohibited in both carry-on and checked baggage.",
+      "urgency": "normal",
+      "reason": "TSA regulation - lighter limitations",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "regulatory"
+      ]
+    },
+    "task.tsa_matches_rules": {
+      "task_id": "task.tsa_matches_rules",
+      "title": "Matches: safety matches only, carry-on only",
+      "details": "You may carry ONE book/packet of safety matches in carry-on or on your person. Matches are NOT allowed in checked baggage. Strike-anywhere matches are prohibited.",
+      "urgency": "normal",
+      "reason": "TSA regulation - matches restrictions",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "regulatory"
+      ]
+    },
+    "task.tsa_tools_length": {
+      "task_id": "task.tsa_tools_length",
+      "title": "Tools 7 inches or less in carry-on; larger in checked",
+      "details": "Tools 7 inches or shorter may be allowed in carry-on (screwdrivers, wrenches, pliers). Tools longer than 7 inches and all power tools must be in checked baggage.",
+      "urgency": "normal",
+      "reason": "TSA regulation - tool size restrictions",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "tools"
+      ]
+    },
+    "task.tsa_fireworks_flares_prohibited": {
+      "task_id": "task.tsa_fireworks_flares_prohibited",
+      "title": "Fireworks and flares prohibited in all baggage",
+      "details": "Fireworks, sparklers, signal flares, and road flares are prohibited in both carry-on and checked baggage. Do not pack any explosive or incendiary materials.",
+      "urgency": "urgent",
+      "reason": "TSA/FAA safety - explosives prohibited",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "safety",
+        "prohibited"
+      ]
+    },
+    "task.child_travel_consent_letter": {
+      "task_id": "task.child_travel_consent_letter",
+      "title": "Prepare child travel consent letter if needed",
+      "details": "When traveling internationally with children without both parents/guardians, carry a notarized consent letter from the absent parent(s). Also bring child's birth certificate. Some countries strictly enforce this requirement.",
+      "urgency": "urgent",
+      "reason": "International child travel - consent documentation may be required",
+      "category": "documents",
+      "tags": [
+        "international",
+        "children",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.infant_travel_docs": {
+      "task_id": "task.infant_travel_docs",
+      "title": "Prepare infant travel documentation",
+      "details": "For domestic travel, bring infant's birth certificate as proof of age (lap infants under 2 fly free on most airlines). For international travel, infant needs passport and may need visa. Birth certificate required for passport application. Some airlines require proof of age at check-in.",
+      "urgency": "urgent",
+      "reason": "Infant travel - documentation required for boarding and international entry",
+      "category": "documents",
+      "tags": [
+        "infant",
+        "children",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.infant_airline_notification": {
+      "task_id": "task.infant_airline_notification",
+      "title": "Notify airline of infant passenger and request services",
+      "details": "Contact airline to: Confirm lap infant vs. purchased seat. Request bassinet for long flights (limited availability, first-come basis). Ask about bringing car seat, stroller gate-check. Confirm diaper changing facilities on aircraft. Request bulkhead seating for bassinet attachment if available.",
+      "urgency": "urgent",
+      "reason": "Infant travel - airline advance notification ensures proper accommodations",
+      "category": "special_needs",
+      "tags": [
+        "infant",
+        "children",
+        "airline",
+        "pretrip"
+      ]
+    },
+    "task.tsa_formula_exemption": {
+      "task_id": "task.tsa_formula_exemption",
+      "title": "TSA liquid exemption for infant formula and baby food",
+      "details": "Baby formula, breast milk, baby food, and toddler drinks are EXEMPT from the 3.4oz/100ml liquid limit. You may bring reasonable quantities in carry-on. Declare these items at TSA checkpoint and remove from bag for separate screening. Containers don't need to fit in quart bag. Ice packs to keep items cold are allowed if frozen solid.",
+      "urgency": "soon",
+      "reason": "Infant travel - TSA exemption allows necessary nutrition in carry-on",
+      "category": "tsa_compliance",
+      "tags": [
+        "tsa",
+        "infant",
+        "liquids",
+        "exemption"
+      ]
+    },
+    "task.service_animal_dot_form": {
+      "task_id": "task.service_animal_dot_form",
+      "title": "Complete U.S. DOT Service Animal Air Transportation Form",
+      "details": "Airlines may require the U.S. DOT Service Animal Air Transportation Form submitted up to 48 hours before departure. Check your airline's specific requirements and deadlines.",
+      "urgency": "urgent",
+      "reason": "Service animal travel - DOT form may be required",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_airline_notification": {
+      "task_id": "task.service_animal_airline_notification",
+      "title": "Notify airline of service animal at least 48 hours before departure",
+      "details": "Contact your airline at least 48 hours in advance to notify them you're traveling with a service animal. Provide animal type, size, and training details. Ask about airline-specific documentation requirements beyond DOT forms.",
+      "urgency": "urgent",
+      "reason": "Service animal travel - airline advance notification required",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_vaccination_records": {
+      "task_id": "task.service_animal_vaccination_records",
+      "title": "Obtain current service animal vaccination records",
+      "details": "Get updated vaccination records from your veterinarian, including rabies certification and any other required vaccines. Airlines and destination countries may require proof of current vaccinations. Keep both physical and digital copies accessible.",
+      "urgency": "urgent",
+      "reason": "Service animal travel - vaccination proof required",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "medical",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_certification": {
+      "task_id": "task.service_animal_certification",
+      "title": "Prepare service animal training and certification documentation",
+      "details": "Gather proof of your service animal's training and certification, including handler identification card, training organization credentials, and any state-issued service animal ID. Some airlines and destinations require specific certification formats.",
+      "urgency": "urgent",
+      "reason": "Service animal travel - certification verification required",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_destination_regulations": {
+      "task_id": "task.service_animal_destination_regulations",
+      "title": "Research destination service animal regulations",
+      "details": "Check destination country/state service animal laws and access rights. Requirements vary widely - some countries have strict import rules, specific breeds prohibited, or limited public access compared to U.S. ADA protections. Contact destination embassy if needed.",
+      "urgency": "urgent",
+      "reason": "International service animal travel - destination laws vary",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "international",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_quarantine_check": {
+      "task_id": "task.service_animal_quarantine_check",
+      "title": "Verify destination quarantine requirements for service animals",
+      "details": "Check if destination requires quarantine for arriving animals, including service animals. Some countries (UK, Australia, Hawaii) have strict quarantine periods. Verify if service animal exemptions exist and required advance paperwork.",
+      "urgency": "urgent",
+      "reason": "International service animal travel - quarantine may be required",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "international",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_hotel_notification": {
+      "task_id": "task.service_animal_hotel_notification",
+      "title": "Notify accommodation of service animal in advance",
+      "details": "Contact your hotel/rental property in advance to inform them you're traveling with a service animal. While service animals are legally protected, advance notice ensures smooth check-in and appropriate room assignment (ground floor, near exits, etc.).",
+      "urgency": "soon",
+      "reason": "Service animal travel - accommodation preparation",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "accommodation",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_pet_friendly_verification": {
+      "task_id": "task.service_animal_pet_friendly_verification",
+      "title": "Verify service animal access at planned activities and venues",
+      "details": "Confirm service animal access at restaurants, tourist attractions, tours, and transportation you plan to use. While legally protected in many places, advance verification avoids access conflicts and identifies alternative options if needed.",
+      "urgency": "normal",
+      "reason": "Service animal travel - activity planning",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "activities",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_food_supply": {
+      "task_id": "task.service_animal_food_supply",
+      "title": "Pack sufficient service animal food supply",
+      "details": "Bring enough of your service animal's regular food for the entire trip plus extra days for delays. Sudden food changes can cause digestive issues. Research pet stores at destination as backup, but familiar food is essential for animal's health and performance.",
+      "urgency": "soon",
+      "reason": "Extended service animal travel - consistent nutrition essential",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "health",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_medication_refill": {
+      "task_id": "task.service_animal_medication_refill",
+      "title": "Obtain service animal medication refills for extended stay",
+      "details": "If your service animal requires medications, ensure you have enough for the full trip duration plus buffer. Get prescriptions from your vet in case refills are needed. Research destination veterinary pharmacies if extended stay may require local refills.",
+      "urgency": "urgent",
+      "reason": "Extended service animal travel - medication continuity critical",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "medical",
+        "pretrip"
+      ]
+    },
+    "task.service_animal_vet_locator": {
+      "task_id": "task.service_animal_vet_locator",
+      "title": "Identify veterinary services at destination",
+      "details": "Research and save contact information for veterinarians, emergency animal hospitals, and 24-hour vet clinics at your destination. Note their hours, location, and whether they handle your type of service animal. Critical for extended stays or if animal falls ill.",
+      "urgency": "normal",
+      "reason": "Extended service animal travel - emergency veterinary access",
+      "category": "special_needs",
+      "tags": [
+        "service_animal",
+        "health",
+        "emergency",
+        "pretrip"
+      ]
+    },
+    "task.pet_cdc_dog_import_form": {
+      "task_id": "task.pet_cdc_dog_import_form",
+      "title": "Complete CDC Dog Import Form for US entry",
+      "details": "When entering or returning to the United States with a dog, you may need to complete the CDC Dog Import Form. Requirements vary by origin country. Keep rabies vaccination records and microchip documentation accessible.",
+      "urgency": "urgent",
+      "reason": "Pet travel to US - CDC import requirements",
+      "category": "special_needs",
+      "tags": [
+        "pet",
+        "regulatory",
+        "pretrip",
+        "international"
+      ]
+    },
+    "task.wheelchair_battery_airline_notification": {
+      "task_id": "task.wheelchair_battery_airline_notification",
+      "title": "Notify airline of battery-powered mobility device",
+      "details": "Contact airline in advance with battery specifications (type, Wh rating) for your battery-powered wheelchair or scooter. Be prepared to remove/protect lithium batteries for cabin carriage if required by airline.",
+      "urgency": "urgent",
+      "reason": "Mobility device travel - airline notification required",
+      "category": "special_needs",
+      "tags": [
+        "accessibility",
+        "mobility",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.digital_document_copies": {
+      "task_id": "task.digital_document_copies",
+      "title": "Save offline copies of critical documents",
+      "details": "Save digital copies of passport, ID, visas, insurance, booking confirmations, and itinerary. Store on your phone (offline accessible) and in cloud storage. Include emergency contacts.",
+      "urgency": "soon",
+      "reason": "Document backup - aids recovery if originals lost or stolen",
+      "category": "documents",
+      "tags": [
+        "backup",
+        "safety",
+        "pretrip"
+      ]
+    },
+    "task.international_driving_permit": {
+      "task_id": "task.international_driving_permit",
+      "title": "Obtain International Driving Permit if required",
+      "details": "Many countries require an International Driving Permit (IDP) in addition to your regular driver's license. Check requirements for your destination and obtain IDP from AAA or authorized issuer before departure.",
+      "urgency": "urgent",
+      "reason": "International driving - IDP required in many countries",
+      "category": "documents",
+      "tags": [
+        "international",
+        "driving",
+        "regulatory",
+        "pretrip"
+      ]
+    },
+    "task.esim_setup": {
+      "task_id": "task.esim_setup",
+      "title": "Set up eSIM or international phone plan",
+      "details": "Arrange mobile connectivity before departure by setting up an eSIM, purchasing an international SIM card, or enabling your carrier's international roaming. Having connectivity upon arrival reduces stress and aids navigation.",
+      "urgency": "soon",
+      "reason": "International travel - mobile connectivity planning",
+      "category": "other",
+      "tags": [
+        "international",
+        "connectivity",
+        "pretrip"
+      ]
+    },
+    "task.offline_maps": {
+      "task_id": "task.offline_maps",
+      "title": "Download offline maps and key addresses",
+      "details": "Download offline maps for your destination using Google Maps or similar. Save key addresses: accommodation, embassy, hospital, airport. Offline access works without data/WiFi.",
+      "urgency": "soon",
+      "reason": "Travel preparation - navigation backup",
+      "category": "other",
+      "tags": [
+        "international",
+        "navigation",
+        "pretrip"
+      ]
+    },
+    "task.accommodation_address_accessible": {
+      "task_id": "task.accommodation_address_accessible",
+      "title": "Keep first-night accommodation address accessible",
+      "details": "Have your first-night accommodation name, address, and contact information easily accessible (printed or on phone). Many countries require this information at border control.",
+      "urgency": "normal",
+      "reason": "International travel - border entry requirement",
+      "category": "other",
+      "tags": [
+        "international",
+        "regulatory"
+      ]
+    }
+  }
+}

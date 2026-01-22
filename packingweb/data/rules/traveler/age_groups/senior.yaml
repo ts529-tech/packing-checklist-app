@@ -1,0 +1,113 @@
+# Senior traveler rules (ages 65+)
+# Family: traveler
+# Priority: Medium-High (118-125)
+
+rules:
+- id: rule.demographic.age.senior_medications.v1
+  family: traveler
+  priority: 118
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: medical
+    evidence_type: expert_knowledge
+    context_keys:
+    - age
+  description: Senior travelers may need medication organization
+  when:
+  - field: context.age
+    operator: '>='
+    value: 65
+  then:
+    emit_items:
+    - item_id: MED-PILL-ORGANIZER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - medical
+      - age_specific
+      reason: Senior traveler - pill organizer helps manage medications
+    emit_tasks:
+    - task.senior_medical_clearance
+    - task.senior_travel_insurance
+- id: rule.demographic.age.senior.medical_comfort.v1
+  family: traveler
+  priority: 122
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: medical_comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - age
+  description: Seniors need additional medical and comfort items
+  when:
+  - field: context.age
+    operator: '>='
+    value: 65
+  then:
+    emit_items:
+    - item_id: MED-COMPRESSION-SOCKS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - senior
+      - medical
+      - comfort
+      - age_specific
+      reason: Senior - compression socks for circulation on flights
+    - item_id: MED-MAGNIFYING-GLASS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - senior
+      - accessibility
+      - age_specific
+      reason: Senior - magnifying glass for reading small text
+    - item_id: TRV-PILLOW
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - senior
+      - comfort
+      - age_specific
+      reason: Senior - neck pillow for comfort and neck support
+    - item_id: ACT-BOOK
+      criticality: optional
+      placement: carry_on
+      flags:
+      - senior
+      - entertainment
+      - age_specific
+      reason: Senior - reading materials for relaxation
+- id: rule.demographic.age.senior.health_monitoring.v1
+  family: traveler
+  priority: 125
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: medical
+    evidence_type: expert_knowledge
+    context_keys:
+    - age
+    - duration_days
+  description: Seniors on longer trips may need health monitoring devices
+  when:
+    all:
+    - field: context.age
+      operator: '>='
+      value: 65
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: MED-BLOOD-PRESSURE-MONITOR
+      criticality: optional
+      placement: any
+      flags:
+      - senior
+      - medical
+      - electronics
+      - age_specific
+      reason: Senior on extended trip - blood pressure monitor for health tracking

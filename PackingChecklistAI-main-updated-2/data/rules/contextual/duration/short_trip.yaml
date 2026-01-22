@@ -1,0 +1,51 @@
+# Short trip duration rules (1-3 days)
+# Family: contextual
+# Priority: Medium (105-120)
+
+rules:
+- id: rule.duration.overnight.minimal_packing.v1
+  family: contextual
+  priority: 120
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - duration_category
+  description: Overnight trips can skip many items
+  when:
+    any:
+    - field: context.duration_days
+      operator: <=
+      value: 1
+    - field: context.duration_category
+      operator: ==
+      value: overnight
+  then:
+    emit_tasks:
+    - task.overnight_minimal
+- id: rule.duration.short_trip_checked_warning.v1
+  family: contextual
+  priority: 105
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - luggage
+  description: Short trips rarely need checked luggage
+  when:
+    all:
+    - field: context.duration_days
+      operator: <=
+      value: 3
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_tasks:
+    - task.short_trip_overpack_warning

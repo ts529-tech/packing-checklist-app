@@ -1,0 +1,261 @@
+# Electronics bundle and dependency rules
+# Family: dependency_electronics
+# Priority: Medium (140-150)
+
+rules:
+  - id: "rule.intent.photography_to_camera.v1"
+    family: "activity_inference"
+    priority: 150
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "intent_inference"
+      evidence_type: "statistical_correlation"
+      context_keys:
+        - "activities"
+        - "purpose"
+
+    description: "Photography activity implies need for camera"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "contains"
+          value: "photography"
+        - field: "context.purpose"
+          operator: "=="
+          value: "Photography"
+
+    then:
+      emit_facts:
+        - predicate: "want_camera"
+          args: [true]
+
+  - id: "rule.bundle.camera.emit_camera.v1"
+    family: "dependency_electronics"
+    priority: 149
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "activity_equipment"
+      evidence_type: "expert_knowledge"
+      context_keys:
+        - "want_camera"
+
+    description: "If camera is wanted, emit camera gear (atomic items)"
+
+    when:
+      all:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "want_camera"
+            args: [true]
+
+    then:
+      emit_items:
+        - item_id: "ELE-CAM-BODY"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["electronics", "camera_gear"]
+          reason: "Photography activity - camera body essential"
+
+        - item_id: "ELE-CAM-MEM"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["electronics", "camera_gear"]
+          reason: "Photography activity - memory card for storage"
+
+        - item_id: "ELE-CAM-BATT"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["electronics", "camera_gear"]
+          reason: "Photography activity - battery for camera"
+
+        - item_id: "ELE-CAM-CHARGER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["electronics", "camera_gear"]
+          reason: "Photography activity - charger for multi-day trips"
+
+      emit_facts:
+        - predicate: "selected"
+          args: ["ELE-CAM-BODY"]
+        - predicate: "has_electronics"
+          args: [true]
+
+  - id: "rule.bundle.camera.requires_adapter_international.v1"
+    family: "dependency_electronics"
+    priority: 148
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "dependency"
+      evidence_type: "expert_knowledge"
+      context_keys:
+        - "travelType"
+        - "selected"
+
+    description: "Camera in international travel needs power adapter"
+
+    when:
+      all:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "selected"
+            args: ["ELE-CAM-BODY"]
+        - field: "catalog.items"
+          operator: "contains"
+          value: "ELE-ADAPT"
+
+    then:
+      emit_items:
+        - item_id: "ELE-ADAPT"
+          criticality: "recommended"
+          placement: "any"
+          flags:
+            - "electronics"
+            - "dependency"
+            - "camera_gear"
+          reason: "International travel + camera - adapter ensures charging compatibility"
+
+      emit_facts:
+        - predicate: "selected"
+          args: ["ELE-ADAPT"]
+
+  - id: "rule.dependency.phone_requires_charger.v1"
+    family: "dependency_electronics"
+    priority: 145
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "essential_dependency"
+      evidence_type: "common_sense"
+      context_keys: []
+
+    description: "Phone always requires charger"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 1
+
+    then:
+      emit_facts:
+        - predicate: "requires_phone_charger"
+          args: [true]
+
+  - id: "rule.dependency.laptop_requires_charger.v1"
+    family: "dependency_electronics"
+    priority: 145
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "essential_dependency"
+      evidence_type: "common_sense"
+      context_keys:
+        - "purpose"
+
+    description: "Laptop requires charger, especially for business/work trips"
+
+    when:
+      all:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "selected"
+            args: ["ELE-LAPTOP-DEVICE"]
+        - any:
+            - field: "context.purpose"
+              operator: "in"
+              value: ["Business", "Work", "Remote Work"]
+            - field: "context.duration_days"
+              operator: ">="
+              value: 2
+
+    then:
+      emit_facts:
+        - predicate: "requires_laptop_charger"
+          args: [true]
+
+  - id: "rule.regulatory.power_bank_carry_on.v1"
+    family: "regulatory_battery"
+    priority: 175
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys: []
+
+    description: "Power banks must be in carry-on (lithium battery restriction)"
+
+    when:
+      all:
+        - field: "catalog.items"
+          operator: "contains"
+          value: "ELE-POWER"
+
+    then:
+      emit_items:
+        - item_id: "ELE-POWER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags:
+            - "electronics"
+            - "lithium_battery"
+            - "carry_on_only"
+          reason: "Power bank contains lithium battery - must be in carry-on per FAA regulations"
+
+      emit_facts:
+        - predicate: "has_lithium_battery"
+          args: [true]
+
+  - id: "rule.regulatory.camera_battery_carry_on.v1"
+    family: "regulatory_battery"
+    priority: 172
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys:
+        - "selected"
+
+    description: "Camera spare batteries should be in carry-on"
+
+    when:
+      all:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "selected"
+            args: ["ELE-CAM-BODY"]
+
+    then:
+      emit_items:
+        - item_id: "ELE-CAM-BATT"
+          criticality: "optional"
+          placement: "carry_on"
+          flags:
+            - "electronics"
+            - "lithium_battery"
+            - "carry_on_only"
+            - "camera_gear"
+          reason: "Camera spare batteries recommended for extended shooting - must be in carry-on"
+
+      emit_facts:
+        - predicate: "has_lithium_battery"
+          args: [true]

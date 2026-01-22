@@ -1,0 +1,58 @@
+# Infant care and safety rules (0-2 years)
+# Family: wellbeing
+# Priority: Very High (175)
+
+rules:
+  # ========================================================================
+  # TRAVELING WITH INFANTS
+  # ========================================================================
+  - id: "rule.special.infant.essentials.v1"
+    family: "wellbeing"
+    priority: 175
+    confidence: 0.98
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Infants require specialized items and preparation"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["Infant"]
+
+    then:
+      emit_items:
+        - item_id: "MED-INFANT-FORMULA"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["infant", "medical", "essential"]
+          reason: "Traveling with infant - formula/baby food essential"
+
+        - item_id: "CLO-DIAPERS"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["infant", "essential"]
+          reason: "Traveling with infant - diapers mandatory (pack extras)"
+
+        - item_id: "MED-BABY-WIPES"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["infant", "hygiene"]
+          reason: "Traveling with infant - baby wipes for cleaning and diaper changes"
+
+        - item_id: "MED-THERMOMETER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "infant"]
+          reason: "Traveling with infant - thermometer for monitoring illness"
+
+      emit_tasks:
+        - "task.infant_travel_docs"
+        - "task.infant_airline_notification"
+        - "task.tsa_formula_exemption"

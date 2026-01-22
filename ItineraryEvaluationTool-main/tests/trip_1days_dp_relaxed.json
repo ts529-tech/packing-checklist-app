@@ -1,0 +1,32 @@
+{
+  "itinerary_id": "f6a1c0c2-8be9-4bfc-b6d2-4e4a841ae370",
+  "places": [
+    {
+      "place_id": "LosAngeles-CA-US-14",
+      "place_name": "Walt Disney Concert Hall",
+      "from_timestamp_sec": 1736964000,
+      "to_timestamp_sec": 1736969400,
+      "place_category": [
+        "culture",
+        "landmark",
+        "others"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-28",
+      "place_name": "The Los Angeles Public Library",
+      "from_timestamp_sec": 1736971200,
+      "to_timestamp_sec": 1736978400,
+      "place_category": [
+        "culture",
+        "history",
+        "landmark"
+      ]
+    }
+  ],
+  "planning_algo": "DP",
+  "algo_version": "0.3-multiday-adapted",
+  "trip_start_date": "2025-01-15T09:00:00",
+  "days_requested": 1,
+  "note": "Single-day trip planning"
+}

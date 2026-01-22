@@ -1,0 +1,33 @@
+# Wildlife and safari activity rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.activity.wildlife.binoculars.v1
+  family: activities
+  priority: 112
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: common_sense
+    context_keys:
+    - activities
+  description: Wildlife viewing enhanced by binoculars
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - safari
+      - birdwatching
+      - wildlife
+  then:
+    emit_items:
+    - item_id: ACT-BINOCULARS
+      criticality: optional
+      placement: any
+      flags:
+      - activity
+      - wildlife
+      reason: Wildlife activity - binoculars enhance viewing experience

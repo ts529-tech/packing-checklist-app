@@ -1,0 +1,64 @@
+# TSA powder screening rules
+# Family: regulatory_tsa
+# Priority: Medium-High (155-160)
+
+rules:
+  - id: "rule.tsa.powders_screening.v1"
+    family: "regulatory_tsa"
+    priority: 160
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+      parameterizable: false
+
+    description: "Powders over 12oz subject to additional TSA screening"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_powder_screening"
+
+      add_facts:
+        - predicate: "has_powders_carryon"
+          args: [true]
+
+  - id: "rule.tsa.baby_powder_makeup.v1"
+    family: "regulatory_tsa"
+    priority: 155
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["luggage", "specialNeeds"]
+
+    description: "Baby powder and makeup powders allowed but may require additional screening"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - any:
+            - field: "context.specialNeeds"
+              operator: "=="
+              value: "Children"
+            - field: "context.purpose"
+              operator: "in"
+              value: ["Business", "Formal"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_powder_containers_accessible"

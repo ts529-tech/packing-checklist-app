@@ -1,0 +1,53 @@
+# Pregnancy travel safety rules
+# Family: wellbeing
+# Priority: Very High (172)
+
+rules:
+  # ========================================================================
+  # PREGNANT TRAVELERS
+  # ========================================================================
+  - id: "rule.special.pregnant.medical_prep.v1"
+    family: "wellbeing"
+    priority: 172
+    confidence: 0.98
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "medical_necessity"
+      context_keys: ["specialNeeds"]
+
+    description: "Pregnancy requires special medical preparation for travel"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["Pregnant"]
+
+    then:
+      emit_items:
+        - item_id: "MED-VITAMINS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "pregnancy"]
+          reason: "Pregnancy - prenatal vitamins essential"
+
+        - item_id: "TRV-SNACKS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["pregnancy", "comfort"]
+          reason: "Pregnancy - healthy snacks for managing blood sugar and nausea"
+
+        - item_id: "TRV-WATER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["pregnancy", "safety"]
+          reason: "Pregnancy - stay hydrated, especially during flights"
+
+      emit_tasks:
+        - "task.pregnancy_doctor_clearance"
+        - "task.pregnancy_medical_records"
+        - "task.pregnancy_insurance"
+        - "task.pregnancy_comfortable_clothes"

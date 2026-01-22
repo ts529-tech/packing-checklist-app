@@ -1,0 +1,199 @@
+# Athlete equipment and training rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.athlete.training.recovery_tools.v1
+  family: activities
+  priority: 135
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: athletic_training
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes need recovery and training tools
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: ACT-FOAM-ROLLER
+      criticality: recommended
+      placement: checked
+      flags:
+      - athletic
+      - training
+      - recovery
+      reason: Athlete - foam roller for muscle recovery and injury prevention
+    - item_id: ACT-RESISTANCE-BANDS
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - training
+      - portable
+      reason: Athlete - resistance bands for strength training on the go
+    - item_id: ACT-ATHLETIC-TAPE
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - injury_prevention
+      reason: Athlete - athletic tape for joint support and injury prevention
+- id: rule.athlete.nutrition.supplements.v1
+  family: activities
+  priority: 130
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: athletic_nutrition
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes need nutrition supplements and hydration
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: ACT-PROTEIN-SHAKER
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - nutrition
+      reason: Athlete - protein shaker for post-workout nutrition
+    - item_id: MED-HYDRATION
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - nutrition
+      reason: Athlete - electrolyte tablets for hydration during training
+- id: rule.athlete.gear.compression_wear.v1
+  family: activities
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: athletic_gear
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes benefit from compression gear
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: ACT-COMPRESSION-GEAR
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - clothing
+      - performance
+      reason: Athlete - compression gear for performance and recovery
+- id: rule.athlete.gym.workout_essentials.v1
+  family: activities
+  priority: 125
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: athletic_gear
+    evidence_type: common_sense
+    context_keys:
+    - special_needs
+    - duration_days
+  description: Athletes need gym essentials for longer trips
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Athletic
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: ACT-GYM-TOWEL
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - hygiene
+      reason: Athlete - gym towel for workouts during trip
+    - item_id: ACT-WORKOUT-GLOVES
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - training
+      reason: Athlete - workout gloves for weight training
+    - item_id: ACT-JUMP-ROPE
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - cardio
+      - portable
+      reason: Athlete - jump rope for portable cardio training
+    emit_facts:
+    - predicate: needs_gym_access
+      args:
+      - true
+- id: rule.athlete.medical.injury_support.v1
+  family: activities
+  priority: 138
+  confidence: 0.88
+  enabled: true
+  metadata:
+    generalization_class: medical_safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes need injury prevention and support items
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: MED-KNEE-BRACE
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - injury_prevention
+      reason: Athlete - knee brace for joint support during activities
+    - item_id: MED-FIRSTAID
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - safety
+      reason: Athlete - first aid kit for sports-related injuries

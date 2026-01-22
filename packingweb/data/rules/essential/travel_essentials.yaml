@@ -1,0 +1,142 @@
+# Essential travel items - universally required for all trips
+# Family: essential
+# Priority: High (165-170) - Critical items!
+
+rules:
+  # ========================================================================
+  # PHONE & CHARGING (MANDATORY)
+  # ========================================================================
+  - id: "rule.essentials.phone_universal.v1"
+    family: "essential"
+    priority: 165
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+
+    description: "Phone and charging equipment essential for all travel"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      emit_items:
+        - item_id: "ELE-PHONE-HANDSET"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["essential", "electronics"]
+          reason: "Phone essential - communication, navigation, boarding passes, emergency contact"
+
+        - item_id: "ELE-PHONE-CHARGER"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["essential", "electronics"]
+          reason: "Phone charger essential - keep phone powered throughout trip"
+
+        - item_id: "ELE-PHONE-CABLE"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["essential", "electronics"]
+          reason: "Phone charging cable essential - connects charger to phone"
+
+  # ========================================================================
+  # WALLET & PAYMENT (MANDATORY)
+  # ========================================================================
+  - id: "rule.essentials.wallet_and_payment.v1"
+    family: "essential"
+    priority: 170
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+
+    description: "Wallet and payment methods absolutely required for travel"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      emit_items:
+        - item_id: "TRV-WALLET"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["essential", "financial"]
+          reason: "Wallet essential - holds ID, payment cards, cash"
+
+        - item_id: "TRV-CARD"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["essential", "financial"]
+          reason: "Credit/debit cards essential - primary payment method while traveling"
+
+  # ========================================================================
+  # LUGGAGE (MANDATORY for overnight+)
+  # ========================================================================
+  - id: "rule.essentials.luggage.v1"
+    family: "essential"
+    priority: 165
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days", "luggage"]
+
+    description: "Luggage required for overnight or longer trips"
+
+    when:
+      any:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 2
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Checked"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-LUGGAGE"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["essential", "travel"]
+          reason: "Luggage essential - need suitcase/bag to carry items for overnight+ trip"
+
+  # ========================================================================
+  # DEODORANT (MANDATORY)
+  # ========================================================================
+  - id: "rule.essentials.deodorant.v1"
+    family: "essential"
+    priority: 165
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+
+    description: "Deodorant is basic hygiene essential"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 1
+
+    then:
+      emit_items:
+        - item_id: "PER-DEODORANT"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["essential", "hygiene", "toiletries"]
+          reason: "Deodorant essential - basic hygiene for all trips"

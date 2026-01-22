@@ -1,0 +1,32 @@
+# Women's grooming and personal care rules
+# Family: traveler
+# Priority: Medium (110-115)
+
+rules:
+- id: rule.demographic.gender.feminine_hygiene.v1
+  family: traveler
+  priority: 115
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: personal_care
+    evidence_type: common_sense
+    context_keys:
+    - gender
+  description: Feminine hygiene products for female travelers
+  when:
+  - field: context.gender
+    operator: in
+    value:
+    - Female
+    - female
+    - F
+  then:
+    emit_items:
+    - item_id: PER-FEMININE-HYGIENE
+      criticality: recommended
+      placement: any
+      flags:
+      - personal_care
+      - gender_specific
+      reason: Feminine hygiene products recommended for female travelers

@@ -1,0 +1,79 @@
+# Teen and young adult traveler rules (ages 13-25)
+# Family: traveler
+# Priority: Medium (105-110)
+
+rules:
+- id: rule.demographic.age.young_adult_entertainment.v1
+  family: traveler
+  priority: 105
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: preference
+    context_keys:
+    - age
+    - duration_days
+  description: Young adults may want entertainment options for long trips
+  when:
+    all:
+    - field: context.age
+      operator: '>='
+      value: 18
+    - field: context.age
+      operator: <=
+      value: 30
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_items:
+    - item_id: ELE-HEADPHONES
+      criticality: optional
+      placement: carry_on
+      flags:
+      - entertainment
+      - age_specific
+      reason: Long trip - headphones for music/movies/podcasts
+- id: rule.demographic.age.teen.entertainment.v1
+  family: traveler
+  priority: 110
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: entertainment
+    evidence_type: preference
+    context_keys:
+    - age
+    - duration_days
+  description: Teens and young adults want electronic entertainment
+  when:
+    all:
+    - field: context.age
+      operator: '>='
+      value: 13
+    - field: context.age
+      operator: <=
+      value: 25
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: ELE-GAMING-DEVICE
+      criticality: optional
+      placement: carry_on
+      flags:
+      - teen
+      - young_adult
+      - entertainment
+      - age_specific
+      reason: Teen/young adult - portable gaming for entertainment
+    - item_id: TRV-ENERGY-DRINKS
+      criticality: optional
+      placement: any
+      flags:
+      - young_adult
+      - convenience
+      - age_specific
+      reason: Young adult - energy drinks for travel fatigue

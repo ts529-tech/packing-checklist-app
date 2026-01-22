@@ -1,0 +1,120 @@
+{
+  "itinerary_id": "43468459-30a8-4ab1-aa4d-f07d174ae66a",
+  "places": [
+    {
+      "place_id": "LosAngeles-CA-US-3",
+      "place_name": "Santa Monica Pier",
+      "from_timestamp_sec": 1736960400,
+      "to_timestamp_sec": 1736967600,
+      "place_category": [
+        "amusement",
+        "beach",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-1",
+      "place_name": "The Getty Center",
+      "from_timestamp_sec": 1736968200,
+      "to_timestamp_sec": 1736979000,
+      "place_category": [
+        "culture",
+        "museum",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-22",
+      "place_name": "Malibu Beach",
+      "from_timestamp_sec": 1736979600,
+      "to_timestamp_sec": 1736990400,
+      "place_category": [
+        "beach",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-19",
+      "place_name": "Griffith Park",
+      "from_timestamp_sec": 1737046800,
+      "to_timestamp_sec": 1737061200,
+      "place_category": [
+        "culture",
+        "park",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-7",
+      "place_name": "Venice Beach",
+      "from_timestamp_sec": 1737061800,
+      "to_timestamp_sec": 1737072600,
+      "place_category": [
+        "culture",
+        "beach",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-14",
+      "place_name": "Walt Disney Concert Hall",
+      "from_timestamp_sec": 1737073500,
+      "to_timestamp_sec": 1737078900,
+      "place_category": [
+        "culture",
+        "landmark",
+        "others"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-8",
+      "place_name": "Hollywood Sign",
+      "from_timestamp_sec": 1737133200,
+      "to_timestamp_sec": 1737140400,
+      "place_category": [
+        "culture",
+        "history",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-20",
+      "place_name": "Los Angeles Zoo and Botanical Gardens",
+      "from_timestamp_sec": 1737141000,
+      "to_timestamp_sec": 1737151800,
+      "place_category": [
+        "culture",
+        "park",
+        "amusement",
+        "others"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-17",
+      "place_name": "La Brea Tar Pits and Museum",
+      "from_timestamp_sec": 1737152400,
+      "to_timestamp_sec": 1737159600,
+      "place_category": [
+        "culture",
+        "museum",
+        "history",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-27",
+      "place_name": "The Annenberg Space for Photography",
+      "from_timestamp_sec": 1737160200,
+      "to_timestamp_sec": 1737165600,
+      "place_category": [
+        "culture",
+        "museum"
+      ]
+    }
+  ],
+  "planning_algo": "GREEDY",
+  "algo_version": "0.5-multiday-adapted",
+  "trip_start_date": "2025-01-15T09:00:00",
+  "days_requested": 3,
+  "note": "Trip planning with 3 day(s)"
+}

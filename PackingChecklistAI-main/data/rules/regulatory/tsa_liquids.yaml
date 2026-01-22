@@ -1,0 +1,194 @@
+# TSA liquid restriction rules
+# Family: regulatory_tsa
+# Priority: Medium-High (150-175)
+
+rules:
+  - id: "rule.tsa.liquids.quart_bag.v1"
+    family: "regulatory_tsa"
+    priority: 160
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "regulatory"
+      evidence_type: "regulatory"
+      context_keys:
+        - "luggage"
+        - "has_toiletries"
+
+    description: "Carry-on liquids require TSA-compliant quart bag"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "=="
+          value: "Carry-on"
+        - any:
+            - field: "context.duration_days"
+              operator: ">="
+              value: 1
+            - field: "facts"
+              operator: "contains_fact"
+              value:
+                predicate: "has_liquids"
+                args: [true]
+
+    then:
+      emit_items:
+        - item_id: "PER-TOOTHBRUSH"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "basic_toiletries"]
+          reason: "Basic toiletry - toothbrush essential for oral hygiene"
+
+        - item_id: "PER-TOOTHPASTE"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "tsa_liquid", "basic_toiletries"]
+          reason: "Basic toiletry - toothpaste (TSA compliant size)"
+
+        - item_id: "PER-FACEWASH"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "tsa_liquid", "basic_toiletries"]
+          reason: "Basic toiletry - face wash (TSA compliant size)"
+
+        - item_id: "PER-MOISTURIZER"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "tsa_liquid", "basic_toiletries"]
+          reason: "Basic toiletry - moisturizer (TSA compliant size)"
+
+      emit_facts:
+        - predicate: "has_liquids"
+          args: [true]
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.pack_quart_bag"
+
+  - id: "rule.tsa.liquids.travel_size_recommendation.v1"
+    family: "regulatory_tsa"
+    priority: 155
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys:
+        - "luggage"
+        - "duration_days"
+
+    description: "Short trips with carry-on should use travel-size toiletries"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - field: "context.duration_days"
+          operator: "<="
+          value: 7
+
+    then:
+      emit_facts:
+        - predicate: "recommend_travel_size"
+          args: [true]
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.get_travel_size"
+
+  - id: "rule.tsa.liquids.checked_no_restriction.v1"
+    family: "regulatory_tsa"
+    priority: 150
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys:
+        - "luggage"
+
+    description: "Checked luggage has no liquid size restrictions"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "=="
+          value: "Checked"
+
+    then:
+      emit_facts:
+        - predicate: "tsa_liquids_unrestricted"
+          args: [true]
+
+  - id: "rule.tsa.medical_liquids_exemption.v1"
+    family: "regulatory_tsa"
+    priority: 165
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["luggage", "specialNeeds"]
+      parameterizable: false
+
+    description: "Medically necessary liquids exempt from 3-1-1 rule but must be declared"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+        - any:
+            - field: "context.specialNeeds"
+              operator: "in"
+              value: ["Medical", "Children", "Pregnant"]
+            - field: "facts"
+              operator: "contains_fact"
+              value:
+                predicate: "has_prescriptions"
+                args: [true]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_declare_medical_liquids"
+
+      add_facts:
+        - predicate: "has_medical_liquid_exemption"
+          args: [true]
+
+  - id: "rule.tsa.baby_formula_breast_milk.v1"
+    family: "regulatory_tsa"
+    priority: 170
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["specialNeeds"]
+
+    description: "Baby formula and breast milk exempt from liquid limits"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "=="
+        value: "Children"
+
+    then:
+      emit_items:
+        - item_id: "MED-BABY-FORMULA"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical_exemption", "tsa_liquid_exempt", "children"]
+          reason: "Baby formula/breast milk - TSA allows any quantity, must be declared at checkpoint"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_baby_formula_screening"

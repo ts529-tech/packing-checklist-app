@@ -1,0 +1,81 @@
+# TSA sharp objects restriction rules
+# Family: regulatory_tsa
+# Priority: High (170-175)
+
+rules:
+  - id: "rule.tsa.sharp_objects.carry_on_prohibited.v1"
+    family: "regulatory_tsa"
+    priority: 175
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+      parameterizable: false
+
+    description: "Sharp objects prohibited in carry-on baggage per TSA regulations"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_sharp_objects_warning"
+
+      add_facts:
+        - predicate: "tsa_sharp_objects_restricted"
+          args: [true]
+
+  - id: "rule.tsa.scissors_small_allowed.v1"
+    family: "regulatory_tsa"
+    priority: 172
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+
+    description: "Scissors under 4 inches allowed in carry-on"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_scissors_guideline"
+
+  - id: "rule.tsa.safety_razors.v1"
+    family: "regulatory_tsa"
+    priority: 170
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["luggage"]
+
+    description: "Safety razors allowed if blade removed, disposable razors fully allowed"
+
+    when:
+      all:
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      # Task catalog reference
+      emit_tasks:
+        - "task.tsa_razor_guideline"

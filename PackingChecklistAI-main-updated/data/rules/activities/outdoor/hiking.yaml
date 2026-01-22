@@ -1,0 +1,40 @@
+# Hiking and trekking activity rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.activity.hiking.boots_required.v1
+  family: activities
+  priority: 130
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Hiking activity requires proper hiking boots
+  when:
+    any:
+    - field: context.activities
+      operator: contains
+      value: hiking
+    - field: context.activities
+      operator: contains
+      value: trekking
+  then:
+    emit_items:
+    - item_id: ACT-HIKING-BOOTS
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - hiking
+      reason: Hiking activity - sturdy hiking boots essential for trails
+    - item_id: ACT-HIKING-PACK
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - hiking
+      reason: Hiking activity - day pack for water and supplies

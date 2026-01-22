@@ -1,0 +1,46 @@
+# Adult traveler rules (ages 26-64)
+# Family: traveler
+# Priority: Medium (105-110)
+
+rules:
+- id: rule.demographic.age.adult.comfort.v1
+  family: traveler
+  priority: 108
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: common_sense
+    context_keys:
+    - age
+    - travelType
+  description: Adults benefit from comfort items on long trips
+  when:
+    all:
+    - field: context.age
+      operator: '>='
+      value: 26
+    - field: context.age
+      operator: <=
+      value: 64
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_items:
+    - item_id: TRV-PILLOW
+      criticality: optional
+      placement: carry_on
+      flags:
+      - adult
+      - comfort
+      - age_specific
+      reason: International travel - neck pillow for comfort on long flights
+    - item_id: ELE-KINDLE
+      criticality: optional
+      placement: carry_on
+      flags:
+      - adult
+      - entertainment
+      - age_specific
+      reason: Long flight - e-reader for entertainment

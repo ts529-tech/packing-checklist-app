@@ -1,0 +1,60 @@
+# Special medical needs and vulnerability factors
+# Family: wellbeing
+# Priority: High (162)
+
+rules:
+  # ========================================================================
+  # GENERAL VULNERABILITY FACTORS
+  # ========================================================================
+  - id: "rule.special.vulnerability.extra_precautions.v1"
+    family: "wellbeing"
+    priority: 162
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Vulnerable travelers need extra health precautions"
+
+    when:
+      any:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["Medical"]
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["Elderly"]
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["Pregnant"]
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["Children"]
+
+    then:
+      emit_items:
+        - item_id: "MED-MASK"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "safety"]
+          reason: "Vulnerable traveler - face masks reduce infection risk"
+
+        - item_id: "MED-SANITIZER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "safety", "tsa_liquid"]
+          reason: "Vulnerable traveler - hand hygiene especially important"
+
+      emit_tasks:
+        - "task.emergency_contacts"

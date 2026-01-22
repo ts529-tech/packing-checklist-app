@@ -1,0 +1,1140 @@
+# Activities (Activity-Specific Gear) Rules Catalog
+# Consolidated from 10 files
+# Total rules: 26
+
+rules:
+- id: rule.activity.business.formal_attire.v1
+  family: activities
+  priority: 135
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: professional_standards
+    context_keys:
+    - purpose
+    - formal_events
+  description: Business travel requires professional attire
+  when:
+    any:
+    - field: context.purpose
+      operator: in
+      value:
+      - Business
+      - Work
+    - field: context.formal_events
+      operator: ==
+      value: true
+  then:
+    emit_items:
+    - item_id: CLO-DRESS-SHIRT
+      criticality: recommended
+      placement: any
+      flags:
+      - business
+      - formal
+      reason: Business travel - professional dress shirt required
+    - item_id: CLO-DRESS-PANTS
+      criticality: recommended
+      placement: any
+      flags:
+      - business
+      - formal
+      reason: Business travel - professional dress pants required
+    - item_id: CLO-SHOES-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - business
+      - formal
+      reason: Business travel - dress shoes for professional appearance
+    - item_id: CLO-JACKET
+      criticality: optional
+      placement: any
+      flags:
+      - business
+      - formal
+      reason: Business travel - blazer or jacket for formal meetings
+- id: rule.activity.business.laptop_required.v1
+  family: activities
+  priority: 140
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: essential_equipment
+    evidence_type: professional_standards
+    context_keys:
+    - purpose
+  description: Business travel typically requires laptop
+  when:
+  - field: context.purpose
+    operator: in
+    value:
+    - Business
+    - Work
+  then:
+    emit_items:
+    - item_id: ELE-LAPTOP-DEVICE
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - business
+      - electronics
+      - laptop_essentials
+      reason: Business travel - laptop device essential for work
+    - item_id: ELE-LAPTOP-CHARGER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - business
+      - electronics
+      - laptop_essentials
+      reason: Business travel - laptop charger required
+    - item_id: ELE-LAPTOP-CABLE
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - business
+      - electronics
+      - laptop_essentials
+      reason: Business travel - laptop cable for connectivity
+    emit_facts:
+    - predicate: selected
+      args:
+      - ELE-LAPTOP-DEVICE
+- id: rule.activity.photography.camera_gear.v1
+  family: activities
+  priority: 125
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Photography activities require camera equipment
+  when:
+  - field: context.activities
+    operator: contains
+    value: photography
+  then:
+    emit_items:
+    - item_id: ELE-CAMERA-BODY
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - photography
+      - electronics
+      - camera_essentials
+      reason: Photography activity - camera body for capturing memories
+    - item_id: ELE-CAMERA-CHARGER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - photography
+      - electronics
+      - camera_essentials
+      reason: Photography activity - camera charger essential
+    - item_id: ELE-MEMORY-CARD
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - photography
+      - electronics
+      - camera_essentials
+      reason: Photography activity - extra memory cards for storage
+    emit_facts:
+    - predicate: selected
+      args:
+      - ELE-CAMERA-BODY
+- id: rule.activity.wedding.formal_attire.v1
+  family: activities
+  priority: 138
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: social_norms
+    context_keys:
+    - activities
+  description: Weddings and formal ceremonies require special attire
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - wedding
+    - gala
+  then:
+    emit_items:
+    - item_id: TRV-GARMENT-BAG
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - protection
+      reason: Formal event - garment bag protects formal attire during travel
+    - item_id: CLO-JEWELRY
+      criticality: optional
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - accessory
+      reason: Formal event - jewelry for dressy occasions
+- id: rule.activity.wedding.formal_attire_mens.v1
+  family: activities
+  priority: 136
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: social_norms
+    context_keys:
+    - activities
+    - gender
+  description: Men attending weddings need specific formal items
+  when:
+    all:
+    - field: context.activities
+      operator: intersects
+      value:
+      - wedding
+      - gala
+    - field: context.gender
+      operator: in
+      value:
+      - Male
+      - male
+      - M
+  then:
+    emit_items:
+    - item_id: CLO-FORMAL-SUIT
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - clothing
+      - gender_specific
+      reason: Formal event - suit or tuxedo for ceremony
+    - item_id: CLO-TIE
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - accessory
+      - gender_specific
+      reason: Formal event - tie or bow tie for formal attire
+    - item_id: CLO-CUFFLINKS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - accessory
+      reason: Formal event - cufflinks complete formal look
+    - item_id: CLO-SHOES-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - footwear
+      reason: Formal event - dress shoes required for formal attire
+    - item_id: CLO-DRESS-BELT
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - accessory
+      reason: Formal event - dress belt completes formal look
+- id: rule.activity.wedding.formal_attire_womens.v1
+  family: activities
+  priority: 136
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: social_norms
+    context_keys:
+    - activities
+    - gender
+  description: Women attending weddings need specific formal items
+  when:
+    all:
+    - field: context.activities
+      operator: intersects
+      value:
+      - wedding
+      - gala
+    - field: context.gender
+      operator: in
+      value:
+      - Female
+      - female
+      - F
+  then:
+    emit_items:
+    - item_id: CLO-FORMAL-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - clothing
+      - gender_specific
+      reason: Formal event - formal dress or gown for ceremony
+    - item_id: CLO-SHOES-DRESS
+      criticality: recommended
+      placement: any
+      flags:
+      - formal
+      - wedding
+      - footwear
+      reason: Formal event - dress shoes or heels for formal attire
+    - item_id: CLO-EVENING-CLUTCH
+      criticality: optional
+      placement: carry_on
+      flags:
+      - formal
+      - wedding
+      - accessory
+      - gender_specific
+      reason: Formal event - evening clutch for essentials
+- id: rule.athlete.training.recovery_tools.v1
+  family: activities
+  priority: 135
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: athletic_training
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes need recovery and training tools
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: ACT-FOAM-ROLLER
+      criticality: recommended
+      placement: checked
+      flags:
+      - athletic
+      - training
+      - recovery
+      reason: Athlete - foam roller for muscle recovery and injury prevention
+    - item_id: ACT-RESISTANCE-BANDS
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - training
+      - portable
+      reason: Athlete - resistance bands for strength training on the go
+    - item_id: ACT-ATHLETIC-TAPE
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - injury_prevention
+      reason: Athlete - athletic tape for joint support and injury prevention
+- id: rule.athlete.nutrition.supplements.v1
+  family: activities
+  priority: 130
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: athletic_nutrition
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes need nutrition supplements and hydration
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: ACT-PROTEIN-SHAKER
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - nutrition
+      reason: Athlete - protein shaker for post-workout nutrition
+    - item_id: MED-HYDRATION
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - nutrition
+      reason: Athlete - electrolyte tablets for hydration during training
+- id: rule.athlete.gear.compression_wear.v1
+  family: activities
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: athletic_gear
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes benefit from compression gear
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: ACT-COMPRESSION-GEAR
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - clothing
+      - performance
+      reason: Athlete - compression gear for performance and recovery
+- id: rule.athlete.gym.workout_essentials.v1
+  family: activities
+  priority: 125
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: athletic_gear
+    evidence_type: common_sense
+    context_keys:
+    - special_needs
+    - duration_days
+  description: Athletes need gym essentials for longer trips
+  when:
+    all:
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Athletic
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: ACT-GYM-TOWEL
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - hygiene
+      reason: Athlete - gym towel for workouts during trip
+    - item_id: ACT-WORKOUT-GLOVES
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - training
+      reason: Athlete - workout gloves for weight training
+    - item_id: ACT-JUMP-ROPE
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - cardio
+      - portable
+      reason: Athlete - jump rope for portable cardio training
+    emit_facts:
+    - predicate: needs_gym_access
+      args:
+      - true
+- id: rule.athlete.medical.injury_support.v1
+  family: activities
+  priority: 138
+  confidence: 0.88
+  enabled: true
+  metadata:
+    generalization_class: medical_safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Athletes need injury prevention and support items
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Athletic
+  then:
+    emit_items:
+    - item_id: MED-KNEE-BRACE
+      criticality: optional
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - injury_prevention
+      reason: Athlete - knee brace for joint support during activities
+    - item_id: MED-FIRSTAID
+      criticality: recommended
+      placement: any
+      flags:
+      - athletic
+      - medical
+      - safety
+      reason: Athlete - first aid kit for sports-related injuries
+- id: rule.activity.fitness.gym_clothes.v1
+  family: activities
+  priority: 115
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - activities
+    parameterizable: true
+  description: Gym/fitness activities need workout clothes
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - gym
+      - fitness
+      - running
+      - yoga
+  then:
+    emit_items:
+    - item_id: ACT-GYM
+      criticality: optional
+      placement: any
+      flags:
+      - activity
+      - fitness
+      reason: Fitness activity - workout clothes and shoes
+- id: rule.activity.yoga.mat.v1
+  family: activities
+  priority: 110
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - activities
+  description: Yoga activity benefits from personal mat
+  when:
+  - field: context.activities
+    operator: contains
+    value: yoga
+  then:
+    emit_items:
+    - item_id: ACT-YOGA
+      criticality: optional
+      placement: checked
+      flags:
+      - activity
+      - fitness
+      reason: Yoga activity - travel mat more hygienic than studio mats
+- id: rule.activity.camping.shelter_essentials.v1
+  family: activities
+  priority: 135
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Camping requires shelter and sleeping equipment
+  when:
+  - field: context.activities
+    operator: contains
+    value: camping
+  then:
+    emit_items:
+    - item_id: ACT-TENT
+      criticality: mandatory
+      placement: checked
+      flags:
+      - camping
+      - shelter
+      - essential
+      reason: Camping - tent provides shelter and protection
+    - item_id: ACT-SLEEPING-BAG
+      criticality: mandatory
+      placement: checked
+      flags:
+      - camping
+      - sleep
+      - essential
+      reason: Camping - sleeping bag essential for warmth and comfort
+    - item_id: ACT-SLEEPING-PAD
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - sleep
+      - comfort
+      reason: Camping - sleeping pad for insulation from ground
+    - item_id: ACT-CAMPING-PILLOW
+      criticality: optional
+      placement: any
+      flags:
+      - camping
+      - comfort
+      reason: Camping - inflatable pillow adds comfort to sleep
+- id: rule.activity.camping.cooking_gear.v1
+  family: activities
+  priority: 132
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Camping requires cooking and food preparation equipment
+  when:
+  - field: context.activities
+    operator: contains
+    value: camping
+  then:
+    emit_items:
+    - item_id: ACT-CAMPING-STOVE
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - cooking
+      - essential
+      reason: Camping - portable stove for meal preparation
+    - item_id: ACT-CAMPING-COOKWARE
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - cooking
+      reason: Camping - compact cookware set for preparing meals
+    - item_id: ACT-FIRE-STARTER
+      criticality: recommended
+      placement: any
+      flags:
+      - camping
+      - survival
+      - safety
+      reason: Camping - waterproof matches or fire starter for campfires
+- id: rule.activity.camping.survival_tools.v1
+  family: activities
+  priority: 130
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Camping requires safety and survival tools
+  when:
+  - field: context.activities
+    operator: contains
+    value: camping
+  then:
+    emit_items:
+    - item_id: ACT-FLASHLIGHT
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - camping
+      - safety
+      - lighting
+      reason: Camping - flashlight or headlamp essential for nighttime
+    - item_id: ACT-CAMPING-KNIFE
+      criticality: recommended
+      placement: checked
+      flags:
+      - camping
+      - tool
+      - safety
+      reason: Camping - multi-tool or knife for various tasks (checked bag only)
+    - item_id: ACT-WATER-PURIFICATION
+      criticality: recommended
+      placement: any
+      flags:
+      - camping
+      - safety
+      - water
+      reason: Camping - water purification for safe drinking water
+    - item_id: MED-FIRSTAID
+      criticality: mandatory
+      placement: any
+      flags:
+      - camping
+      - medical
+      - safety
+      reason: Camping - comprehensive first aid kit for remote locations
+- id: rule.activity.hiking.boots_required.v1
+  family: activities
+  priority: 130
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Hiking activity requires proper hiking boots
+  when:
+    any:
+    - field: context.activities
+      operator: contains
+      value: hiking
+    - field: context.activities
+      operator: contains
+      value: trekking
+  then:
+    emit_items:
+    - item_id: ACT-HIKING-BOOTS
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - hiking
+      reason: Hiking activity - sturdy hiking boots essential for trails
+    - item_id: ACT-HIKING-PACK
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - hiking
+      reason: Hiking activity - day pack for water and supplies
+- id: rule.activity.skiing.v1
+  family: activities
+  priority: 130
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Ski/snowboard gear for winter sports
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - skiing
+    - snowboarding
+  then:
+    emit_items:
+    - item_id: ACT-SKI
+      criticality: recommended
+      placement: checked
+      flags:
+      - activity
+      - winter_sports
+      - equipment
+      reason: Skiing/snowboarding activity - bring personal gear or plan to rent at
+        destination
+- id: rule.activity.snow_sports.essential_gear.v1
+  family: activities
+  priority: 132
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Snow sports require specific cold-weather gear
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - skiing
+    - snowboarding
+  then:
+    emit_items:
+    - item_id: ACT-SKI-GOGGLES
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - safety
+      - vision
+      reason: Snow sports - ski goggles protect eyes and enhance visibility
+    - item_id: ACT-SNOW-GLOVES
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - safety
+      reason: Snow sports - waterproof insulated gloves essential for warmth
+    - item_id: ACT-THERMAL-BASE-LAYER
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - clothing
+      reason: Snow sports - thermal base layers for temperature regulation
+    - item_id: ACT-NECK-GAITER
+      criticality: optional
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - accessory
+      reason: Snow sports - neck gaiter protects face from wind and cold
+    - item_id: ACT-WATERPROOF-PANTS
+      criticality: recommended
+      placement: checked
+      flags:
+      - snow_sports
+      - warmth
+      - waterproof
+      reason: Snow sports - waterproof pants keep you dry on slopes
+- id: rule.activity.snow_sports.comfort_items.v1
+  family: activities
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Snow sports comfort and safety items
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - skiing
+    - snowboarding
+  then:
+    emit_items:
+    - item_id: ACT-HAND-WARMERS
+      criticality: optional
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - comfort
+      reason: Snow sports - hand warmers for extra warmth on cold days
+    - item_id: ACT-SKI-SOCKS
+      criticality: recommended
+      placement: any
+      flags:
+      - snow_sports
+      - warmth
+      - comfort
+      reason: Snow sports - specialized ski socks prevent blisters and cold feet
+- id: rule.activity.outdoor.water_bottle.v1
+  family: activities
+  priority: 125
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+    - outdoor_intensive
+  description: Outdoor activities need reusable water bottle
+  when:
+    any:
+    - field: context.outdoor_intensive
+      operator: ==
+      value: true
+    - field: context.activities
+      operator: intersects
+      value:
+      - hiking
+      - camping
+      - cycling
+      - running
+  then:
+    emit_items:
+    - item_id: TRV-WATER
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - outdoor
+      reason: Outdoor activities - reusable water bottle essential for hydration
+- id: rule.activity.beach.swimwear.v1
+  family: activities
+  priority: 128
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: common_sense
+    context_keys:
+    - activities
+  description: Beach activities require swimwear
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - beach
+      - swimming
+      - pool
+  then:
+    emit_items:
+    - item_id: CLO-SWIMWEAR
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      reason: Beach/swimming activity - swimwear needed
+    - item_id: CLO-SANDALS
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      reason: Beach activity - sandals or flip-flops for sand and water
+    - item_id: PER-SUNSCREEN
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      - sun_protection
+      reason: Beach activity - sun protection essential
+- id: rule.activity.snorkeling.gear.v1
+  family: activities
+  priority: 120
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Snorkeling activity may benefit from personal gear
+  when:
+    any:
+    - field: context.activities
+      operator: contains
+      value: snorkeling
+    - field: context.activities
+      operator: contains
+      value: diving
+  then:
+    emit_items:
+    - item_id: ACT-SNORKEL
+      criticality: optional
+      placement: checked
+      flags:
+      - activity
+      - water_sports
+      reason: Snorkeling activity - personal gear more hygienic than rentals
+
+- id: rule.activity.scuba_diving.certification_gear.v1
+  family: activities
+  priority: 145
+  confidence: 0.98
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: regulatory
+    context_keys:
+    - activities
+  description: Scuba diving requires certification and specialized equipment
+  when:
+  - field: context.activities
+    operator: contains
+    value: scuba_diving
+  then:
+    emit_items:
+    - item_id: DOC-DIVE-CERT
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - scuba
+      - documentation
+      - regulatory
+      reason: Scuba diving - certification card required for dive operations
+    - item_id: ELE-DIVE-COMPUTER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - scuba
+      - electronics
+      - safety
+      reason: Scuba diving - dive computer for depth and time tracking
+    - item_id: PER-MASK-DEFOGGER
+      criticality: optional
+      placement: any
+      flags:
+      - scuba
+      - diving
+      - convenience
+      reason: Scuba/snorkel - anti-fog solution for mask clarity
+    - item_id: CLO-WETSUIT
+      criticality: recommended
+      placement: checked
+      flags:
+      - scuba
+      - water_sports
+      - temperature
+      reason: Scuba diving - wetsuit for water temperature protection
+    - item_id: CLO-RASH-GUARD
+      criticality: recommended
+      placement: any
+      flags:
+      - scuba
+      - water_sports
+      - sun_protection
+      reason: Scuba/water sports - UV protection swim shirt
+    emit_tasks:
+    - task.scuba_dive_shop_contact
+    - task.scuba_rental_vs_personal_gear
+
+- id: rule.activity.water_sports.footwear_protection.v1
+  family: activities
+  priority: 125
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Water activities need protective footwear and goggles
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - swimming
+    - snorkeling
+    - scuba_diving
+    - beach
+    - kayaking
+    - rafting
+  then:
+    emit_items:
+    - item_id: CLO-WATER-SHOES
+      criticality: recommended
+      placement: any
+      flags:
+      - water_sports
+      - protection
+      - footwear
+      reason: Water activities - quick-dry water shoes for rocky beaches and protection
+    - item_id: CLO-SWIM-GOGGLES
+      criticality: optional
+      placement: any
+      flags:
+      - water_sports
+      - swimming
+      - vision
+      reason: Swimming activities - swim goggles for pool or ocean visibility
+
+- id: rule.activity.beach_toys.v1
+  family: activities
+  priority: 110
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - activities
+    - specialNeeds
+  description: Beach toys for children at beach destinations
+  when:
+    all:
+    - field: context.activities
+      operator: contains
+      value: beach
+    - field: context.specialNeeds
+      operator: ==
+      value: Children
+  then:
+    emit_items:
+    - item_id: ACT-BEACH-TOYS
+      criticality: optional
+      placement: checked
+      flags:
+      - activity
+      - children
+      - entertainment
+      reason: Beach with children - toys keep kids entertained and active
+- id: rule.activity.beach_towel.v1
+  family: activities
+  priority: 120
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Compact beach towel for water activities
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - beach
+    - swimming
+    - snorkeling
+  then:
+    emit_items:
+    - item_id: TRV-BEACH-TOWEL
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      - water
+      reason: Water activities - compact quick-dry beach towel essential
+- id: rule.activity.wildlife.binoculars.v1
+  family: activities
+  priority: 112
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: common_sense
+    context_keys:
+    - activities
+  description: Wildlife viewing enhanced by binoculars
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - safari
+      - birdwatching
+      - wildlife
+  then:
+    emit_items:
+    - item_id: ACT-BINOCULARS
+      criticality: optional
+      placement: any
+      flags:
+      - activity
+      - wildlife
+      reason: Wildlife activity - binoculars enhance viewing experience

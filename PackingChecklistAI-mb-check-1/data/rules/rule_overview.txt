@@ -1,0 +1,1177 @@
+====================================================================================================
+                             PACKING CHECKLIST AI - SIMPLE RULES GUIDE                              
+====================================================================================================
+
+All 192 packing rules explained in simple terms
+Format: 'When X, pack Y' for items | 'When X, do Y' for tasks
+
+====================================================================================================
+
+
+====================================================================================================
+REGULATORY RULES
+====================================================================================================
+TSA/FAA compliance & travel documents
+Rules: 45 enabled, 0 disabled
+====================================================================================================
+
+1. International travel requires valid passport
+   Priority: 200 | ID: rule.docs.passport_mandatory_international.v1
+
+   🔴🧳 When traveling internationally, pack passport (mandatory)
+
+2. Domestic air travel requires government-issued ID
+   Priority: 190 | ID: rule.docs.id_mandatory_domestic.v1
+
+   🔴🧳 When on domestic trips, pack government ID (mandatory)
+
+3. Firearms, ammunition, and firearm parts absolutely prohibited in carry-on
+   Priority: 180 | ID: rule.tsa.firearms.prohibited_carry_on.v1
+
+   📋 When trip is 1+ days, tsa firearms carry on prohibited
+
+4. Firearms and hunting equipment require special TSA procedures
+   Priority: 178 | ID: rule.tsa.firearms.hunting_shooting_trip.v1
+
+   📋 When doing hunting or shooting or firearms, tsa firearms declaration
+   📋 When doing hunting or shooting or firearms, tsa firearms legal compliance
+   📋 When doing hunting or shooting or firearms, tsa firearms airline policy
+
+5. Ammunition must be securely packed in checked baggage only
+   Priority: 175 | ID: rule.tsa.firearms.ammunition_rules.v1
+
+   📋 When doing hunting or shooting or firearms, tsa ammunition packing
+
+6. Sharp objects prohibited in carry-on baggage per TSA regulations
+   Priority: 175 | ID: rule.tsa.sharp_objects.carry_on_prohibited.v1
+
+   📋 When using carry-on or Personal, remember no sharp objects in carry-on
+
+7. BB guns, pellet guns, and paintball markers allowed in checked bags only
+   Priority: 172 | ID: rule.tsa.firearms.bb_guns_air_guns.v1
+
+   📋 When doing shooting or hunting or paintball or airsoft, tsa air guns rules
+
+8. Scissors under 4 inches allowed in carry-on
+   Priority: 172 | ID: rule.tsa.scissors_small_allowed.v1
+
+   📋 When using carry-on or Personal, tsa scissors guideline
+
+9. Bring visa documentation if destination requires it
+   Priority: 170 | ID: rule.docs.visa_if_required.v1
+
+   🟡🧳 When traveling internationally, destination_requires_visa, pack visa (recommended)
+   📋 When traveling internationally, destination_requires_visa, verify visa
+
+10. Vaccination card for international travel
+   Priority: 170 | ID: rule.docs.vaccination_card.v1
+
+   🟡🧳 When traveling internationally, pack vaccination (recommended)
+   📋 When traveling internationally, check vaccination requirements
+
+11. Hunting knives and tools must be in checked baggage
+   Priority: 170 | ID: rule.tsa.firearms.hunting_knives.v1
+
+   📋 When doing hunting or fishing or camping, tsa hunting knives checked
+
+12. Baby formula and breast milk exempt from liquid limits
+   Priority: 170 | ID: rule.tsa.baby_formula_breast_milk.v1
+
+   🟡🧳 When special need is Children, pack baby formula (recommended)
+   📋 When special need is Children, tsa baby formula screening
+
+13. Safety razors allowed if blade removed, disposable razors fully allowed
+   Priority: 170 | ID: rule.tsa.safety_razors.v1
+
+   📋 When using carry-on or Personal, tsa razor guideline
+
+14. Sports equipment that can be used as a bludgeon must be checked
+   Priority: 170 | ID: rule.tsa.sports_bludgeon.checked_only.v1
+
+   📋 When doing skiing or snowboarding or baseball or golf or hockey or climbing or hiking, using carry-on or Personal, tsa sports equipment checked
+
+15. Ice axes and climbing equipment with sharp points must be checked
+   Priority: 168 | ID: rule.tsa.ice_axes_crampons.v1
+
+   📋 When doing climbing or mountaineering or ice climbing, tsa climbing sharp tools
+
+16. Medically necessary liquids exempt from 3-1-1 rule but must be declared
+   Priority: 165 | ID: rule.tsa.medical_liquids_exemption.v1
+
+   📋 When using carry-on or Personal, special need is Medical or Children or Pregnant OR has_prescriptions, tsa declare medical liquids
+
+17. Fishing hooks and tackle with sharp points must be checked
+   Priority: 165 | ID: rule.tsa.fishing_equipment.v1
+
+   📋 When doing available, tsa fishing sharp tackle
+
+18. Booking confirmations required for most trips
+   Priority: 160 | ID: rule.docs.booking_confirmations.v1
+
+   🟡🧳 When trip is 1+ days, pack booking (recommended)
+
+19. Emergency contact information for international travel
+   Priority: 160 | ID: rule.docs.emergency_contacts.v1
+
+   🟡🧳 When traveling internationally, pack emergency (recommended)
+
+20. Flammable aerosols prohibited in both carry-on and checked bags
+   Priority: 160 | ID: rule.tsa.aerosols.flammable_prohibited.v1
+
+   📋 When trip is 1+ days, tsa flammable aerosols prohibited
+
+21. Carry-on liquids require TSA-compliant quart bag (3-1-1 rule)
+   Priority: 160 | ID: rule.tsa.liquids.quart_bag.v1
+
+   🔴🧳 When using carry-on or Personal, packing liquids, pack TSA quart bag (mandatory)
+   📋 When using carry-on or Personal, packing liquids, pack liquids in TSA quart bag
+
+22. Powders over 12oz subject to additional TSA screening
+   Priority: 160 | ID: rule.tsa.powders_screening.v1
+
+   📋 When using carry-on or Personal, tsa powder screening
+
+23. Aerosols in carry-on limited to 3.4oz per TSA 3-1-1 rule
+   Priority: 158 | ID: rule.tsa.aerosols.carry_on_limit.v1
+
+   📋 When using carry-on or Personal, trip is 1+ days, tsa aerosols carry on
+
+24. Travel insurance recommended for international or long trips
+   Priority: 155 | ID: rule.docs.travel_insurance.v1
+
+   🟡🧳 When traveling internationally OR trip is 7+ days, pack insurance (recommended)
+
+25. Aerosols in checked baggage limited to 18oz per container, 70oz total (FAA regulation)
+   Priority: 155 | ID: rule.tsa.aerosols.checked_limits.v1
+
+   📋 When using checked baggage, tsa aerosols checked limits
+
+26. International travelers face customs restrictions on food items
+   Priority: 155 | ID: rule.tsa.food.international_restrictions.v1
+
+   📋 When traveling internationally, tsa food international customs
+
+27. Short trips with carry-on should use travel-size toiletries
+   Priority: 155 | ID: rule.tsa.liquids.travel_size_recommendation.v1
+
+   📋 When using carry-on or Personal, trip is ≤7 days, get travel size
+
+28. Baby powder and makeup powders allowed but may require additional screening
+   Priority: 155 | ID: rule.tsa.baby_powder_makeup.v1
+
+   📋 When using carry-on or Personal, special need is Children OR on business trips or Formal, tsa powder containers accessible
+
+29. Flights from Hawaii, Puerto Rico, USVI to mainland have fruit/plant restrictions
+   Priority: 153 | ID: rule.tsa.food.hawaii_puerto_rico_usvi.v1
+
+   📋 When destination Hawaii or Puerto Rico or US Virgin Islands or Guam, tsa food hawaii mainland restriction
+
+30. Smart luggage with non-removable batteries prohibited in checked bags
+   Priority: 152 | ID: rule.tsa.electronics.smart_luggage_battery.v1
+
+   📋 When trip is 1+ days, tsa smart luggage battery rule
+
+31. Solid food allowed in carry-on, liquid/gel food subject to 3-1-1 rule
+   Priority: 152 | ID: rule.tsa.food.solid_vs_liquid.v1
+
+   📋 When using carry-on or Personal, trip is 1+ days, tsa food solid vs liquid
+
+32. Suggest solid alternatives to aerosols for carry-on travelers
+   Priority: 150 | ID: rule.tsa.aerosols.solid_alternatives.v1
+
+   🟡🧳 When using carry-on or Personal, trip is 3+ days, pack solid deodorant (recommended)
+   📋 When using carry-on or Personal, trip is 3+ days, tsa solid toiletries tip
+
+33. Devices with lithium batteries should be in carry-on (fire safety)
+   Priority: 150 | ID: rule.tsa.electronics.lithium_battery_carry_on.v1
+
+   📋 When trip is 1+ days, tsa electronics carry on recommended
+
+34. Ice packs must be completely frozen solid to pass through checkpoint
+   Priority: 150 | ID: rule.tsa.food.ice_packs_frozen_solid.v1
+
+   🟡🧳 When using carry-on or Personal, special need is Medical or Children OR carrying_food, pack ice pack (recommended)
+   📋 When using carry-on or Personal, special need is Medical or Children OR carrying_food, tsa ice packs frozen
+
+35. Checked luggage has no liquid size restrictions
+   Priority: 150 | ID: rule.tsa.liquids.checked_no_restriction.v1
+
+   ℹ️  When using checked baggage, system notes: tsa_liquids_unrestricted
+
+36. Laptops and large electronics must be removed from bag for screening (unless TSA PreCheck)
+   Priority: 148 | ID: rule.tsa.electronics.laptop_removal_required.v1
+
+   📋 When using carry-on or Personal, has_tsa_precheck False OR has_tsa_precheck None, tsa remove electronics
+
+37. Food items may require additional screening and bag uncluttering
+   Priority: 148 | ID: rule.tsa.food.checkpoint_screening.v1
+
+   📋 When using carry-on or Personal, trip is 2+ days, tsa food screening tips
+
+38. Travel itinerary helps stay organized
+   Priority: 145 | ID: rule.docs.itinerary.v1
+
+   🟡🧳 When trip is 3+ days OR on business trips, pack itinerary (recommended)
+
+39. TSA may require you to power on electronic devices
+   Priority: 145 | ID: rule.tsa.electronics.power_on_requirement.v1
+
+   📋 When traveling internationally, tsa power on devices
+
+40. Live lobster allowed in carry-on with airline approval
+   Priority: 145 | ID: rule.tsa.food.live_lobster.v1
+
+   📋 When destination Maine or Boston or New England, tsa live lobster rules
+
+41. TSA PreCheck allows expedited screening with fewer restrictions
+   Priority: 145 | ID: rule.tsa.precheck.expedited_screening.v1
+
+   🔴🧳 When has_tsa_precheck True, pack global entry card (mandatory)
+   📋 When has_tsa_precheck True, tsa precheck benefits
+
+42. TSA checkpoint-friendly bags allow laptop to remain inside during screening
+   Priority: 142 | ID: rule.tsa.electronics.checkpoint_friendly_bag.v1
+
+   🟢🧳 When using carry-on or Personal, has_tsa_precheck False OR has_tsa_precheck None, pack checkpoint friendly bag (optional)
+   📋 When using carry-on or Personal, has_tsa_precheck False OR has_tsa_precheck None, tsa checkpoint bag info
+
+43. TSA PreCheck members can keep laptops in bag during screening
+   Priority: 140 | ID: rule.tsa.precheck.laptop_stays_in_bag.v1
+
+   📋 When has_tsa_precheck True, tsa precheck laptop in bag
+
+44. TSA PreCheck members still follow 3-1-1 but don't need to remove liquids bag
+   Priority: 138 | ID: rule.tsa.precheck.liquids_relaxed.v1
+
+   📋 When has_tsa_precheck True, tsa precheck liquids note
+
+45. Without TSA PreCheck, prepare for standard screening procedures
+   Priority: 135 | ID: rule.tsa.no_precheck.standard_screening.v1
+
+   📋 When has_tsa_precheck False, tsa standard screening prep
+
+
+====================================================================================================
+HEALTH & SAFETY RULES
+====================================================================================================
+Medical needs & accessibility
+Rules: 32 enabled, 0 disabled
+====================================================================================================
+
+1. Medical special needs require prescription medications
+   Priority: 180 | ID: rule.medical.prescription_meds_mandatory.v1
+
+   🔴🧳 When special need is Medical, pack prescription medications (mandatory)
+   📋 When special need is Medical, verify prescription medications
+   📋 When special need is Medical, carry prescription copies
+
+2. Wheelchair users need essential equipment
+   Priority: 175 | ID: rule.accessibility.wheelchair.essential_equipment.v1
+
+   🟡🧳 When traveling with mobility needs, pack wheelchair cushion (recommended)
+   🟡🧳 When traveling with mobility needs, pack transfer board (recommended)
+   📋 When traveling with mobility needs, wheelchair battery check
+   📋 When traveling with mobility needs, wheelchair dimensions airline
+
+3. Infants require specialized items and preparation
+   Priority: 175 | ID: rule.special.infant.essentials.v1
+
+   🟡🧳 When traveling with infant needs, pack infant formula (recommended)
+   🔴🧳 When traveling with infant needs, pack diapers (mandatory)
+   🟡🧳 When traveling with infant needs, pack baby wipes (recommended)
+   🟡🧳 When traveling with infant needs, pack thermometer (recommended)
+   📋 When traveling with infant needs, infant travel docs
+   📋 When traveling with infant needs, infant airline notification
+   📋 When traveling with infant needs, tsa formula exemption
+
+4. Pet travel requires extensive preparation
+   Priority: 175 | ID: rule.special.pet.preparation.v1
+
+   📋 When traveling with pet needs, pet health certificate
+   📋 When traveling with pet needs, pet carrier
+   📋 When traveling with pet needs, pet vaccinations
+   📋 When traveling with pet needs, pet destination rules
+   📋 When traveling with pet needs, pet supplies
+
+5. Service animals require proper identification and documentation
+   Priority: 175 | ID: rule.service_animal.essentials.identification.v1
+
+   🔴🧳 When traveling with serviceanimal needs, pack service vest (mandatory)
+   🔴🧳 When traveling with serviceanimal needs, pack service docs (mandatory)
+   🔴🧳 When traveling with serviceanimal needs, pack pet leash (mandatory)
+   📋 When traveling with serviceanimal needs, service animal airline notification
+   📋 When traveling with serviceanimal needs, service animal vaccination records
+   📋 When traveling with serviceanimal needs, service animal certification
+
+6. Powered mobility devices require charging equipment
+   Priority: 173 | ID: rule.accessibility.powered_mobility.charger.v1
+
+   🔴🧳 When traveling with mobility needs, pack mobility charger (mandatory)
+   📋 When traveling with mobility needs, mobility power adapter international
+   📋 When traveling with mobility needs, mobility backup battery
+
+7. Accessibility needs require mobility aids
+   Priority: 172 | ID: rule.accessibility.mobility.walking_aids.v1
+
+   🟡🧳 When traveling with mobility needs, pack mobility cane (recommended)
+   🟡🧳 When traveling with mobility needs, pack accessibility docs (recommended)
+   📋 When traveling with mobility needs, mobility airline notification
+   📋 When traveling with mobility needs, mobility airport assistance
+
+8. Pregnancy requires special medical preparation for travel
+   Priority: 172 | ID: rule.special.pregnant.medical_prep.v1
+
+   🟡🧳 When traveling with pregnant needs, pack vitamins (recommended)
+   🟡🧳 When traveling with pregnant needs, pack snacks (recommended)
+   🟡🧳 When traveling with pregnant needs, pack water (recommended)
+   📋 When traveling with pregnant needs, pregnancy doctor clearance
+   📋 When traveling with pregnant needs, pregnancy medical records
+   📋 When traveling with pregnant needs, pregnancy insurance
+   📋 When traveling with pregnant needs, pregnancy comfortable clothes
+
+9. Service animals need daily care items
+   Priority: 172 | ID: rule.service_animal.care.daily_needs.v1
+
+   🔴🧳 When traveling with serviceanimal needs, pack pet bowls (mandatory)
+   🔴🧳 When traveling with serviceanimal needs, pack waste bags (mandatory)
+   🟡🧳 When traveling with serviceanimal needs, pack pet firstaid (recommended)
+
+10. Accessibility needs often involve medication management
+   Priority: 170 | ID: rule.accessibility.medication.management.v1
+
+   🟡🧳 When traveling with mobility needs, pack pill organizer (recommended)
+   🟢🧳 When traveling with mobility needs, pack medication reminder (optional)
+
+11. Children require additional medical supplies
+   Priority: 170 | ID: rule.special.children.medical_essentials.v1
+
+   🟡🧳 When traveling with children needs, pack thermometer (recommended)
+   🟡🧳 When traveling with children needs, pack otc (recommended)
+   🟡🧳 When traveling with children needs, pack firstaid (recommended)
+   📋 When traveling with children needs, child medical docs
+   📋 When traveling with children needs, child entertainment
+
+12. Extended trips with service animals need extra supplies
+   Priority: 170 | ID: rule.service_animal.duration.extended_supplies.v1
+
+   📋 When traveling with serviceanimal needs, trip is 7+ days, service animal food supply
+   📋 When traveling with serviceanimal needs, trip is 7+ days, service animal medication refill
+   📋 When traveling with serviceanimal needs, trip is 7+ days, service animal vet locator
+
+13. International accessibility travel requires extra preparation
+   Priority: 169 | ID: rule.accessibility.international.extra_planning.v1
+
+   📋 When traveling with mobility needs, traveling internationally, accessibility international medical letter
+   📋 When traveling with mobility needs, traveling internationally, accessibility destination services
+   📋 When traveling with mobility needs, traveling internationally, accessibility travel insurance
+
+14. Hearing accessibility needs require backup supplies
+   Priority: 168 | ID: rule.accessibility.hearing.aid_supplies.v1
+
+   🟡🧳 When traveling with mobility needs, pack hearing aid batteries (recommended)
+
+15. International travel with service animal needs relief options
+   Priority: 168 | ID: rule.service_animal.international.relief_pads.v1
+
+   🟡🧳 When traveling with serviceanimal needs, traveling internationally, pack relief pads (recommended)
+   📋 When traveling with serviceanimal needs, traveling internationally, service animal destination regulations
+   📋 When traveling with serviceanimal needs, traveling internationally, service animal quarantine check
+
+16. Visual accessibility needs require reading aids
+   Priority: 165 | ID: rule.accessibility.visual.aids.v1
+
+   🟡🧳 When traveling with mobility needs, pack glasses (recommended)
+   🟢🧳 When traveling with mobility needs, pack magnifying glass (optional)
+
+17. International travel requires health preparation
+   Priority: 165 | ID: rule.medical.international_health_prep.v1
+
+   📋 When traveling internationally, check vaccinations
+   📋 When traveling internationally, health insurance
+
+18. Service animal travelers need accommodation preparation
+   Priority: 165 | ID: rule.service_animal.accommodation.hotel_prep.v1
+
+   📋 When traveling with serviceanimal needs, staying at Hotel or Resort or Short-Term Rental, service animal hotel notification
+   📋 When traveling with serviceanimal needs, staying at Hotel or Resort or Short-Term Rental, service animal pet friendly verification
+
+19. Hotel accessibility may require portable bathroom aids
+   Priority: 162 | ID: rule.accessibility.hotel.bathroom_safety.v1
+
+   🟢🧳 When traveling with mobility needs, staying at Hotel or Resort, pack shower chair (optional)
+   📋 When traveling with mobility needs, staying at Hotel or Resort, mobility hotel accessibility
+   📋 When traveling with mobility needs, staying at Hotel or Resort, mobility room layout request
+
+20. Vulnerable travelers need extra health precautions
+   Priority: 162 | ID: rule.special.vulnerability.extra_precautions.v1
+
+   🟡🧳 When traveling with medical needs OR traveling with elderly needs OR traveling with pregnant needs OR traveling with children needs, pack mask (recommended)
+   🟡🧳 When traveling with medical needs OR traveling with elderly needs OR traveling with pregnant needs OR traveling with children needs, pack sanitizer (recommended)
+   📋 When traveling with medical needs OR traveling with elderly needs OR traveling with pregnant needs OR traveling with children needs, emergency contacts
+
+21. Allergy medication for outdoor activities or new environments
+   Priority: 160 | ID: rule.medical.allergy_meds.v1
+
+   🟡🧳 When doing hiking or camping or outdoor or nature OR climate is tropical or temperate, pack allergy (recommended)
+
+22. Children benefit from comfort items during travel
+   Priority: 160 | ID: rule.special.children.comfort_items.v1
+
+   🟡🧳 When traveling with children needs, pack snacks (recommended)
+   📋 When traveling with children needs, child documents
+
+23. Face masks recommended for air travel
+   Priority: 155 | ID: rule.medical.masks_recommended.v1
+
+   🟡🧳 When on domestic trips or International, pack mask (recommended)
+   🟡🧳 When on domestic trips or International, pack sanitizer (recommended)
+
+24. Tropical destinations need insect protection
+   Priority: 155 | ID: rule.medical.insect_protection_tropical.v1
+
+   🟡🧳 When climate is tropical or tropical_monsoon or tropical_subtropical, pack insect (recommended)
+   📋 When climate is tropical or tropical_monsoon or tropical_subtropical, malaria prophylaxis
+
+25. Eyeglasses recommended as backup for contacts
+   Priority: 152 | ID: rule.medical.glasses_backup.v1
+
+   🟢🧳 When traveling internationally OR trip is 5+ days, pack glasses (optional)
+
+26. OTC medications recommended for all trips
+   Priority: 150 | ID: rule.medical.otc_recommended.v1
+
+   🟡🧳 When traveling internationally OR trip is 3+ days, pack otc (recommended)
+
+27. OTC pain relievers for common travel ailments
+   Priority: 150 | ID: rule.medical.pain_reliever.v1
+
+   🟡🧳 When trip is 2+ days, pack pain (recommended)
+
+28. Motion sickness medication for boats and winding roads
+   Priority: 150 | ID: rule.medical.motion_sickness.v1
+
+   🟡🧳 When doing sailing or boating or cruise or kayaking or rafting, pack motion (recommended)
+
+29. Traveling with children benefits from thermometer
+   Priority: 148 | ID: rule.medical.thermometer_children.v1
+
+   🟢🧳 When special need is Children or Medical, pack thermometer (optional)
+
+30. Outdoor activities need first aid kit
+   Priority: 145 | ID: rule.medical.first_aid_outdoor.v1
+
+   🟡🧳 When outdoor_intensive True OR doing hiking or camping or safari, pack firstaid (recommended)
+
+31. Band-aids for minor cuts and blisters
+   Priority: 145 | ID: rule.medical.bandaids.v1
+
+   🟡🧳 When doing hiking or camping or climbing OR trip is 5+ days, pack bandaids (recommended)
+
+32. Long trips benefit from vitamins/supplements
+   Priority: 140 | ID: rule.medical.vitamins_long_trip.v1
+
+   🟢🧳 When trip is 7+ days, pack vitamins (optional)
+
+
+====================================================================================================
+ESSENTIAL RULES
+====================================================================================================
+Items everyone needs
+Rules: 19 enabled, 2 disabled
+====================================================================================================
+
+1. Wallet and payment methods absolutely required for travel
+   Priority: 170 | ID: rule.essentials.wallet_and_payment.v1
+
+   🔴🧳 When trip is 1+ days, pack wallet (mandatory)
+   🔴🧳 When trip is 1+ days, pack card (mandatory)
+
+2. Underwear is essential for all trips
+   Priority: 165 | ID: rule.essentials.underwear_all_trips.v1
+
+   🔴🧳 When trip is 1+ days, pack underwear (mandatory)
+
+3. Phone and charging equipment essential for all travel
+   Priority: 165 | ID: rule.essentials.phone_universal.v1
+
+   🔴🧳 When trip is 1+ days, pack phone handset (mandatory)
+   🔴🧳 When trip is 1+ days, pack phone charger (mandatory)
+   🔴🧳 When trip is 1+ days, pack phone cable (mandatory)
+
+4. Luggage required for overnight or longer trips
+   Priority: 165 | ID: rule.essentials.luggage.v1
+
+   🔴🧳 When trip is 2+ days OR using carry-on or Checked, pack luggage/suitcase (mandatory)
+
+5. Deodorant is basic hygiene essential
+   Priority: 165 | ID: rule.essentials.deodorant.v1
+
+   🔴🧳 When trip is 1+ days, pack deodorant (mandatory)
+
+6. Socks are essential for all trips
+   Priority: 163 | ID: rule.essentials.socks_all_trips.v1
+
+   🔴🧳 When trip is 1+ days, pack socks (mandatory)
+
+7. Shirts/tops are essential for all trips
+   Priority: 160 | ID: rule.essentials.shirts_all_trips.v1
+
+   🔴🧳 When trip is 1+ days, pack tshirt (mandatory)
+
+8. Sleepwear/pajamas for overnight stays
+   Priority: 160 | ID: rule.essentials.sleepwear.v1
+
+   🟡🧳 When trip is 2+ days, pack sleepwear (recommended)
+
+9. Basic toiletries essential for all overnight trips
+   Priority: 160 | ID: rule.essentials.basic_toiletries.v1
+
+   🟡🧳 When trip is 1+ days, pack toothbrush (recommended)
+   🟡🧳 When trip is 1+ days, pack toothpaste (recommended)
+   🟡🧳 When trip is 1+ days, pack facewash (recommended)
+   🟡🧳 When trip is 1+ days, pack moisturizer (recommended)
+   🟡🧳 When trip is 1+ days, pack deodorant (recommended)
+
+10. Pants are essential for all trips
+   Priority: 158 | ID: rule.essentials.pants_all_trips.v1
+
+   🔴🧳 When trip is 1+ days, pack pants (mandatory)
+
+11. Sweater/warm layer for cold weather
+   Priority: 155 | ID: rule.essentials.sweater_cold_weather.v1
+
+   🟡🧳 When weather is cold or freezing OR temperature is ≤ 50, pack sweater (recommended)
+
+12. Dental floss for oral hygiene on multi-day trips
+   Priority: 155 | ID: rule.essentials.dental_care.v1
+
+   🟡🧳 When trip is 3+ days, pack dental floss (recommended)
+
+13. Light jacket recommended for most trips
+   Priority: 150 | ID: rule.essentials.jacket_multi_day.v1
+
+   🟡🧳 When trip is 2+ days OR weather is cold or mild, pack jacket (recommended)
+
+14. Weather protection for variable/rainy conditions
+   Priority: 148 | ID: rule.essentials.weather_protection_variable.v1
+
+   🟡🧳 When precip_prob ≥ 0.4 OR climate is tropical_monsoon or oceanic, pack weather (recommended)
+
+15. Basic grooming items for longer trips
+   Priority: 145 | ID: rule.essentials.grooming.v1
+
+   🟡🧳 When trip is 5+ days, pack nail clipper (recommended)
+   🟡🧳 When trip is 5+ days, pack hair brush (recommended)
+
+16. Longer trips need extra clothing changes
+   Priority: 142 | ID: rule.essentials.extra_clothes_long_trip.v1
+
+   📋 When trip is 7+ days, pack extra clothes
+
+17. Belt for business/formal occasions
+   Priority: 140 | ID: rule.essentials.belt.v1
+
+   🟡🧳 When on business trips OR trip purpose is Work, pack belt (recommended)
+
+18. Shorts for warm weather destinations
+   Priority: 140 | ID: rule.essentials.shorts_warm_weather.v1
+
+   🟡🧳 When weather is warm or hot OR temperature is ≥ 75, pack shorts (recommended)
+
+19. Lip balm for dry climate or cold weather
+   Priority: 105 | ID: rule.comfort.lip_balm.v1
+
+   🟢🧳 When climate is arid or desert or polar OR temperature is ≤ 40 OR weather is freezing or cold, pack lip balm (optional)
+
+
+====================================================================================================
+TRIP-SPECIFIC RULES
+====================================================================================================
+Based on weather, destination, duration, accommodation
+Rules: 31 enabled, 0 disabled
+====================================================================================================
+
+1. Different voltage or plug type requires adapter
+   Priority: 145 | ID: rule.destination.power_adapter_voltage_mismatch.v1
+
+   🟡🧳 When destination_voltage != 120 OR plug_types not_contains A, pack adapter (recommended)
+   📋 When destination_voltage != 120 OR plug_types not_contains A, verify voltage compatibility
+
+2. Some countries require proof of onward travel
+   Priority: 144 | ID: rule.destination.proof_of_onward_travel.v1
+
+   📋 When traveling internationally, onward travel proof
+
+3. Desert climates require extra sun protection
+   Priority: 142 | ID: rule.destination.desert_climate_sun_protection.v1
+
+   🟡🧳 When climate is desert or arid, pack sunscreen (recommended)
+   🟡🧳 When climate is desert or arid, pack hat (recommended)
+   🟡🧳 When climate is desert or arid, pack lipbalm (recommended)
+   📋 When climate is desert or arid, desert hydration
+
+4. International travel benefits from universal adapter
+   Priority: 140 | ID: rule.destination.universal_adapter_multiple_destinations.v1
+
+   📋 When traveling internationally, universal adapter recommendation
+
+5. Freezing temperatures require serious insulation
+   Priority: 140 | ID: rule.weather.freezing_requires_insulation.v1
+
+   🔴🧳 When temperature is < 32 OR weather is freezing, pack weather (mandatory)
+   📋 When temperature is < 32 OR weather is freezing, cold weather prep
+
+6. Tropical monsoon climates need rain protection
+   Priority: 135 | ID: rule.destination.tropical_monsoon_rain_gear.v1
+
+   🟡🧳 When climate is tropical_monsoon or tropical_subtropical, pack rain jacket (recommended)
+   🟢🧳 When climate is tropical_monsoon or tropical_subtropical, pack umbrella (optional)
+
+7. Cold weather requires warm layers
+   Priority: 135 | ID: rule.weather.cold_triggers_layers.v1
+
+   🟡🧳 When temperature is ≤ {{ parameters.temp_threshold_cold }} OR weather is cold or freezing, pack weather (recommended)
+
+8. Winter hat/beanie for cold weather
+   Priority: 135 | ID: rule.weather.winter_hat.v1
+
+   🟡🧳 When temperature is ≤ 40 OR weather is freezing or cold, pack beanie (recommended)
+
+9. Rain risk requires rain protection gear
+   Priority: 130 | ID: rule.weather.rain_triggers_protection.v1
+
+   🟡🧳 When precip_prob ≥ {{ parameters.rain_prob_threshold }} OR weather_condition rain or showers or thunderstorms, pack weather (recommended)
+
+10. International travel requires currency preparation
+   Priority: 128 | ID: rule.destination.foreign_currency.v1
+
+   🟡🧳 When traveling internationally, pack cash (recommended)
+   📋 When traveling internationally, notify credit card
+   📋 When traveling internationally, exchange currency
+
+11. Long trips need extra supplies and buffers
+   Priority: 128 | ID: rule.duration.long.extra_supplies.v1
+
+   🟡🧳 When trip is 10+ days, pack otc (recommended)
+   🟡🧳 When trip is 10+ days, pack laundry (recommended)
+   📋 When trip is 10+ days, long trip prescription buffer
+
+12. Week-long trips with light luggage need laundry plan
+   Priority: 125 | ID: rule.duration.week.laundry_consideration.v1
+
+   🟢🧳 When trip is 5+ days, trip is ≤7 days, using carry-on or Personal, pack laundry (optional)
+   📋 When trip is 5+ days, trip is ≤7 days, using carry-on or Personal, week laundry plan
+
+13. Hot and humid weather requires breathable, light clothing
+   Priority: 125 | ID: rule.weather.hot_humid_requires_breathable.v1
+
+   📋 When temperature is ≥ 80, humidity ≥ 0.65, hot weather clothing
+
+14. Long trips may benefit from checked luggage
+   Priority: 122 | ID: rule.duration.long.checked_bag_consideration.v1
+
+   📋 When trip is 8+ days, using carry-on, long trip luggage
+
+15. International travel benefits from RFID protection
+   Priority: 120 | ID: rule.destination.rfid_blocking.v1
+
+   🟢🧳 When traveling internationally, pack rfid wallet (optional)
+
+16. Overnight trips can skip many items
+   Priority: 120 | ID: rule.duration.overnight.minimal_packing.v1
+
+   📋 When trip is ≤1 days OR duration_category overnight, overnight minimal
+
+17. Short-term rentals require specific check-in planning
+   Priority: 118 | ID: rule.accommodation.rental.check_in_preparation.v1
+
+   📋 When staying at Short-Term Rental, rental check in instructions
+   📋 When staying at Short-Term Rental, rental key pickup details
+   📋 When staying at Short-Term Rental, rental amenities verification
+
+18. Weekend trips fit in carry-on luggage
+   Priority: 118 | ID: rule.duration.weekend.carry_on_sufficient.v1
+
+   📋 When trip is ≤4 days, duration_category weekend, using carry-on, weekend carry on
+
+19. Business travelers at hotels may need work amenities
+   Priority: 116 | ID: rule.accommodation.hotel.business_amenities.v1
+
+   📋 When staying at Hotel or Resort, on business trips or Work, hotel wifi verification
+   📋 When staying at Hotel or Resort, on business trips or Work, hotel workspace request
+
+20. Short-term rentals with kitchen benefit from grocery supplies
+   Priority: 115 | ID: rule.accommodation.rental.kitchen_supplies.v1
+
+   🟢🧳 When staying at Short-Term Rental, trip is 3+ days, pack reusable bags (optional)
+
+21. Longer trips benefit from packing organization
+   Priority: 115 | ID: rule.duration.week.packing_cubes.v1
+
+   🟢🧳 When trip is 5+ days, pack compress (optional)
+
+22. International hotel stays may need adapters and extras
+   Priority: 114 | ID: rule.accommodation.hotel.international_amenities.v1
+
+   🟢🧳 When staying at Hotel or Resort, traveling internationally, pack power (optional)
+
+23. Staying with family/friends requires courtesy items
+   Priority: 112 | ID: rule.accommodation.family.host_courtesy.v1
+
+   🟡🧳 When staying at With Family or Friends, pack host gift (recommended)
+
+24. Extended rental stays benefit from meal planning
+   Priority: 112 | ID: rule.accommodation.rental.meal_planning.v1
+
+   📋 When staying at Short-Term Rental, trip is 5+ days, rental kitchen basics
+   📋 When staying at Short-Term Rental, trip is 5+ days, rental grocery delivery
+   📋 When staying at Short-Term Rental, trip is 5+ days, rental local markets
+
+25. Long trips in moderate climates can layer same items
+   Priority: 112 | ID: rule.duration.seasonal_clothing_rotation.v1
+
+   📋 When trip is 7+ days, weather is mild or warm, clothing layering strategy
+
+26. Extended stays at any accommodation may need laundry
+   Priority: 110 | ID: rule.accommodation.extended_stay.laundry_supplies.v1
+
+   📋 When trip is 7+ days, staying at Hotel or Resort or Short-Term Rental, laundry service check
+   📋 When trip is 7+ days, staying at Hotel or Resort or Short-Term Rental, laundry detergent travel size
+
+27. Extended stays at any accommodation may need laundry
+   Priority: 110 | ID: rule.accommodation.extended_stay.laundry_supplies.v1
+
+   📋 When trip is 7+ days, staying at Hotel or Resort or Short-Term Rental, laundry service check
+   📋 When trip is 7+ days, staying at Hotel or Resort or Short-Term Rental, laundry detergent travel size
+
+28. Extended stays can buy some items at destination
+   Priority: 110 | ID: rule.duration.extended.local_purchases.v1
+
+   📋 When trip is 14+ days, extended local shopping
+   📋 When trip is 14+ days, extended laundry access
+
+29. Hotels provide basic toiletries
+   Priority: 108 | ID: rule.accommodation.hotel.minimal_toiletries.v1
+
+   ℹ️  When staying at Hotel or Resort, system notes: hotel_provides_toiletries
+
+30. Family stays may have basic toiletries available
+   Priority: 105 | ID: rule.accommodation.family.extra_toiletries_optional.v1
+
+   ℹ️  When staying at With Family or Friends, trip is ≤3 days, system notes: may_have_basic_toiletries
+
+31. Short trips rarely need checked luggage
+   Priority: 105 | ID: rule.duration.short_trip_checked_warning.v1
+
+   📋 When trip is ≤3 days, using checked baggage, short trip overpack warning
+
+
+====================================================================================================
+ACTIVITY RULES
+====================================================================================================
+Gear for specific activities
+Rules: 26 enabled, 0 disabled
+====================================================================================================
+
+1. Business travel typically requires laptop
+   Priority: 140 | ID: rule.activity.business.laptop_required.v1
+
+   🟡🧳 When on business trips or Work, pack laptop device (recommended)
+   🟡🧳 When on business trips or Work, pack laptop charger (recommended)
+   🟡🧳 When on business trips or Work, pack laptop cable (recommended)
+
+2. Weddings and formal ceremonies require special attire
+   Priority: 138 | ID: rule.activity.wedding.formal_attire.v1
+
+   🟡🧳 When doing wedding or gala, pack garment bag (recommended)
+   🟢🧳 When doing wedding or gala, pack jewelry (optional)
+
+3. Athletes need injury prevention and support items
+   Priority: 138 | ID: rule.athlete.medical.injury_support.v1
+
+   🟢🧳 When traveling with athletic needs, pack knee brace (optional)
+   🟡🧳 When traveling with athletic needs, pack firstaid (recommended)
+
+4. Men attending weddings need specific formal items
+   Priority: 136 | ID: rule.activity.wedding.formal_attire_mens.v1
+
+   🟡🧳 When doing wedding or gala, traveler is Male or male or M, pack formal suit (recommended)
+   🟡🧳 When doing wedding or gala, traveler is Male or male or M, pack tie (recommended)
+   🟢🧳 When doing wedding or gala, traveler is Male or male or M, pack cufflinks (optional)
+   🟡🧳 When doing wedding or gala, traveler is Male or male or M, pack shoes dress (recommended)
+   🟡🧳 When doing wedding or gala, traveler is Male or male or M, pack dress belt (recommended)
+
+5. Women attending weddings need specific formal items
+   Priority: 136 | ID: rule.activity.wedding.formal_attire_womens.v1
+
+   🟡🧳 When doing wedding or gala, traveler is Female or female or F, pack formal dress (recommended)
+   🟡🧳 When doing wedding or gala, traveler is Female or female or F, pack shoes dress (recommended)
+   🟢🧳 When doing wedding or gala, traveler is Female or female or F, pack evening clutch (optional)
+
+6. Business travel requires professional attire
+   Priority: 135 | ID: rule.activity.business.formal_attire.v1
+
+   🟡🧳 When on business trips or Work OR formal_events True, pack dress shirt (recommended)
+   🟡🧳 When on business trips or Work OR formal_events True, pack dress pants (recommended)
+   🟡🧳 When on business trips or Work OR formal_events True, pack shoes dress (recommended)
+   🟢🧳 When on business trips or Work OR formal_events True, pack jacket (optional)
+
+7. Athletes need recovery and training tools
+   Priority: 135 | ID: rule.athlete.training.recovery_tools.v1
+
+   🟡🧳 When traveling with athletic needs, pack foam roller (recommended)
+   🟡🧳 When traveling with athletic needs, pack resistance bands (recommended)
+   🟡🧳 When traveling with athletic needs, pack athletic tape (recommended)
+
+8. Camping requires shelter and sleeping equipment
+   Priority: 135 | ID: rule.activity.camping.shelter_essentials.v1
+
+   🔴🧳 When doing available, pack tent (mandatory)
+   🔴🧳 When doing available, pack sleeping bag (mandatory)
+   🟡🧳 When doing available, pack sleeping pad (recommended)
+   🟢🧳 When doing available, pack camping pillow (optional)
+
+9. Camping requires cooking and food preparation equipment
+   Priority: 132 | ID: rule.activity.camping.cooking_gear.v1
+
+   🟡🧳 When doing available, pack camping stove (recommended)
+   🟡🧳 When doing available, pack camping cookware (recommended)
+   🟡🧳 When doing available, pack fire starter (recommended)
+
+10. Snow sports require specific cold-weather gear
+   Priority: 132 | ID: rule.activity.snow_sports.essential_gear.v1
+
+   🟡🧳 When doing skiing or snowboarding, pack ski goggles (recommended)
+   🟡🧳 When doing skiing or snowboarding, pack snow gloves (recommended)
+   🟡🧳 When doing skiing or snowboarding, pack thermal base layer (recommended)
+   🟢🧳 When doing skiing or snowboarding, pack neck gaiter (optional)
+   🟡🧳 When doing skiing or snowboarding, pack waterproof pants (recommended)
+
+11. Athletes need nutrition supplements and hydration
+   Priority: 130 | ID: rule.athlete.nutrition.supplements.v1
+
+   🟢🧳 When traveling with athletic needs, pack protein shaker (optional)
+   🟡🧳 When traveling with athletic needs, pack hydration (recommended)
+
+12. Camping requires safety and survival tools
+   Priority: 130 | ID: rule.activity.camping.survival_tools.v1
+
+   🔴🧳 When doing available, pack flashlight (mandatory)
+   🟡🧳 When doing available, pack camping knife (recommended)
+   🟡🧳 When doing available, pack water purification (recommended)
+   🔴🧳 When doing available, pack firstaid (mandatory)
+
+13. Hiking activity requires proper hiking boots
+   Priority: 130 | ID: rule.activity.hiking.boots_required.v1
+
+   🟡🧳 When doing available OR doing available, pack hiking boots (recommended)
+   🟡🧳 When doing available OR doing available, pack hiking pack (recommended)
+
+14. Ski/snowboard gear for winter sports
+   Priority: 130 | ID: rule.activity.skiing.v1
+
+   🟡🧳 When doing skiing or snowboarding, pack ski (recommended)
+
+15. Athletes benefit from compression gear
+   Priority: 128 | ID: rule.athlete.gear.compression_wear.v1
+
+   🟢🧳 When traveling with athletic needs, pack compression gear (optional)
+
+16. Snow sports comfort and safety items
+   Priority: 128 | ID: rule.activity.snow_sports.comfort_items.v1
+
+   🟢🧳 When doing skiing or snowboarding, pack hand warmers (optional)
+   🟡🧳 When doing skiing or snowboarding, pack ski socks (recommended)
+
+17. Beach activities require swimwear
+   Priority: 128 | ID: rule.activity.beach.swimwear.v1
+
+   🟡🧳 When doing beach or swimming or pool, pack swimwear (recommended)
+   🟡🧳 When doing beach or swimming or pool, pack sandals (recommended)
+   🟡🧳 When doing beach or swimming or pool, pack sunscreen (recommended)
+
+18. Photography activities require camera equipment
+   Priority: 125 | ID: rule.activity.photography.camera_gear.v1
+
+   🟡🧳 When doing available, pack camera body (recommended)
+   🟡🧳 When doing available, pack camera charger (recommended)
+   🟡🧳 When doing available, pack memory card (recommended)
+
+19. Athletes need gym essentials for longer trips
+   Priority: 125 | ID: rule.athlete.gym.workout_essentials.v1
+
+   🟡🧳 When traveling with athletic needs, trip is 3+ days, pack gym towel (recommended)
+   🟢🧳 When traveling with athletic needs, trip is 3+ days, pack workout gloves (optional)
+   🟢🧳 When traveling with athletic needs, trip is 3+ days, pack jump rope (optional)
+
+20. Outdoor activities need reusable water bottle
+   Priority: 125 | ID: rule.activity.outdoor.water_bottle.v1
+
+   🟡🧳 When outdoor_intensive True OR doing hiking or camping or cycling or running, pack water (recommended)
+
+21. Snorkeling activity may benefit from personal gear
+   Priority: 120 | ID: rule.activity.snorkeling.gear.v1
+
+   🟢🧳 When doing available OR doing available, pack snorkel (optional)
+
+22. Compact beach towel for water activities
+   Priority: 120 | ID: rule.activity.beach_towel.v1
+
+   🟡🧳 When doing beach or swimming or snorkeling, pack beach towel (recommended)
+
+23. Gym/fitness activities need workout clothes
+   Priority: 115 | ID: rule.activity.fitness.gym_clothes.v1
+
+   🟢🧳 When doing gym or fitness or running or yoga, pack gym (optional)
+
+24. Wildlife viewing enhanced by binoculars
+   Priority: 112 | ID: rule.activity.wildlife.binoculars.v1
+
+   🟢🧳 When doing safari or birdwatching or wildlife, pack binoculars (optional)
+
+25. Yoga activity benefits from personal mat
+   Priority: 110 | ID: rule.activity.yoga.mat.v1
+
+   🟢🧳 When doing available, pack yoga (optional)
+
+26. Beach toys for children at beach destinations
+   Priority: 110 | ID: rule.activity.beach_toys.v1
+
+   🟢🧳 When doing available, special need is Children, pack beach toys (optional)
+
+
+====================================================================================================
+TRAVELER RULES
+====================================================================================================
+Based on age, gender, preferences
+Rules: 30 enabled, 0 disabled
+====================================================================================================
+
+1. Seniors on longer trips may need health monitoring devices
+   Priority: 125 | ID: rule.demographic.age.senior.health_monitoring.v1
+
+   🟢🧳 When age 65+, trip is 5+ days, pack blood pressure monitor (optional)
+
+2. Seniors need additional medical and comfort items
+   Priority: 122 | ID: rule.demographic.age.senior.medical_comfort.v1
+
+   🟡🧳 When age 65+, pack compression socks (recommended)
+   🟢🧳 When age 65+, pack magnifying glass (optional)
+   🟡🧳 When age 65+, pack pillow (recommended)
+   🟢🧳 When age 65+, pack book (optional)
+
+3. Infants need specific comfort and transport items
+   Priority: 120 | ID: rule.demographic.age.infant.comfort_items.v1
+
+   🟡🧳 When traveler age is ≤ 2 OR traveling with infant needs, pack pacifier (recommended)
+   🟡🧳 When traveler age is ≤ 2 OR traveling with infant needs, pack baby carrier (recommended)
+   🟢🧳 When traveler age is ≤ 2 OR traveling with infant needs, pack stroller (optional)
+
+4. Children need entertainment for long trips
+   Priority: 118 | ID: rule.demographic.age.child.entertainment.v1
+
+   🟢🧳 When age 3+ OR traveling with children needs, pack coloring books (optional)
+   🟢🧳 When age 3+ OR traveling with children needs, pack kids toys (optional)
+
+5. Senior travelers may need medication organization
+   Priority: 118 | ID: rule.demographic.age.senior_medications.v1
+
+   🟡🧳 When age 65+, pack pill organizer (recommended)
+   📋 When age 65+, senior medical clearance
+   📋 When age 65+, senior travel insurance
+
+6. Feminine hygiene products for female travelers
+   Priority: 115 | ID: rule.demographic.gender.feminine_hygiene.v1
+
+   🟡🧳 When traveler is Female or female or F, pack feminine hygiene (recommended)
+
+7. Toiletry bag for organizing personal care items
+   Priority: 115 | ID: rule.comfort.toiletry_bag.v1
+
+   🟢🧳 When trip is 2+ days, pack toiletry bag (optional)
+
+8. Women's athletic wear for fitness activities
+   Priority: 114 | ID: rule.demographic.gender.womens_athletic.v1
+
+   🟡🧳 When traveler is Female or female or F, doing gym or fitness or running or yoga or hiking, pack sports bra (recommended)
+
+9. Men's grooming items for trips 3+ days
+   Priority: 112 | ID: rule.demographic.gender.mens_grooming.v1
+
+   🟢🧳 When traveler is Male or male or M, trip is 3+ days, pack shaving kit mens (optional)
+   🟢🧳 When traveler is Male or male or M, trip is 3+ days, pack beard care (optional)
+
+10. Women's grooming and styling items
+   Priority: 112 | ID: rule.demographic.gender.womens_grooming.v1
+
+   🟢🧳 When traveler is Female or female or F, trip is 3+ days, pack makeup kit (optional)
+   🟢🧳 When traveler is Female or female or F, trip is 3+ days, pack hair styling (optional)
+   🟢🧳 When traveler is Female or female or F, trip is 3+ days, pack hair accessories (optional)
+
+11. Teens and young adults want electronic entertainment
+   Priority: 110 | ID: rule.demographic.age.teen.entertainment.v1
+
+   🟢🧳 When age 13+, traveler age is ≤ 25, trip is 3+ days, pack gaming device (optional)
+   🟢🧳 When age 13+, traveler age is ≤ 25, trip is 3+ days, pack energy drinks (optional)
+
+12. Travel pillow for long flights or trips
+   Priority: 110 | ID: rule.comfort.travel_pillow.v1
+
+   🟢🧳 When traveling internationally OR trip is 5+ days, pack pillow (optional)
+
+13. Adults benefit from comfort items on long trips
+   Priority: 108 | ID: rule.demographic.age.adult.comfort.v1
+
+   🟢🧳 When age 26+, traveler age is ≤ 64, traveling internationally, pack pillow (optional)
+   🟢🧳 When age 26+, traveler age is ≤ 64, traveling internationally, pack kindle (optional)
+
+14. Reusable water bottle for all travel types
+   Priority: 108 | ID: rule.comfort.water_bottle.v1
+
+   🟢🧳 When on domestic trips or International, pack water (optional)
+
+15. Young adults may want entertainment options for long trips
+   Priority: 105 | ID: rule.demographic.age.young_adult_entertainment.v1
+
+   🟢🧳 When age 18+, traveler age is ≤ 30, trip is 5+ days, pack headphones (optional)
+
+16. Eye mask and earplugs for better sleep
+   Priority: 105 | ID: rule.comfort.sleep_aids.v1
+
+   🟢🧳 When traveling internationally OR trip is 3+ days, pack eyemask (optional)
+   🟢🧳 When traveling internationally OR trip is 3+ days, pack earplugs (optional)
+
+17. Packing cubes for organization on longer trips
+   Priority: 105 | ID: rule.comfort.packing_cubes.v1
+
+   🟢🧳 When trip is 5+ days OR using checked baggage, pack packing cubes (optional)
+
+18. Compression socks for long flights
+   Priority: 102 | ID: rule.comfort.compression_socks.v1
+
+   🟢🧳 When traveling internationally OR trip is 7+ days, pack compression (optional)
+
+19. Snacks for long flights or trips
+   Priority: 100 | ID: rule.comfort.snacks_flight.v1
+
+   🟢🧳 When traveling internationally or Domestic OR trip is 2+ days, pack snacks (optional)
+
+20. Luggage scale to avoid overweight baggage fees
+   Priority: 100 | ID: rule.comfort.luggage_scale.v1
+
+   🟢🧳 When traveling internationally, using checked baggage, pack luggage scale (optional)
+
+21. Packing cubes for organization
+   Priority: 98 | ID: rule.comfort.packing_cubes_organizer.v1
+
+   🟢🧳 When trip is 5+ days OR using checked baggage, pack compress (optional)
+
+22. Travel blanket for cold destinations or long trips
+   Priority: 95 | ID: rule.comfort.blanket_cold_climate.v1
+
+   🟢🧳 When weather is freezing or cold OR traveling internationally OR trip is 7+ days, pack blanket (optional)
+
+23. Camera for capturing memories on leisure trips
+   Priority: 94 | ID: rule.comfort.camera_leisure.v1
+
+   ℹ️  When on leisure trips OR doing sightseeing or hiking or safari or beach, system notes: want_camera
+
+24. Slippers or comfortable footwear for hotel
+   Priority: 92 | ID: rule.comfort.slippers.v1
+
+   🟢🧳 When trip is 5+ days, pack slippers (optional)
+
+25. Entertainment for long trips
+   Priority: 90 | ID: rule.comfort.entertainment_long_trip.v1
+
+   🟢🧳 When traveling internationally OR trip is 5+ days, pack kindle (optional)
+   🟢🧳 When traveling internationally OR trip is 5+ days, pack headphones (optional)
+
+26. Card games or travel games for entertainment
+   Priority: 88 | ID: rule.comfort.games_entertainment.v1
+
+   🟢🧳 When on leisure trips or Family, trip is 5+ days, pack games (optional)
+
+27. Reusable bag for shopping and day trips
+   Priority: 87 | ID: rule.comfort.reusable_shopping_bag.v1
+
+   🟢🧳 When on leisure trips OR trip is 5+ days, pack shopping bag (optional)
+
+28. Physical books for leisure reading
+   Priority: 85 | ID: rule.comfort.physical_books.v1
+
+   🟢🧳 When on leisure trips, trip is 3+ days, pack book (optional)
+
+29. Stain remover pen for clothing emergencies
+   Priority: 82 | ID: rule.comfort.stain_remover.v1
+
+   🟢🧳 When on business trips or Formal OR trip is 7+ days, pack stain (optional)
+
+30. Mini sewing kit for clothing repairs
+   Priority: 80 | ID: rule.comfort.sewing_kit.v1
+
+   🟢🧳 When trip is 10+ days, pack sewing (optional)
+
+
+====================================================================================================
+ITEM DEPENDENCY RULES
+====================================================================================================
+Related items that go together
+Rules: 7 enabled, 0 disabled
+====================================================================================================
+
+1. Power banks must be in carry-on (lithium battery restriction)
+   Priority: 175 | ID: rule.regulatory.power_bank_carry_on.v1
+
+   🟡🧳 When trip is 1+ days, pack power (recommended)
+
+2. Camera spare batteries should be in carry-on
+   Priority: 172 | ID: rule.regulatory.camera_battery_carry_on.v1
+
+   🟢🧳 When packing ELE-CAM-BODY, pack cam batt (optional)
+
+3. Photography activity implies need for camera
+   Priority: 150 | ID: rule.intent.photography_to_camera.v1
+
+   ℹ️  When doing available OR trip purpose is Photography, system notes: want_camera
+
+4. If camera is wanted, emit camera gear (atomic items)
+   Priority: 149 | ID: rule.bundle.camera.emit_camera.v1
+
+   🟡🧳 When want_camera, pack cam body (recommended)
+   🟡🧳 When want_camera, pack cam mem (recommended)
+   🟡🧳 When want_camera, pack cam batt (recommended)
+   🟡🧳 When want_camera, pack cam charger (recommended)
+
+5. Camera in international travel needs power adapter
+   Priority: 148 | ID: rule.bundle.camera.requires_adapter_international.v1
+
+   🟡🧳 When traveling internationally, packing ELE-CAM-BODY, pack adapt (recommended)
+
+6. Phone always requires charger
+   Priority: 145 | ID: rule.dependency.phone_requires_charger.v1
+
+   ℹ️  When trip is 1+ days, system notes: requires_phone_charger
+
+7. Laptop requires charger, especially for business/work trips
+   Priority: 145 | ID: rule.dependency.laptop_requires_charger.v1
+
+   ℹ️  When packing ELE-LAPTOP-DEVICE, on business trips or Work or Remote Work OR trip is 2+ days, system notes: requires_laptop_charger
+
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+Total Active Rules: 190
+  • 133 rules recommend items
+  • 78 rules generate tasks
+  • -21 rules emit facts (for chaining)
+
+Legend:
+  🔴🧳 Mandatory Item - Critical items you must bring
+  🟡🧳 Recommended Item - Strongly suggested items
+  🟢🧳 Optional Item - Nice-to-have comfort items
+  📋 Task - Pre-trip action to complete (urgency varies)
+  ℹ️  Info - System fact for rule chaining
+
+====================================================================================================

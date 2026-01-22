@@ -1,0 +1,708 @@
+# Essential (Universal Needs) Rules Catalog
+# Consolidated from 3 files
+# Total rules: 21
+
+rules:
+- id: rule.essentials.underwear_all_trips.v1
+  family: essential
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Underwear is essential for all trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: CLO-UNDERWEAR
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - clothing
+      reason: Underwear essential - pack at least n+1 pairs for n days
+- id: rule.essentials.socks_all_trips.v1
+  family: essential
+  priority: 163
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Socks are essential for all trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: CLO-SOCKS
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - clothing
+      reason: Socks essential - pack at least n+1 pairs for n days
+- id: rule.essentials.shirts_all_trips.v1
+  family: essential
+  priority: 160
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Shirts/tops are essential for all trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: CLO-TSHIRT
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - clothing
+      reason: Shirts/tops essential - pack enough for trip duration
+- id: rule.essentials.pants_all_trips.v1
+  family: essential
+  priority: 158
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Pants are essential for all trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: CLO-PANTS
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - clothing
+      reason: Pants essential - pack at least 1-2 pairs
+- id: rule.essentials.jacket_multi_day.v1
+  family: essential
+  priority: 150
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - temp_category
+  description: Light jacket recommended for most trips
+  when:
+    any:
+    - field: context.duration_days
+      operator: '>='
+      value: 2
+    - field: context.temp_category
+      operator: in
+      value:
+      - cold
+      - mild
+  then:
+    emit_items:
+    - item_id: CLO-JACKET
+      criticality: recommended
+      placement: any
+      flags:
+      - essential
+      - clothing
+      - layers
+      reason: Light jacket for layers and temperature changes
+- id: rule.essentials.sleepwear.v1
+  family: essential
+  priority: 160
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Sleepwear/pajamas for overnight stays
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 2
+  then:
+    emit_items:
+    - item_id: CLO-SLEEPWEAR
+      criticality: recommended
+      placement: any
+      flags:
+      - essential
+      - clothing
+      - sleepwear
+      reason: Pajamas/sleepwear for overnight stays - comfort while sleeping
+- id: rule.essentials.belt.v1
+  family: essential
+  priority: 140
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - purpose
+  description: Belt for business/formal occasions
+  when:
+    any:
+    - field: context.purpose
+      operator: ==
+      value: Business
+    - field: context.purpose
+      operator: ==
+      value: Work
+  then:
+    emit_items:
+    - item_id: CLO-BELT
+      criticality: recommended
+      placement: any
+      flags:
+      - clothing
+      - business
+      - accessory
+      reason: Belt for professional appearance with dress pants
+- id: rule.essentials.extra_clothes_long_trip.v1
+  family: essential
+  priority: 142
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+  description: Longer trips need extra clothing changes
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 7
+  then:
+    emit_tasks:
+    - task.pack_extra_clothes
+- id: rule.essentials.shorts_warm_weather.v1
+  family: essential
+  priority: 140
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - temp_category
+    - temperature_f
+  description: Shorts for warm weather destinations
+  when:
+    any:
+    - field: context.temp_category
+      operator: in
+      value:
+      - warm
+      - hot
+    - field: context.temperature_f
+      operator: '>='
+      value: 75
+  then:
+    emit_items:
+    - item_id: CLO-SHORTS
+      criticality: recommended
+      placement: any
+      flags:
+      - essential
+      - clothing
+      - warm_weather
+      reason: Shorts for warm weather comfort
+- id: rule.essentials.sweater_cold_weather.v1
+  family: essential
+  priority: 155
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - temp_category
+    - temperature_f
+  description: Sweater/warm layer for cold weather
+  when:
+    any:
+    - field: context.temp_category
+      operator: in
+      value:
+      - cold
+      - freezing
+    - field: context.temperature_f
+      operator: <=
+      value: 50
+  then:
+    emit_items:
+    - item_id: CLO-SWEATER
+      criticality: recommended
+      placement: any
+      flags:
+      - essential
+      - clothing
+      - cold_weather
+      reason: Sweater/warm layer for cold weather
+- id: rule.essentials.weather_protection_variable.v1
+  family: essential
+  priority: 148
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: weather_protection
+    evidence_type: common_sense
+    context_keys:
+    - precip_prob
+    - climate_zone
+  description: Weather protection for variable/rainy conditions
+  when:
+    any:
+    - field: context.precip_prob
+      operator: '>='
+      value: 0.4
+    - field: context.climate_zone
+      operator: in
+      value:
+      - tropical_monsoon
+      - oceanic
+  then:
+    emit_items:
+    - item_id: CLO-WEATHER
+      criticality: recommended
+      placement: any
+      flags:
+      - weather
+      - rain_protection
+      reason: Weather protection layer for rain or variable conditions
+- id: rule.essentials.basic_toiletries.v1
+  family: essential
+  priority: 160
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Basic toiletries essential for all overnight trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: PER-TOOTHBRUSH
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - basic_toiletries
+      reason: Basic toiletry - toothbrush essential for oral hygiene
+    - item_id: PER-TOOTHPASTE
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - basic_toiletries
+      reason: Basic toiletry - toothpaste (travel size for carry-on)
+    - item_id: PER-FACEWASH
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - basic_toiletries
+      reason: Basic toiletry - face wash for daily hygiene
+    - item_id: PER-MOISTURIZER
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - basic_toiletries
+      reason: Basic toiletry - moisturizer for skin care
+    - item_id: PER-DEODORANT
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - basic_toiletries
+      reason: Basic toiletry - deodorant essential for daily hygiene
+    emit_facts:
+    - predicate: has_liquids
+      args:
+      - true
+- id: rule.essentials.dental_care.v1
+  family: essential
+  priority: 155
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Dental floss for oral hygiene on multi-day trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 3
+  then:
+    emit_items:
+    - item_id: PER-DENTAL-FLOSS
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - oral_care
+      reason: Dental floss - essential for oral hygiene on multi-day trips
+- id: rule.essentials.grooming.v1
+  family: essential
+  priority: 145
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Basic grooming items for longer trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 5
+  then:
+    emit_items:
+    - item_id: PER-NAIL-CLIPPER
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - grooming
+      reason: Nail clippers - basic grooming for longer trips
+    - item_id: PER-HAIR-BRUSH
+      criticality: recommended
+      placement: any
+      flags:
+      - toiletries
+      - grooming
+      reason: Hair brush/comb - daily grooming essential
+- id: rule.essentials.contacts.v1
+  family: essential
+  priority: 170
+  confidence: 1.0
+  enabled: false
+  metadata:
+    generalization_class: essential
+    evidence_type: user_profile
+    context_keys:
+    - duration_days
+    requires_user_profile: true
+  description: Contact lenses for contact wearers (requires user profile)
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 1
+  then:
+    emit_items:
+    - item_id: PER-CONTACTS
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - medical
+      - vision
+      - essential
+      reason: Contact lenses - essential for vision correction
+- id: rule.essentials.feminine_hygiene.v1
+  family: essential
+  priority: 170
+  confidence: 1.0
+  enabled: false
+  metadata:
+    generalization_class: essential
+    evidence_type: user_profile
+    context_keys:
+    - duration_days
+    requires_user_profile: true
+  description: Feminine hygiene products (requires user profile)
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 1
+  then:
+    emit_items:
+    - item_id: PER-FEMININE
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - toiletries
+      - hygiene
+      - essential
+      reason: Feminine hygiene products essential for menstruating travelers
+- id: rule.comfort.lip_balm.v1
+  family: essential
+  priority: 105
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - climate_zone
+    - temperature_f
+    parameterizable: true
+  description: Lip balm for dry climate or cold weather
+  when:
+    any:
+    - field: context.climate_zone
+      operator: in
+      value:
+      - arid
+      - desert
+      - polar
+    - field: context.temperature_f
+      operator: <=
+      value: 40
+    - field: context.temp_category
+      operator: in
+      value:
+      - freezing
+      - cold
+  then:
+    emit_items:
+    - item_id: PER-LIP-BALM
+      criticality: optional
+      placement: carry_on
+      flags:
+      - comfort
+      - toiletries
+      reason: Lip balm - prevents chapped lips in dry/cold conditions
+- id: rule.essentials.phone_universal.v1
+  family: essential
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Phone and charging equipment essential for all travel
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: ELE-PHONE-HANDSET
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - essential
+      - electronics
+      reason: Phone essential - communication, navigation, boarding passes, emergency
+        contact
+    - item_id: ELE-PHONE-CHARGER
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - electronics
+      reason: Phone charger essential - keep phone powered throughout trip
+    - item_id: ELE-PHONE-CABLE
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - electronics
+      reason: Phone charging cable essential - connects charger to phone
+- id: rule.essentials.wallet_and_payment.v1
+  family: essential
+  priority: 170
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Wallet and payment methods absolutely required for travel
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: TRV-WALLET
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - essential
+      - financial
+      reason: Wallet essential - holds ID, payment cards, cash
+    - item_id: TRV-CARD
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - essential
+      - financial
+      reason: Credit/debit cards essential - primary payment method while traveling
+- id: rule.essentials.luggage.v1
+  family: essential
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - luggage
+  description: Luggage required for overnight or longer trips
+  when:
+    any:
+    - field: context.duration_days
+      operator: '>='
+      value: 2
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Checked
+  then:
+    emit_items:
+    - item_id: TRV-LUGGAGE
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - travel
+      reason: Luggage essential - need suitcase/bag to carry items for overnight+
+        trip
+- id: rule.essentials.deodorant.v1
+  family: essential
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Deodorant is basic hygiene essential
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: PER-DEODORANT
+      criticality: mandatory
+      placement: any
+      flags:
+      - essential
+      - hygiene
+      - toiletries
+      reason: Deodorant essential - basic hygiene for all trips
+
+# ========================================
+# TRAVEL ESSENTIALS - KEYS & TAGS
+# ========================================
+
+- id: rule.essentials.keys.v1
+  family: essential
+  priority: 165
+  confidence: 1.0
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Keys are mandatory for all trips
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_items:
+    - item_id: TRV-KEYS
+      criticality: mandatory
+      placement: carry_on
+      flags:
+      - essential
+      - travel
+      reason: Keys essential - house/car/office keys needed for return
+
+- id: rule.essentials.luggage_tag.v1
+  family: essential
+  priority: 155
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - luggage
+  description: Luggage tag helps recover lost bags
+  when:
+    any:
+    - field: context.duration_days
+      operator: '>='
+      value: 1
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_items:
+    - item_id: TRV-LUGGAGE-TAG
+      criticality: recommended
+      placement: any
+      flags:
+      - essential
+      - travel
+      reason: Luggage tag recommended - helps identify and recover lost baggage
+
+- id: rule.essentials.document_backups.v1
+  family: essential
+  priority: 155
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: essential
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Digital document copies provide backup if originals lost
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 1
+  then:
+    emit_tasks:
+    - task.digital_document_copies

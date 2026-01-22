@@ -1,0 +1,303 @@
+# Special needs rules for children, pets, pregnant, and other special circumstances
+# Family: safety_special_needs
+# Priority: High (155-175)
+
+rules:
+  # ========================================================================
+  # TRAVELING WITH CHILDREN
+  # ========================================================================
+  - id: "rule.special.children.medical_essentials.v1"
+    family: "safety_special_needs"
+    priority: 170
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Children require additional medical supplies"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "=="
+        value: "Children"
+
+    then:
+      emit_items:
+        - item_id: "MED-THERMOMETER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - thermometer for monitoring illness"
+
+        - item_id: "MED-OTC"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - pain/fever medication for kids"
+
+        - item_id: "MED-FIRSTAID"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - first aid kit for minor injuries"
+
+      # Task catalog references
+
+
+      emit_tasks:
+
+
+        - "task.child_medical_docs"
+
+
+        - "task.child_entertainment"
+
+  - id: "rule.special.children.comfort_items.v1"
+    family: "safety_special_needs"
+    priority: 160
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Children benefit from comfort items during travel"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "=="
+        value: "Children"
+
+    then:
+      emit_items:
+        - item_id: "TRV-SNACKS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["children", "comfort"]
+          reason: "Traveling with children - snacks for hunger and distraction"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.child_documents"
+
+  # ========================================================================
+  # TRAVELING WITH PETS
+  # ========================================================================
+  - id: "rule.special.pet.preparation.v1"
+    family: "safety_special_needs"
+    priority: 175
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys: ["specialNeeds"]
+
+    description: "Pet travel requires extensive preparation"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "=="
+        value: "Pet"
+
+    then:
+      # Task catalog references
+
+      emit_tasks:
+
+        - "task.pet_health_certificate"
+
+        - "task.pet_carrier"
+
+        - "task.pet_vaccinations"
+
+        - "task.pet_destination_rules"
+
+        - "task.pet_supplies"
+
+  # ========================================================================
+  # PREGNANT TRAVELERS
+  # ========================================================================
+  - id: "rule.special.pregnant.medical_prep.v1"
+    family: "safety_special_needs"
+    priority: 172
+    confidence: 0.98
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "medical_necessity"
+      context_keys: ["specialNeeds"]
+
+    description: "Pregnancy requires special medical preparation for travel"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "=="
+        value: "Pregnant"
+
+    then:
+      emit_items:
+        - item_id: "MED-VITAMINS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "pregnancy"]
+          reason: "Pregnancy - prenatal vitamins essential"
+
+        - item_id: "TRV-SNACKS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["pregnancy", "comfort"]
+          reason: "Pregnancy - healthy snacks for managing blood sugar and nausea"
+
+        - item_id: "TRV-WATER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["pregnancy", "safety"]
+          reason: "Pregnancy - stay hydrated, especially during flights"
+
+      # Task catalog references
+
+
+      emit_tasks:
+
+
+        - "task.pregnancy_doctor_clearance"
+
+
+        - "task.pregnancy_medical_records"
+
+
+        - "task.pregnancy_insurance"
+
+
+        - "task.pregnancy_comfortable_clothes"
+
+  # ========================================================================
+  # MOBILITY ISSUES
+  # ========================================================================
+  - id: "rule.special.mobility.assistance.v1"
+    family: "safety_special_needs"
+    priority: 168
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "accessibility"
+      context_keys: ["specialNeeds"]
+
+    description: "Mobility special needs require advance planning"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "in"
+        value: ["Mobility", "Elderly"]
+
+    then:
+      # Task catalog references
+
+      emit_tasks:
+
+        - "task.mobility_airline_notification"
+
+        - "task.mobility_hotel_accessibility"
+
+        - item_id: "TRV-BACKPACK"
+          criticality: "optional"
+          placement: "any"
+          flags: ["mobility", "convenience"]
+          reason: "Mobility issues - backpack distributes weight better than shoulder bag"
+
+  # ========================================================================
+  # DIETARY RESTRICTIONS
+  # ========================================================================
+  - id: "rule.special.dietary.preparation.v1"
+    family: "safety_special_needs"
+    priority: 158
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Dietary restrictions need advance planning"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "in"
+        value: ["Dietary", "Allergies"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-SNACKS"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["dietary", "safety"]
+          reason: "Dietary restrictions - safe snacks in case suitable food unavailable"
+
+      # Task catalog references
+
+
+      emit_tasks:
+
+
+        - "task.dietary_airline_meal"
+
+
+        - "task.dietary_translation_card"
+
+  # ========================================================================
+  # GENERAL VULNERABILITY FACTORS
+  # ========================================================================
+  - id: "rule.special.vulnerability.extra_precautions.v1"
+    family: "safety_special_needs"
+    priority: 162
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Vulnerable travelers need extra health precautions"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "in"
+        value: ["Medical", "Elderly", "Pregnant", "Children"]
+
+    then:
+      emit_items:
+        - item_id: "MED-MASK"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "safety"]
+          reason: "Vulnerable traveler - face masks reduce infection risk"
+
+        - item_id: "MED-SANITIZER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "safety", "tsa_liquid"]
+          reason: "Vulnerable traveler - hand hygiene especially important"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.emergency_contacts"

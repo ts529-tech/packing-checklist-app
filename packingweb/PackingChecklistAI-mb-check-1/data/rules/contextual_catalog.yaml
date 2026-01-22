@@ -1,0 +1,1042 @@
+# Contextual (Trip-Specific) Rules Catalog
+# Consolidated from 10 files
+# Total rules: 31
+
+rules:
+- id: rule.accommodation.family.host_courtesy.v1
+  family: contextual
+  priority: 112
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: courtesy
+    evidence_type: cultural_norms
+    context_keys:
+    - accommodation
+  description: Staying with family/friends requires courtesy items
+  when:
+  - field: context.accommodation
+    operator: ==
+    value: With Family or Friends
+  then:
+    emit_items:
+    - item_id: TRV-HOST-GIFT
+      criticality: recommended
+      placement: any
+      flags:
+      - courtesy
+      - family
+      - gift
+      reason: Staying with hosts - bring thoughtful gift as thank you
+    emit_facts:
+    - predicate: staying_with_hosts
+      args:
+      - true
+- id: rule.accommodation.family.extra_toiletries_optional.v1
+  family: contextual
+  priority: 105
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Family stays may have basic toiletries available
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: With Family or Friends
+    - field: context.duration_days
+      operator: <=
+      value: 3
+  then:
+    emit_facts:
+    - predicate: may_have_basic_toiletries
+      args:
+      - true
+- id: rule.accommodation.hotel.minimal_toiletries.v1
+  family: contextual
+  priority: 108
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+  description: Hotels provide basic toiletries
+  when:
+  - field: context.accommodation
+    operator: ==
+    value: Hotel or Resort
+  then:
+    emit_facts:
+    - predicate: hotel_provides_toiletries
+      args:
+      - true
+- id: rule.accommodation.hotel.international_amenities.v1
+  family: contextual
+  priority: 114
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+    - travelType
+  description: International hotel stays may need adapters and extras
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Hotel or Resort
+    - field: context.travelType
+      operator: ==
+      value: International
+  then:
+    emit_items:
+    - item_id: ELE-POWER
+      criticality: optional
+      placement: carry_on
+      flags:
+      - hotel
+      - electronics
+      - convenience
+      reason: International hotel - power bank for outlets that may not be convenient
+- id: rule.accommodation.hotel.business_amenities.v1
+  family: contextual
+  priority: 116
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: business
+    evidence_type: professional_standards
+    context_keys:
+    - accommodation
+    - purpose
+  description: Business travelers at hotels may need work amenities
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Hotel or Resort
+    - field: context.purpose
+      operator: in
+      value:
+      - Business
+      - Work
+  then:
+    emit_tasks:
+    - task.hotel_wifi_verification
+    - task.hotel_workspace_request
+- id: rule.accommodation.extended_stay.laundry_supplies.v1
+  family: contextual
+  priority: 110
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Extended stays at any accommodation may need laundry
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+    - field: context.accommodation
+      operator: in
+      value:
+      - Hotel or Resort
+      - Short-Term Rental
+  then:
+    emit_tasks:
+    - task.laundry_service_check
+    - task.laundry_detergent_travel_size
+- id: rule.accommodation.rental.kitchen_supplies.v1
+  family: contextual
+  priority: 115
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Short-term rentals with kitchen benefit from grocery supplies
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Short-Term Rental
+    - field: context.duration_days
+      operator: '>='
+      value: 3
+  then:
+    emit_items:
+    - item_id: TRV-REUSABLE-BAGS
+      criticality: optional
+      placement: any
+      flags:
+      - rental
+      - grocery
+      - convenience
+      reason: Rental - reusable bags for grocery shopping
+    emit_facts:
+    - predicate: has_kitchen_access
+      args:
+      - true
+- id: rule.accommodation.rental.check_in_preparation.v1
+  family: contextual
+  priority: 118
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+  description: Short-term rentals require specific check-in planning
+  when:
+  - field: context.accommodation
+    operator: ==
+    value: Short-Term Rental
+  then:
+    emit_tasks:
+    - task.rental_check_in_instructions
+    - task.rental_key_pickup_details
+    - task.rental_amenities_verification
+- id: rule.accommodation.extended_stay.laundry_supplies.v1
+  family: contextual
+  priority: 110
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Extended stays at any accommodation may need laundry
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+    - field: context.accommodation
+      operator: in
+      value:
+      - Hotel or Resort
+      - Short-Term Rental
+  then:
+    emit_tasks:
+    - task.laundry_service_check
+    - task.laundry_detergent_travel_size
+- id: rule.accommodation.rental.meal_planning.v1
+  family: contextual
+  priority: 112
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: planning
+    evidence_type: expert_knowledge
+    context_keys:
+    - accommodation
+    - duration_days
+  description: Extended rental stays benefit from meal planning
+  when:
+    all:
+    - field: context.accommodation
+      operator: ==
+      value: Short-Term Rental
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+  then:
+    emit_tasks:
+    - task.rental_kitchen_basics
+    - task.rental_grocery_delivery
+    - task.rental_local_markets
+- id: rule.destination.power_adapter_voltage_mismatch.v1
+  family: contextual
+  priority: 145
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: essential_equipment
+    evidence_type: technical_requirement
+    context_keys:
+    - destination_voltage
+    - plug_types
+  description: Different voltage or plug type requires adapter
+  when:
+    any:
+    - field: context.destination_voltage
+      operator: '!='
+      value: 120
+    - field: context.plug_types
+      operator: not_contains
+      value: A
+  then:
+    emit_items:
+    - item_id: ELE-ADAPTER
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - electronics
+      - destination_specific
+      reason: Destination uses different voltage or plug types - adapter required
+    emit_tasks:
+    - task.verify_voltage_compatibility
+- id: rule.destination.universal_adapter_multiple_destinations.v1
+  family: contextual
+  priority: 140
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+  description: International travel benefits from universal adapter
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.universal_adapter_recommendation
+- id: rule.destination.tropical_monsoon_rain_gear.v1
+  family: contextual
+  priority: 135
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: weather_protection
+    evidence_type: climate_data
+    context_keys:
+    - climate_zone
+  description: Tropical monsoon climates need rain protection
+  when:
+  - field: context.climate_zone
+    operator: in
+    value:
+    - tropical_monsoon
+    - tropical_subtropical
+  then:
+    emit_items:
+    - item_id: CLO-RAIN-JACKET
+      criticality: recommended
+      placement: any
+      flags:
+      - weather
+      - rain_protection
+      reason: Tropical monsoon climate - rain gear essential for sudden downpours
+    - item_id: TRV-UMBRELLA
+      criticality: optional
+      placement: any
+      flags:
+      - weather
+      - rain_protection
+      reason: Tropical climate - umbrella for rain and sun protection
+- id: rule.destination.desert_climate_sun_protection.v1
+  family: contextual
+  priority: 142
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: climate_data
+    context_keys:
+    - climate_zone
+  description: Desert climates require extra sun protection
+  when:
+  - field: context.climate_zone
+    operator: in
+    value:
+    - desert
+    - arid
+  then:
+    emit_items:
+    - item_id: PER-SUNSCREEN
+      criticality: recommended
+      placement: any
+      flags:
+      - safety
+      - sun_protection
+      reason: Desert climate - high UV exposure requires sun protection
+    - item_id: CLO-HAT
+      criticality: recommended
+      placement: any
+      flags:
+      - safety
+      - sun_protection
+      reason: Desert climate - hat essential for sun protection
+    - item_id: PER-LIPBALM
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - comfort
+      - dry_climate
+      reason: Desert climate - dry conditions require lip protection
+    emit_tasks:
+    - task.desert_hydration
+- id: rule.destination.foreign_currency.v1
+  family: contextual
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: financial
+    evidence_type: common_sense
+    context_keys:
+    - travelType
+    - destination_currency
+  description: International travel requires currency preparation
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_items:
+    - item_id: TRV-CASH
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - financial
+      - security
+      reason: International travel - local currency for tips, small vendors
+    emit_tasks:
+    - task.notify_credit_card
+    - task.exchange_currency
+- id: rule.destination.rfid_blocking.v1
+  family: contextual
+  priority: 120
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: security
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+    parameterizable: true
+  description: International travel benefits from RFID protection
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_items:
+    - item_id: TRV-RFID-WALLET
+      criticality: optional
+      placement: carry_on
+      flags:
+      - security
+      - technology
+      reason: International travel - RFID blocking prevents electronic pickpocketing
+- id: rule.destination.proof_of_onward_travel.v1
+  family: contextual
+  priority: 144
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: documentation
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+  description: Some countries require proof of onward travel
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.onward_travel_proof
+- id: rule.duration.long.checked_bag_consideration.v1
+  family: contextual
+  priority: 122
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - luggage
+  description: Long trips may benefit from checked luggage
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 8
+    - field: context.luggage
+      operator: ==
+      value: Carry-on
+  then:
+    emit_tasks:
+    - task.long_trip_luggage
+- id: rule.duration.long.extra_supplies.v1
+  family: contextual
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+  description: Long trips need extra supplies and buffers
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 10
+  then:
+    emit_items:
+    - item_id: MED-OTC
+      criticality: recommended
+      placement: any
+      flags:
+      - duration
+      - safety
+      reason: Long trip - extra OTC meds for illness that may occur
+    - item_id: TRV-LAUNDRY
+      criticality: recommended
+      placement: any
+      flags:
+      - duration
+      - convenience
+      reason: Long trip - laundry bag essential for managing dirty clothes
+    emit_tasks:
+    - task.long_trip_prescription_buffer
+- id: rule.duration.weekend.carry_on_sufficient.v1
+  family: contextual
+  priority: 118
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - duration_category
+    - luggage
+  description: Weekend trips fit in carry-on luggage
+  when:
+    all:
+    - field: context.duration_days
+      operator: <=
+      value: 4
+    - field: context.duration_category
+      operator: in
+      value:
+      - weekend
+    - field: context.luggage
+      operator: ==
+      value: Carry-on
+  then:
+    emit_tasks:
+    - task.weekend_carry_on
+- id: rule.duration.week.laundry_consideration.v1
+  family: contextual
+  priority: 125
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    - luggage
+  description: Week-long trips with light luggage need laundry plan
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+    - field: context.duration_days
+      operator: <=
+      value: 7
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_items:
+    - item_id: TRV-LAUNDRY
+      criticality: optional
+      placement: any
+      flags:
+      - duration
+      - convenience
+      reason: Week trip with light luggage - laundry bag for organizing dirty clothes
+    emit_tasks:
+    - task.week_laundry_plan
+- id: rule.duration.week.packing_cubes.v1
+  family: contextual
+  priority: 115
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    parameterizable: true
+  description: Longer trips benefit from packing organization
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 5
+  then:
+    emit_items:
+    - item_id: TRV-COMPRESS
+      criticality: optional
+      placement: any
+      flags:
+      - duration
+      - organization
+      reason: Multi-day trip - packing cubes help organize and compress clothing
+- id: rule.duration.extended.local_purchases.v1
+  family: contextual
+  priority: 110
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Extended stays can buy some items at destination
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 14
+  then:
+    emit_tasks:
+    - task.extended_local_shopping
+    - task.extended_laundry_access
+- id: rule.duration.seasonal_clothing_rotation.v1
+  family: contextual
+  priority: 112
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    - temp_category
+  description: Long trips in moderate climates can layer same items
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+    - field: context.temp_category
+      operator: in
+      value:
+      - mild
+      - warm
+  then:
+    emit_tasks:
+    - task.clothing_layering_strategy
+- id: rule.duration.overnight.minimal_packing.v1
+  family: contextual
+  priority: 120
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - duration_category
+  description: Overnight trips can skip many items
+  when:
+    any:
+    - field: context.duration_days
+      operator: <=
+      value: 1
+    - field: context.duration_category
+      operator: ==
+      value: overnight
+  then:
+    emit_tasks:
+    - task.overnight_minimal
+- id: rule.duration.short_trip_checked_warning.v1
+  family: contextual
+  priority: 105
+  confidence: 0.6
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - luggage
+  description: Short trips rarely need checked luggage
+  when:
+    all:
+    - field: context.duration_days
+      operator: <=
+      value: 3
+    - field: context.luggage
+      operator: ==
+      value: Checked
+  then:
+    emit_tasks:
+    - task.short_trip_overpack_warning
+- id: rule.weather.cold_triggers_layers.v1
+  family: contextual
+  priority: 135
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - temperature_f
+    - duration_days
+    parameterizable: true
+  description: Cold weather requires warm layers
+  parameters:
+    temp_threshold_cold: 45
+    temp_threshold_freezing: 32
+  when:
+    any:
+    - field: context.temperature_f
+      operator: <=
+      value: '{{ parameters.temp_threshold_cold }}'
+    - field: context.temp_category
+      operator: in
+      value:
+      - cold
+      - freezing
+  then:
+    emit_items:
+    - item_id: CLO-WEATHER
+      criticality: recommended
+      placement: any
+      flags:
+      - weather
+      - cold
+      - comfort
+      reason: Cold weather ({{context.temperature_f}}°F) - bring warm layers
+      context_match_score: '{{ (45 - context.temperature_f) / 45 }}'
+    emit_facts:
+    - predicate: cold_weather
+      args:
+      - true
+- id: rule.weather.freezing_requires_insulation.v1
+  family: contextual
+  priority: 140
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - temperature_f
+  description: Freezing temperatures require serious insulation
+  when:
+    any:
+    - field: context.temperature_f
+      operator: <
+      value: 32
+    - field: context.temp_category
+      operator: ==
+      value: freezing
+  then:
+    emit_items:
+    - item_id: CLO-WEATHER
+      criticality: mandatory
+      placement: any
+      flags:
+      - weather
+      - freezing
+      - safety
+      reason: Freezing temperatures - insulated clothing essential for safety
+    emit_facts:
+    - predicate: freezing_weather
+      args:
+      - true
+    emit_tasks:
+    - task.cold_weather_prep
+- id: rule.weather.winter_hat.v1
+  family: contextual
+  priority: 135
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - temperature_f
+    - temp_category
+    parameterizable: true
+  description: Winter hat/beanie for cold weather
+  when:
+    any:
+    - field: context.temperature_f
+      operator: <=
+      value: 40
+    - field: context.temp_category
+      operator: in
+      value:
+      - freezing
+      - cold
+  then:
+    emit_items:
+    - item_id: CLO-BEANIE
+      criticality: recommended
+      placement: any
+      flags:
+      - cold_weather
+      - clothing
+      reason: Winter hat/beanie - essential for cold weather heat retention (prevent
+        30-40% heat loss through head)
+- id: rule.weather.hot_humid_requires_breathable.v1
+  family: contextual
+  priority: 125
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: expert_knowledge
+    context_keys:
+    - temperature_f
+    - humidity
+  description: Hot and humid weather requires breathable, light clothing
+  when:
+    all:
+    - field: context.temperature_f
+      operator: '>='
+      value: 80
+    - field: context.humidity
+      operator: '>='
+      value: 0.65
+  then:
+    emit_facts:
+    - predicate: hot_humid_weather
+      args:
+      - true
+    emit_tasks:
+    - task.hot_weather_clothing
+- id: rule.weather.rain_triggers_protection.v1
+  family: contextual
+  priority: 130
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: statistical_correlation
+    context_keys:
+    - precip_prob
+    parameterizable: true
+  description: Rain risk requires rain protection gear
+  parameters:
+    rain_prob_threshold: 0.4
+  when:
+    any:
+    - field: context.precip_prob
+      operator: '>='
+      value: '{{ parameters.rain_prob_threshold }}'
+    - field: context.weather_condition
+      operator: in
+      value:
+      - rain
+      - showers
+      - thunderstorms
+  then:
+    emit_items:
+    - item_id: CLO-WEATHER
+      criticality: recommended
+      placement: any
+      flags:
+      - weather
+      - rain
+      - comfort
+      reason: Rain likely ({{context.precip_prob}}% chance) - bring rain protection
+      context_match_score: '{{ context.precip_prob }}'
+    emit_facts:
+    - predicate: rain_risk
+      args:
+      - true
+- id: rule.context.international.visa_check.v1
+  family: contextual
+  priority: 195
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+  description: International travel may require visa verification
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_facts:
+    - predicate: destination_requires_visa
+      args:
+      - true
+    emit_tasks:
+    - task.verify_visa_requirements
+- id: rule.context.medical.prescription_check.v1
+  family: contextual
+  priority: 190
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: medical
+    evidence_type: expert_knowledge
+    context_keys:
+    - special_needs
+  description: Medical needs indicate prescription medications
+  when:
+  - field: facts
+    operator: contains_fact
+    value:
+      predicate: has_special_need
+      args:
+      - Medical
+  then:
+    emit_facts:
+    - predicate: has_prescriptions
+      args:
+      - true
+
+# ========================================
+# INTERNATIONAL DRIVING & CONNECTIVITY
+# ========================================
+
+- id: rule.destination.international_driving_permit.v1
+  family: contextual
+  priority: 155
+  confidence: 0.95
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: regulatory
+    context_keys:
+    - travelType
+    - purpose
+  description: International driving requires IDP in many countries
+  when:
+    all:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - any:
+      - field: context.purpose
+        operator: in
+        value:
+        - Adventure
+        - Leisure
+      - field: context.accommodation
+        operator: ==
+        value: Rental
+  then:
+    emit_items:
+    - item_id: DOC-IDP
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - documents
+      - driving
+      - regulatory
+      reason: International travel - IDP required in many countries for driving/car rental
+    emit_tasks:
+    - task.international_driving_permit
+
+- id: rule.destination.connectivity_prep.v1
+  family: contextual
+  priority: 140
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: connectivity
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+  description: International travel benefits from connectivity setup
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.esim_setup
+    - task.offline_maps
+
+- id: rule.destination.accommodation_proof.v1
+  family: contextual
+  priority: 138
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: regulatory
+    evidence_type: expert_knowledge
+    context_keys:
+    - travelType
+  description: Border control may require proof of accommodation
+  when:
+  - field: context.travelType
+    operator: ==
+    value: International
+  then:
+    emit_tasks:
+    - task.accommodation_address_accessible
+
+# ========================================
+# LONG FLIGHT HEALTH PRECAUTIONS
+# ========================================
+
+- id: rule.contextual.long_flight.dvt_precautions.v1
+  family: contextual
+  priority: 135
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: health
+    evidence_type: medical_necessity
+    context_keys:
+    - travelType
+    - age
+    - special_needs
+  description: Long flights require DVT precautions for at-risk travelers
+  when:
+    all:
+    - field: context.travelType
+      operator: ==
+      value: International
+    - any:
+      - field: context.age
+        operator: '>='
+        value: 65
+      - field: facts
+        operator: contains_fact
+        value:
+          predicate: has_special_need
+          args:
+          - Pregnant
+  then:
+    emit_items:
+    - item_id: CLO-COMPRESSION-SOCKS
+      criticality: recommended
+      placement: carry_on
+      flags:
+      - health
+      - medical
+      - clothing
+      reason: Long flight DVT prevention - compression socks recommended for seniors/pregnant travelers

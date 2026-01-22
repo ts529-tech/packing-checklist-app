@@ -1,0 +1,448 @@
+# Medical and health-related item rules
+# Family: safety_medical
+# Priority: High (150-180)
+
+rules:
+  # ========================================================================
+  # PRESCRIPTION MEDICATIONS (CRITICAL)
+  # ========================================================================
+  - id: "rule.medical.prescription_meds_mandatory.v1"
+    family: "safety_medical"
+    priority: 180
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "medical_necessity"
+      context_keys: ["specialNeeds"]
+
+    description: "Medical special needs require prescription medications"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "=="
+        value: "Medical"
+
+    then:
+      emit_items:
+        - item_id: "MED-RX"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["medical", "safety_critical"]
+          reason: "Medical needs - prescription medications must be in carry-on"
+
+      # Task catalog references
+      emit_tasks:
+        - "task.verify_prescriptions"
+        - "task.carry_prescription_copies"
+
+  # ========================================================================
+  # GENERAL HEALTH ITEMS
+  # ========================================================================
+  - id: "rule.medical.otc_recommended.v1"
+    family: "safety_medical"
+    priority: 150
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["travelType", "duration_days"]
+
+    description: "OTC medications recommended for all trips"
+
+    when:
+      any:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "context.duration_days"
+          operator: ">="
+          value: 3
+
+    then:
+      emit_items:
+        - item_id: "MED-OTC"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "safety"]
+          reason: "Travel prep - OTC meds for pain, allergies, stomach issues"
+
+  - id: "rule.medical.first_aid_outdoor.v1"
+    family: "safety_medical"
+    priority: 145
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities", "outdoor_intensive"]
+
+    description: "Outdoor activities need first aid kit"
+
+    when:
+      any:
+        - field: "context.outdoor_intensive"
+          operator: "=="
+          value: true
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["hiking", "camping", "safari"]
+
+    then:
+      emit_items:
+        - item_id: "MED-FIRSTAID"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "safety", "outdoor"]
+          reason: "Outdoor activities - first aid kit for minor injuries"
+
+  # ========================================================================
+  # COVID & HYGIENE
+  # ========================================================================
+  - id: "rule.medical.masks_recommended.v1"
+    family: "safety_medical"
+    priority: 155
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "public_health"
+      context_keys: ["travelType"]
+
+    description: "Face masks recommended for air travel"
+
+    when:
+      - field: "context.travelType"
+        operator: "in"
+        value: ["Domestic", "International"]
+
+    then:
+      emit_items:
+        - item_id: "MED-MASK"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "hygiene"]
+          reason: "Air travel - face masks for airports and flights"
+
+        - item_id: "MED-SANITIZER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "hygiene", "tsa_liquid"]
+          reason: "Air travel - hand sanitizer for hygiene"
+
+  # ========================================================================
+  # INTERNATIONAL TRAVEL HEALTH
+  # ========================================================================
+  - id: "rule.medical.international_health_prep.v1"
+    family: "safety_medical"
+    priority: 165
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "public_health"
+      context_keys: ["travelType"]
+
+    description: "International travel requires health preparation"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      # Task catalog references
+      emit_tasks:
+        - "task.check_vaccinations"
+        - "task.health_insurance"
+
+  - id: "rule.medical.unsafe_water.v1"
+    family: "safety_medical"
+    priority: 160
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "public_health"
+      context_keys: ["tap_water_safe"]
+
+    description: "Unsafe tap water destinations need precautions"
+
+    when:
+      - field: "context.tap_water_safe"
+        operator: "=="
+        value: false
+
+    then:
+      emit_items:
+        - item_id: "TRV-WATER"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["safety", "water"]
+          reason: "Tap water unsafe - reusable bottle for purchased bottled water"
+
+        - item_id: "MED-OTC"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "safety"]
+          reason: "Tap water unsafe - anti-diarrheal medication recommended"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.water_safety"
+
+  # ========================================================================
+  # TROPICAL & HIGH-RISK DESTINATIONS
+  # ========================================================================
+  - id: "rule.medical.insect_protection_tropical.v1"
+    family: "safety_medical"
+    priority: 155
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "public_health"
+      context_keys: ["climate_zone"]
+
+    description: "Tropical destinations need insect protection"
+
+    when:
+      any:
+        - field: "context.climate_zone"
+          operator: "in"
+          value: ["tropical", "tropical_monsoon", "tropical_subtropical"]
+
+    then:
+      emit_items:
+        - item_id: "MED-INSECT"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "safety", "tropical", "tsa_liquid"]
+          reason: "Tropical destination - insect repellent for mosquito-borne diseases"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.malaria_prophylaxis"
+
+  # ========================================================================
+  # SPECIAL MEDICAL CONDITIONS
+  # ========================================================================
+  - id: "rule.medical.thermometer_children.v1"
+    family: "safety_medical"
+    priority: 148
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["specialNeeds"]
+
+    description: "Traveling with children benefits from thermometer"
+
+    when:
+      - field: "context.specialNeeds"
+        operator: "in"
+        value: ["Children", "Medical"]
+
+    then:
+      emit_items:
+        - item_id: "MED-THERMOMETER"
+          criticality: "optional"
+          placement: "any"
+          flags: ["medical", "children"]
+          reason: "Traveling with children - thermometer for monitoring illness"
+
+  - id: "rule.medical.vitamins_long_trip.v1"
+    family: "safety_medical"
+    priority: 140
+    confidence: 0.6
+    enabled: true
+
+    metadata:
+      generalization_class: "wellness"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+      parameterizable: true
+
+    description: "Long trips benefit from vitamins/supplements"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 7
+
+    then:
+      emit_items:
+        - item_id: "MED-VITAMINS"
+          criticality: "optional"
+          placement: "any"
+          flags: ["medical", "wellness"]
+          reason: "Long trip - vitamins help maintain health during travel"
+
+  # ========================================================================
+  # VISION & EYE CARE
+  # ========================================================================
+  - id: "rule.medical.glasses_backup.v1"
+    family: "safety_medical"
+    priority: 152
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "common_sense"
+      context_keys: ["travelType", "duration_days"]
+
+    description: "Eyeglasses recommended as backup for contacts"
+
+    when:
+      any:
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+        - field: "context.duration_days"
+          operator: ">="
+          value: 5
+
+    then:
+      emit_items:
+        - item_id: "PER-GLASSES"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["medical", "vision"]
+          reason: "Long/international trip - backup eyeglasses in case of contact lens issues"
+
+  # ========================================================================
+  # OTC PAIN RELIEVERS
+  # ========================================================================
+  - id: "rule.medical.pain_reliever.v1"
+    family: "safety_medical"
+    priority: 150
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days"]
+
+    description: "OTC pain relievers for common travel ailments"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 2
+
+    then:
+      emit_items:
+        - item_id: "MED-PAIN"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "otc"]
+          reason: "OTC pain relievers - very common need for headaches, minor pain, fever"
+
+  # ========================================================================
+  # BAND-AIDS / FIRST AID BASICS
+  # ========================================================================
+  - id: "rule.medical.bandaids.v1"
+    family: "safety_medical"
+    priority: 145
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities", "duration_days"]
+
+    description: "Band-aids for minor cuts and blisters"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["hiking", "camping", "climbing"]
+        - field: "context.duration_days"
+          operator: ">="
+          value: 5
+
+    then:
+      emit_items:
+        - item_id: "MED-BANDAIDS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["medical", "first_aid"]
+          reason: "Band-aids - minor cuts/blisters common when traveling, especially with outdoor activities"
+
+  # ========================================================================
+  # ALLERGY MEDICATION
+  # ========================================================================
+  - id: "rule.medical.allergy_meds.v1"
+    family: "safety_medical"
+    priority: 160
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities", "climate_zone"]
+      parameterizable: true
+
+    description: "Allergy medication for outdoor activities or new environments"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "intersects"
+          value: ["hiking", "camping", "outdoor", "nature"]
+        - field: "context.climate_zone"
+          operator: "in"
+          value: ["tropical", "temperate"]
+
+    then:
+      emit_items:
+        - item_id: "MED-ALLERGY"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "otc", "allergy"]
+          reason: "Allergy medication - new environments and outdoor activities increase allergy triggers"
+
+  # ========================================================================
+  # MOTION SICKNESS MEDICATION
+  # ========================================================================
+  - id: "rule.medical.motion_sickness.v1"
+    family: "safety_medical"
+    priority: 150
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["activities"]
+      parameterizable: true
+
+    description: "Motion sickness medication for boats and winding roads"
+
+    when:
+      - field: "context.activities"
+        operator: "intersects"
+        value: ["sailing", "boating", "cruise", "kayaking", "rafting"]
+
+    then:
+      emit_items:
+        - item_id: "MED-MOTION"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["medical", "otc", "motion_sickness"]
+          reason: "Motion sickness medication - boats and water activities can trigger nausea"

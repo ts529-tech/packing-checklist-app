@@ -1,0 +1,194 @@
+# Service Animal Rules - Special Needs: "Service Animal"
+# Family: wellbeing
+# Priority: High (165-175)
+
+rules:
+  # ========================================================================
+  # SERVICE ANIMAL ESSENTIALS
+  # ========================================================================
+  - id: "rule.service_animal.essentials.identification.v1"
+    family: "wellbeing"
+    priority: 175
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys: ["special_needs"]
+
+    description: "Service animals require proper identification and documentation"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["ServiceAnimal"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-SERVICE-VEST"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["service_animal", "identification", "regulatory"]
+          reason: "Service animal - identification vest required for public access"
+
+        - item_id: "TRV-SERVICE-DOCS"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["service_animal", "documentation", "regulatory"]
+          reason: "Service animal - documentation holder for vaccination records and service certification"
+
+        - item_id: "TRV-PET-LEASH"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["service_animal", "safety", "regulatory"]
+          reason: "Service animal - leash required for control in public spaces"
+
+      emit_tasks:
+        - "task.service_animal_airline_notification"
+        - "task.service_animal_vaccination_records"
+        - "task.service_animal_certification"
+
+      emit_facts:
+        - predicate: "traveling_with_service_animal"
+          args: [true]
+
+  - id: "rule.service_animal.care.daily_needs.v1"
+    family: "wellbeing"
+    priority: 172
+    confidence: 0.98
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["special_needs"]
+
+    description: "Service animals need daily care items"
+
+    when:
+      - field: "facts"
+        operator: "contains_fact"
+        value:
+          predicate: "has_special_need"
+          args: ["ServiceAnimal"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-PET-BOWLS"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["service_animal", "care", "essential"]
+          reason: "Service animal - collapsible bowls for food and water"
+
+        - item_id: "TRV-WASTE-BAGS"
+          criticality: "mandatory"
+          placement: "any"
+          flags: ["service_animal", "hygiene", "essential"]
+          reason: "Service animal - waste disposal bags required for cleanup"
+
+        - item_id: "TRV-PET-FIRSTAID"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["service_animal", "medical", "safety"]
+          reason: "Service animal - first aid kit for animal emergencies"
+
+  - id: "rule.service_animal.international.relief_pads.v1"
+    family: "wellbeing"
+    priority: 168
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["special_needs", "travelType"]
+
+    description: "International travel with service animal needs relief options"
+
+    when:
+      all:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["ServiceAnimal"]
+        - field: "context.travelType"
+          operator: "=="
+          value: "International"
+
+    then:
+      emit_items:
+        - item_id: "TRV-RELIEF-PADS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["service_animal", "hygiene", "international"]
+          reason: "International travel - relief pads for long flights with service animal"
+
+      emit_tasks:
+        - "task.service_animal_destination_regulations"
+        - "task.service_animal_quarantine_check"
+
+  # ========================================================================
+  # SERVICE ANIMAL ACCOMMODATION NEEDS
+  # ========================================================================
+  - id: "rule.service_animal.accommodation.hotel_prep.v1"
+    family: "wellbeing"
+    priority: 165
+    confidence: 0.90
+    enabled: true
+
+    metadata:
+      generalization_class: "planning"
+      evidence_type: "expert_knowledge"
+      context_keys: ["special_needs", "accommodation"]
+
+    description: "Service animal travelers need accommodation preparation"
+
+    when:
+      all:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["ServiceAnimal"]
+        - field: "context.accommodation"
+          operator: "in"
+          value: ["Hotel or Resort", "Short-Term Rental"]
+
+    then:
+      emit_tasks:
+        - "task.service_animal_hotel_notification"
+        - "task.service_animal_pet_friendly_verification"
+
+  - id: "rule.service_animal.duration.extended_supplies.v1"
+    family: "wellbeing"
+    priority: 170
+    confidence: 0.88
+    enabled: true
+
+    metadata:
+      generalization_class: "planning"
+      evidence_type: "common_sense"
+      context_keys: ["special_needs", "duration_days"]
+
+    description: "Extended trips with service animals need extra supplies"
+
+    when:
+      all:
+        - field: "facts"
+          operator: "contains_fact"
+          value:
+            predicate: "has_special_need"
+            args: ["ServiceAnimal"]
+        - field: "context.duration_days"
+          operator: ">="
+          value: 7
+
+    then:
+      emit_tasks:
+        - "task.service_animal_food_supply"
+        - "task.service_animal_medication_refill"
+        - "task.service_animal_vet_locator"

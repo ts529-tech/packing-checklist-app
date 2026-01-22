@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/tanmoysen/Downloads/**)",
+      "Bash(source:*)",
+      "Bash(python manage.py startapp:*)",
+      "Bash(ENV=production python test_browser_p0.py)",
+      "Bash(gcloud app deploy:*)",
+      "Bash(python3:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

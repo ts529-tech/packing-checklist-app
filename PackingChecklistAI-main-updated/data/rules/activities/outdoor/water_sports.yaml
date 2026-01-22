@@ -1,0 +1,167 @@
+# Water sports activity rules
+# Family: activities
+# Priority: Medium (125-138)
+
+rules:
+- id: rule.activity.outdoor.water_bottle.v1
+  family: activities
+  priority: 125
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+    - outdoor_intensive
+  description: Outdoor activities need reusable water bottle
+  when:
+    any:
+    - field: context.outdoor_intensive
+      operator: ==
+      value: true
+    - field: context.activities
+      operator: intersects
+      value:
+      - hiking
+      - camping
+      - cycling
+      - running
+  then:
+    emit_items:
+    - item_id: TRV-WATER
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - outdoor
+      reason: Outdoor activities - reusable water bottle essential for hydration
+- id: rule.activity.beach.swimwear.v1
+  family: activities
+  priority: 128
+  confidence: 0.9
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: common_sense
+    context_keys:
+    - activities
+  description: Beach activities require swimwear
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - beach
+      - swimming
+      - pool
+  then:
+    emit_items:
+    - item_id: CLO-SWIMWEAR
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      reason: Beach/swimming activity - swimwear needed
+    - item_id: CLO-SANDALS
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      reason: Beach activity - sandals or flip-flops for sand and water
+    - item_id: PER-SUNSCREEN
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      - sun_protection
+      reason: Beach activity - sun protection essential
+- id: rule.activity.snorkeling.gear.v1
+  family: activities
+  priority: 120
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Snorkeling activity may benefit from personal gear
+  when:
+    any:
+    - field: context.activities
+      operator: contains
+      value: snorkeling
+    - field: context.activities
+      operator: contains
+      value: diving
+  then:
+    emit_items:
+    - item_id: ACT-SNORKEL
+      criticality: optional
+      placement: checked
+      flags:
+      - activity
+      - water_sports
+      reason: Snorkeling activity - personal gear more hygienic than rentals
+- id: rule.activity.beach_toys.v1
+  family: activities
+  priority: 110
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: personal_preference
+    context_keys:
+    - activities
+    - specialNeeds
+  description: Beach toys for children at beach destinations
+  when:
+    all:
+    - field: context.activities
+      operator: contains
+      value: beach
+    - field: context.specialNeeds
+      operator: ==
+      value: Children
+  then:
+    emit_items:
+    - item_id: ACT-BEACH-TOYS
+      criticality: optional
+      placement: checked
+      flags:
+      - activity
+      - children
+      - entertainment
+      reason: Beach with children - toys keep kids entertained and active
+- id: rule.activity.beach_towel.v1
+  family: activities
+  priority: 120
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: activity_equipment
+    evidence_type: expert_knowledge
+    context_keys:
+    - activities
+  description: Compact beach towel for water activities
+  when:
+  - field: context.activities
+    operator: intersects
+    value:
+    - beach
+    - swimming
+    - snorkeling
+  then:
+    emit_items:
+    - item_id: TRV-BEACH-TOWEL
+      criticality: recommended
+      placement: any
+      flags:
+      - activity
+      - beach
+      - water
+      reason: Water activities - compact quick-dry beach towel essential

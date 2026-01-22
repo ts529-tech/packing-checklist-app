@@ -1,0 +1,45 @@
+# Rain and wet weather protection rules
+# Family: contextual
+# Priority: Medium (120-130)
+
+rules:
+- id: rule.weather.rain_triggers_protection.v1
+  family: contextual
+  priority: 130
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: comfort
+    evidence_type: statistical_correlation
+    context_keys:
+    - precip_prob
+    parameterizable: true
+  description: Rain risk requires rain protection gear
+  parameters:
+    rain_prob_threshold: 0.4
+  when:
+    any:
+    - field: context.precip_prob
+      operator: '>='
+      value: '{{ parameters.rain_prob_threshold }}'
+    - field: context.weather_condition
+      operator: in
+      value:
+      - rain
+      - showers
+      - thunderstorms
+  then:
+    emit_items:
+    - item_id: CLO-WEATHER
+      criticality: recommended
+      placement: any
+      flags:
+      - weather
+      - rain
+      - comfort
+      reason: Rain likely ({{context.precip_prob}}% chance) - bring rain protection
+      context_match_score: '{{ context.precip_prob }}'
+    emit_facts:
+    - predicate: rain_risk
+      args:
+      - true

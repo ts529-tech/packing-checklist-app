@@ -1,0 +1,74 @@
+{
+  "itinerary_id": "26ae6176-5871-47c8-9252-4444fc68242c",
+  "places": [
+    {
+      "place_id": "LosAngeles-CA-US-14",
+      "place_name": "Walt Disney Concert Hall",
+      "from_timestamp_sec": 1736964000,
+      "to_timestamp_sec": 1736969400,
+      "place_category": [
+        "landmark",
+        "others",
+        "culture"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-28",
+      "place_name": "The Los Angeles Public Library",
+      "from_timestamp_sec": 1736971200,
+      "to_timestamp_sec": 1736978400,
+      "place_category": [
+        "landmark",
+        "culture",
+        "history"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-27",
+      "place_name": "The Annenberg Space for Photography",
+      "from_timestamp_sec": 1736979300,
+      "to_timestamp_sec": 1736984700,
+      "place_category": [
+        "museum",
+        "culture"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-3",
+      "place_name": "Santa Monica Pier",
+      "from_timestamp_sec": 1737046800,
+      "to_timestamp_sec": 1737054000,
+      "place_category": [
+        "amusement",
+        "landmark",
+        "beach"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-2",
+      "place_name": "Hollywood Walk of Fame",
+      "from_timestamp_sec": 1737054900,
+      "to_timestamp_sec": 1737062100,
+      "place_category": [
+        "landmark",
+        "culture"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-0",
+      "place_name": "Griffith Observatory",
+      "from_timestamp_sec": 1737063000,
+      "to_timestamp_sec": 1737070200,
+      "place_category": [
+        "landmark",
+        "museum",
+        "culture"
+      ]
+    }
+  ],
+  "planning_algo": "DP",
+  "algo_version": "0.3-multiday-adapted",
+  "trip_start_date": "2025-01-15T09:00:00",
+  "days_requested": 2,
+  "note": "Trip planning with 2 day(s)"
+}

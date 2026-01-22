@@ -1,0 +1,1652 @@
+{
+  "version": "3.0-refactored",
+  "updated": "2024-12-25",
+  "categories": {
+    "DOC": {
+      "category": "Documents",
+      "description": "Travel documents and identification",
+      "items": {
+        "DOC-PASSPORT": {
+          "item_id": "DOC-PASSPORT",
+          "item": "Passport",
+          "description": "International travel passport (must be valid 6+ months)",
+          "item_symbol": "book.fill",
+          "criticality": "mandatory"
+        },
+        "DOC-ID": {
+          "item_id": "DOC-ID",
+          "item": "Government ID",
+          "description": "Driver's license or state-issued ID",
+          "item_symbol": "person.crop.square",
+          "criticality": "mandatory"
+        },
+        "DOC-VISA": {
+          "item_id": "DOC-VISA",
+          "item": "Visa Documents",
+          "description": "Visa or visa documentation if required",
+          "item_symbol": "doc.fill",
+          "criticality": "mandatory"
+        },
+        "DOC-BOOKING": {
+          "item_id": "DOC-BOOKING",
+          "item": "Booking Confirmations",
+          "description": "Flight, hotel, rental car confirmations",
+          "item_symbol": "ticket.fill",
+          "criticality": "important"
+        },
+        "DOC-INSURANCE": {
+          "item_id": "DOC-INSURANCE",
+          "item": "Travel Insurance",
+          "description": "Travel insurance policy documents",
+          "item_symbol": "shield.fill",
+          "criticality": "important"
+        },
+        "DOC-VACCINATION": {
+          "item_id": "DOC-VACCINATION",
+          "item": "Vaccination Card",
+          "description": "Vaccination records (COVID, yellow fever, etc.)",
+          "item_symbol": "cross.fill",
+          "criticality": "important"
+        },
+        "DOC-BOARDING": {
+          "item_id": "DOC-BOARDING",
+          "item": "Boarding Pass",
+          "description": "Boarding pass for flight",
+          "item_symbol": "airplane.departure",
+          "criticality": "recommended"
+        },
+        "DOC-CUSTOMS": {
+          "item_id": "DOC-CUSTOMS",
+          "item": "Customs Declaration Forms",
+          "description": "Customs declaration forms for international travel",
+          "item_symbol": "doc.text.fill",
+          "criticality": "recommended"
+        },
+        "DOC-COPIES": {
+          "item_id": "DOC-COPIES",
+          "item": "Document Copies (Passport / ID)",
+          "description": "Photocopies of important documents",
+          "item_symbol": "doc.on.doc.fill",
+          "criticality": "recommended"
+        },
+        "DOC-DRIVER": {
+          "item_id": "DOC-DRIVER",
+          "item": "Driver's License",
+          "description": "Driver's license for car rental and ID",
+          "item_symbol": "car.fill",
+          "criticality": "recommended"
+        },
+        "DOC-EMERGENCY": {
+          "item_id": "DOC-EMERGENCY",
+          "item": "Emergency Contact Information",
+          "description": "Emergency contact information card",
+          "item_symbol": "phone.fill.badge.plus",
+          "criticality": "recommended"
+        },
+        "DOC-HOTEL": {
+          "item_id": "DOC-HOTEL",
+          "item": "Hotel / Accommodation Details",
+          "description": "Hotel and accommodation confirmation details",
+          "item_symbol": "building.2.fill",
+          "criticality": "recommended"
+        },
+        "DOC-IDP": {
+          "item_id": "DOC-IDP",
+          "item": "International Driving Permit",
+          "description": "International driving permit for foreign driving",
+          "item_symbol": "doc.plaintext",
+          "criticality": "recommended"
+        },
+        "DOC-ITINERARY": {
+          "item_id": "DOC-ITINERARY",
+          "item": "Travel Itinerary",
+          "description": "Detailed travel itinerary",
+          "item_symbol": "list.bullet.rectangle",
+          "criticality": "recommended"
+        },
+        "DOC-PHOTO-COPIES": {
+          "item_id": "DOC-PHOTO-COPIES",
+          "item": "Photocopies of Important Documents",
+          "description": "Backup copies of critical documents",
+          "item_symbol": "photo.on.rectangle",
+          "criticality": "recommended"
+        },
+        "DOC-STUDENT": {
+          "item_id": "DOC-STUDENT",
+          "item": "Student / Work ID",
+          "description": "Student or work identification card",
+          "item_symbol": "graduationcap.fill",
+          "criticality": "recommended"
+        },
+        "DOC-GUIDEBOOK": {
+          "item_id": "DOC-GUIDEBOOK",
+          "item": "Travel Guidebook",
+          "description": "Travel guidebook for destination",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "DOC-SIM-INFO": {
+          "item_id": "DOC-SIM-INFO",
+          "item": "International SIM Card / eSIM Info",
+          "description": "SIM card or eSIM information for international use",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "DOC-REWARDS": {
+          "item_id": "DOC-REWARDS",
+          "item": "Travel Rewards Cards",
+          "description": "Travel rewards and loyalty program cards",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "DOC-GLOBAL-ENTRY-CARD": {
+          "item_id": "DOC-GLOBAL-ENTRY-CARD",
+          "item": "Global Entry / TSA PreCheck Card",
+          "description": "Global Entry or TSA PreCheck Known Traveler Number card",
+          "item_symbol": "checkmark.shield.fill",
+          "criticality": "important",
+          "flags": [
+            "documents",
+            "tsa_precheck",
+            "expedited_screening"
+          ],
+          "placement": "carry_on"
+        }
+      }
+    },
+    "CLO": {
+      "category": "Clothing",
+      "description": "Clothing and footwear",
+      "items": {
+        "CLO-UNDERWEAR": {
+          "item_id": "CLO-UNDERWEAR",
+          "item": "Underwear",
+          "description": "Underwear (pack n+1 for n days)",
+          "item_symbol": "tshirt.fill",
+          "criticality": "mandatory"
+        },
+        "CLO-SOCKS": {
+          "item_id": "CLO-SOCKS",
+          "item": "Socks",
+          "description": "Socks (regular or wool for cold weather)",
+          "item_symbol": "figure.walk",
+          "criticality": "mandatory"
+        },
+        "CLO-TSHIRT": {
+          "item_id": "CLO-TSHIRT",
+          "item": "T-Shirts/Casual Tops",
+          "description": "Casual shirts and tops",
+          "item_symbol": "tshirt",
+          "criticality": "important"
+        },
+        "CLO-PANTS": {
+          "item_id": "CLO-PANTS",
+          "item": "Pants/Jeans",
+          "description": "Casual pants or jeans",
+          "item_symbol": "figure.stand",
+          "criticality": "important"
+        },
+        "CLO-SHORTS": {
+          "item_id": "CLO-SHORTS",
+          "item": "Shorts",
+          "description": "Casual shorts for warm weather",
+          "item_symbol": "figure.walk",
+          "criticality": "nice_to_have"
+        },
+        "CLO-DRESS-SHIRT": {
+          "item_id": "CLO-DRESS-SHIRT",
+          "item": "Dress Shirt",
+          "description": "Business dress shirt",
+          "item_symbol": "suit.fill",
+          "criticality": "important"
+        },
+        "CLO-DRESS-PANTS": {
+          "item_id": "CLO-DRESS-PANTS",
+          "item": "Dress Pants",
+          "description": "Business dress pants",
+          "item_symbol": "figure.stand",
+          "criticality": "important"
+        },
+        "CLO-JACKET": {
+          "item_id": "CLO-JACKET",
+          "item": "Jacket/Blazer",
+          "description": "Light jacket or blazer",
+          "item_symbol": "square.stack.fill",
+          "criticality": "nice_to_have"
+        },
+        "CLO-WEATHER": {
+          "item_id": "CLO-WEATHER",
+          "item": "Weather Protection",
+          "description": "Rain jacket, windbreaker, or warm coat",
+          "item_symbol": "cloud.rain.fill",
+          "criticality": "important",
+          "flags": [
+            "weather"
+          ]
+        },
+        "CLO-SWEATER": {
+          "item_id": "CLO-SWEATER",
+          "item": "Sweater/Fleece",
+          "description": "Warm sweater or fleece layer",
+          "item_symbol": "snow",
+          "criticality": "nice_to_have",
+          "flags": [
+            "weather",
+            "cold"
+          ]
+        },
+        "CLO-THERMAL": {
+          "item_id": "CLO-THERMAL",
+          "item": "Thermal Underwear",
+          "description": "Base layer thermal underwear",
+          "item_symbol": "thermometer.snowflake",
+          "criticality": "nice_to_have",
+          "flags": [
+            "weather",
+            "freezing"
+          ]
+        },
+        "CLO-SHOES-CASUAL": {
+          "item_id": "CLO-SHOES-CASUAL",
+          "item": "Casual Shoes",
+          "description": "Comfortable walking shoes or sneakers",
+          "item_symbol": "shoe.fill",
+          "criticality": "mandatory"
+        },
+        "CLO-SHOES-DRESS": {
+          "item_id": "CLO-SHOES-DRESS",
+          "item": "Dress Shoes",
+          "description": "Business dress shoes",
+          "item_symbol": "shoeprints.fill",
+          "criticality": "important"
+        },
+        "CLO-SANDALS": {
+          "item_id": "CLO-SANDALS",
+          "item": "Sandals/Flip-flops",
+          "description": "Sandals or flip-flops for beach/pool",
+          "item_symbol": "figure.walk",
+          "criticality": "nice_to_have"
+        },
+        "CLO-SWIMWEAR": {
+          "item_id": "CLO-SWIMWEAR",
+          "item": "Swimwear",
+          "description": "Swimsuit or swim trunks",
+          "item_symbol": "figure.pool.swim",
+          "criticality": "nice_to_have"
+        },
+        "CLO-HAT": {
+          "item_id": "CLO-HAT",
+          "item": "Hat/Cap",
+          "description": "Sun hat or warm beanie",
+          "item_symbol": "sun.max.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "weather"
+          ]
+        },
+        "CLO-GLOVES": {
+          "item_id": "CLO-GLOVES",
+          "item": "Gloves",
+          "description": "Warm gloves for cold weather",
+          "item_symbol": "hand.raised.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "weather",
+            "cold"
+          ]
+        },
+        "CLO-SCARF": {
+          "item_id": "CLO-SCARF",
+          "item": "Scarf",
+          "description": "Scarf for warmth or style",
+          "item_symbol": "scalemass.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "weather"
+          ]
+        },
+        "CLO-BASE": {
+          "item_id": "CLO-BASE",
+          "item": "Base Layers",
+          "description": "Base layer clothing for cold weather",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-BEANIE": {
+          "item_id": "CLO-BEANIE",
+          "item": "Beanie / Winter Hat",
+          "description": "Beanie or winter hat for cold weather",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-BELT": {
+          "item_id": "CLO-BELT",
+          "item": "Belt",
+          "description": "Belt for pants",
+          "item_symbol": "rectangle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-DRESS-CASUAL": {
+          "item_id": "CLO-DRESS-CASUAL",
+          "item": "Casual Dress",
+          "description": "Casual dress for warm weather",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-COMPRESSION-SOCKS": {
+          "item_id": "CLO-COMPRESSION-SOCKS",
+          "item": "Compression Socks",
+          "description": "Compression socks for long flights",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-FLIP-SLIPPERS": {
+          "item_id": "CLO-FLIP-SLIPPERS",
+          "item": "Flip-Fold Slippers",
+          "description": "Compact flip-fold slippers for hotel",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-NECK-GAITER": {
+          "item_id": "CLO-NECK-GAITER",
+          "item": "Neck Gaiter / Buff",
+          "description": "Neck gaiter or buff for sun/cold protection",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-RAIN-JACKET": {
+          "item_id": "CLO-RAIN-JACKET",
+          "item": "Rain Jacket / Poncho",
+          "description": "Rain jacket or poncho for wet weather",
+          "item_symbol": "cloud.rain.fill",
+          "criticality": "recommended"
+        },
+        "CLO-SHOE-BAGS": {
+          "item_id": "CLO-SHOE-BAGS",
+          "item": "Shoe Bags",
+          "description": "Bags for storing shoes separately",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-SLEEP-SOCKS": {
+          "item_id": "CLO-SLEEP-SOCKS",
+          "item": "Sleep Socks",
+          "description": "Warm socks for sleeping",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-SLEEPWEAR": {
+          "item_id": "CLO-SLEEPWEAR",
+          "item": "Sleepwear / Pajamas",
+          "description": "Sleepwear or pajamas",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-SWIM-GOGGLES": {
+          "item_id": "CLO-SWIM-GOGGLES",
+          "item": "Swim Goggles",
+          "description": "Swim goggles for pool or ocean",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-COVERUP": {
+          "item_id": "CLO-COVERUP",
+          "item": "Swimsuit Cover-Up",
+          "description": "Swimsuit cover-up for beach",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "CLO-TIE": {
+          "item_id": "CLO-TIE",
+          "item": "Tie / Bow Tie",
+          "description": "Tie or bow tie for formal occasions",
+          "item_symbol": "rectangle.portrait.fill",
+          "criticality": "recommended"
+        },
+        "CLO-WORKOUT-SHOES": {
+          "item_id": "CLO-WORKOUT-SHOES",
+          "item": "Workout Shoes",
+          "description": "Workout shoes for gym or running",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        }
+      }
+    },
+    "PER": {
+      "category": "Personal Care",
+      "description": "Toiletries and personal hygiene",
+      "items": {
+        "PER-TOOTHBRUSH": {
+          "item_id": "PER-TOOTHBRUSH",
+          "item": "Toothbrush",
+          "description": "Toothbrush",
+          "item_symbol": "mouth.fill",
+          "criticality": "mandatory",
+          "display_group": "basic_toiletries"
+        },
+        "PER-TOOTHPASTE": {
+          "item_id": "PER-TOOTHPASTE",
+          "item": "Toothpaste",
+          "description": "Toothpaste (travel size for carry-on)",
+          "item_symbol": "drop.fill",
+          "criticality": "mandatory",
+          "display_group": "basic_toiletries",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-FACEWASH": {
+          "item_id": "PER-FACEWASH",
+          "item": "Face Wash",
+          "description": "Facial cleanser (travel size for carry-on)",
+          "item_symbol": "drop.triangle.fill",
+          "criticality": "important",
+          "display_group": "basic_toiletries",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-MOISTURIZER": {
+          "item_id": "PER-MOISTURIZER",
+          "item": "Moisturizer",
+          "description": "Face/body moisturizer (travel size for carry-on)",
+          "item_symbol": "drop.fill",
+          "criticality": "important",
+          "display_group": "basic_toiletries",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-DEODORANT": {
+          "item_id": "PER-DEODORANT",
+          "item": "Deodorant",
+          "description": "Deodorant or antiperspirant",
+          "item_symbol": "wind",
+          "criticality": "mandatory",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-SOLID-DEODORANT": {
+          "item_id": "PER-SOLID-DEODORANT",
+          "item": "Solid Deodorant (Stick)",
+          "description": "Solid stick deodorant (TSA-friendly, no liquid restrictions)",
+          "item_symbol": "wind",
+          "criticality": "mandatory",
+          "flags": [
+            "tsa_unrestricted",
+            "toiletries"
+          ]
+        },
+        "PER-SHAMPOO": {
+          "item_id": "PER-SHAMPOO",
+          "item": "Shampoo",
+          "description": "Shampoo (travel size or use hotel)",
+          "item_symbol": "drop.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-CONDITIONER": {
+          "item_id": "PER-CONDITIONER",
+          "item": "Conditioner",
+          "description": "Hair conditioner (travel size or use hotel)",
+          "item_symbol": "drop.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-BODYWASH": {
+          "item_id": "PER-BODYWASH",
+          "item": "Body Wash/Soap",
+          "description": "Body wash or soap (travel size or use hotel)",
+          "item_symbol": "drop.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-SUNSCREEN": {
+          "item_id": "PER-SUNSCREEN",
+          "item": "Sunscreen",
+          "description": "SPF 30+ sunscreen",
+          "item_symbol": "sun.max.fill",
+          "criticality": "important",
+          "flags": [
+            "tsa_liquid",
+            "sun_protection"
+          ]
+        },
+        "PER-RAZOR": {
+          "item_id": "PER-RAZOR",
+          "item": "Razor",
+          "description": "Disposable or electric razor",
+          "item_symbol": "scissors",
+          "criticality": "nice_to_have"
+        },
+        "PER-COSMETICS": {
+          "item_id": "PER-COSMETICS",
+          "item": "Cosmetics/Makeup",
+          "description": "Personal cosmetics and makeup items",
+          "item_symbol": "paintbrush.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-CONTACTS": {
+          "item_id": "PER-CONTACTS",
+          "item": "Contact Lenses/Solution",
+          "description": "Contact lenses and solution (TSA exempt)",
+          "item_symbol": "eye.fill",
+          "criticality": "important",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "PER-GLASSES": {
+          "item_id": "PER-GLASSES",
+          "item": "Eyeglasses/Sunglasses",
+          "description": "Prescription glasses or sunglasses",
+          "item_symbol": "eyeglasses",
+          "criticality": "important"
+        },
+        "PER-FEMININE": {
+          "item_id": "PER-FEMININE",
+          "item": "Feminine Hygiene Products",
+          "description": "Tampons, pads, or menstrual cup",
+          "item_symbol": "heart.fill",
+          "criticality": "important"
+        },
+        "PER-TOWEL": {
+          "item_id": "PER-TOWEL",
+          "item": "Quick-Dry Towel",
+          "description": "Compact microfiber travel towel",
+          "item_symbol": "rectangle.fill",
+          "criticality": "nice_to_have"
+        },
+        "PER-COTTON-SWABS": {
+          "item_id": "PER-COTTON-SWABS",
+          "item": "Cotton Swabs",
+          "description": "Cotton swabs for personal care",
+          "item_symbol": "circle.grid.2x2.fill",
+          "criticality": "recommended"
+        },
+        "PER-DENTAL-FLOSS": {
+          "item_id": "PER-DENTAL-FLOSS",
+          "item": "Dental Floss",
+          "description": "Dental floss for oral hygiene",
+          "item_symbol": "line.3.horizontal",
+          "criticality": "recommended"
+        },
+        "PER-DRY-SHAMPOO": {
+          "item_id": "PER-DRY-SHAMPOO",
+          "item": "Dry Shampoo",
+          "description": "Dry shampoo for hair freshness",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-TISSUES": {
+          "item_id": "PER-TISSUES",
+          "item": "Facial Tissues",
+          "description": "Facial tissues",
+          "item_symbol": "square.stack.fill",
+          "criticality": "recommended"
+        },
+        "PER-HAIR-BRUSH": {
+          "item_id": "PER-HAIR-BRUSH",
+          "item": "Hair Brush / Comb",
+          "description": "Hair brush or comb",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-HAIR-PRODUCTS": {
+          "item_id": "PER-HAIR-PRODUCTS",
+          "item": "Hair Styling Products",
+          "description": "Hair styling products (gel, mousse, etc.)",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-HAIR-TIES": {
+          "item_id": "PER-HAIR-TIES",
+          "item": "Hair Ties / Clips",
+          "description": "Hair ties and clips",
+          "item_symbol": "circle.grid.3x3.fill",
+          "criticality": "recommended"
+        },
+        "PER-HAND-CREAM": {
+          "item_id": "PER-HAND-CREAM",
+          "item": "Hand Cream",
+          "description": "Hand cream for dry skin",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-CONTACT-CASE": {
+          "item_id": "PER-CONTACT-CASE",
+          "item": "Contact Lens Case",
+          "description": "Contact lens case",
+          "item_symbol": "eye.fill",
+          "criticality": "recommended"
+        },
+        "PER-LIP-BALM": {
+          "item_id": "PER-LIP-BALM",
+          "item": "Lip Balm",
+          "description": "Lip balm or chapstick",
+          "item_symbol": "lips.fill",
+          "criticality": "recommended"
+        },
+        "PER-MOUTHWASH": {
+          "item_id": "PER-MOUTHWASH",
+          "item": "Mouthwash (Travel Size)",
+          "description": "Travel-size mouthwash",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-NAIL-CLIPPER": {
+          "item_id": "PER-NAIL-CLIPPER",
+          "item": "Nail Clippers",
+          "description": "Nail clippers",
+          "item_symbol": "scissors",
+          "criticality": "recommended"
+        },
+        "PER-NAIL-FILE": {
+          "item_id": "PER-NAIL-FILE",
+          "item": "Nail File",
+          "description": "Nail file",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-SHAVE-CREAM": {
+          "item_id": "PER-SHAVE-CREAM",
+          "item": "Shaving Cream (Travel Size)",
+          "description": "Travel-size shaving cream",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-TOOTHPASTE-TABS": {
+          "item_id": "PER-TOOTHPASTE-TABS",
+          "item": "Toothpaste Tabs",
+          "description": "Toothpaste tablets (TSA-friendly)",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-TWEEZERS": {
+          "item_id": "PER-TWEEZERS",
+          "item": "Tweezers",
+          "description": "Tweezers for personal grooming",
+          "item_symbol": "arrow.up.and.down.and.arrow.left.and.right",
+          "criticality": "recommended"
+        },
+        "PER-WET-WIPES": {
+          "item_id": "PER-WET-WIPES",
+          "item": "Wet Wipes",
+          "description": "Wet wipes for cleaning",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-JEWELRY": {
+          "item_id": "PER-JEWELRY",
+          "item": "Jewelry",
+          "description": "Jewelry and accessories",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-WATCH": {
+          "item_id": "PER-WATCH",
+          "item": "Watch",
+          "description": "Wristwatch or smartwatch",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "PER-MICROFIBER-TOWEL": {
+          "item_id": "PER-MICROFIBER-TOWEL",
+          "item": "Microfiber Towel",
+          "description": "Compact microfiber towel",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        }
+      }
+    },
+    "ELE": {
+      "category": "Electronics",
+      "description": "Electronic devices and accessories",
+      "items": {
+        "ELE-PHONE-HANDSET": {
+          "item_id": "ELE-PHONE-HANDSET",
+          "item": "Phone",
+          "description": "Primary mobile phone",
+          "item_symbol": "iphone",
+          "criticality": "mandatory",
+          "display_group": "phone_essentials"
+        },
+        "ELE-PHONE-CHARGER": {
+          "item_id": "ELE-PHONE-CHARGER",
+          "item": "Phone Charger",
+          "description": "Wall charger/charging brick",
+          "item_symbol": "bolt.fill",
+          "criticality": "mandatory",
+          "display_group": "phone_essentials"
+        },
+        "ELE-PHONE-CABLE": {
+          "item_id": "ELE-PHONE-CABLE",
+          "item": "Phone Charging Cable",
+          "description": "USB-C or Lightning cable",
+          "item_symbol": "cable.connector",
+          "criticality": "mandatory",
+          "display_group": "phone_essentials"
+        },
+        "ELE-LAPTOP-DEVICE": {
+          "item_id": "ELE-LAPTOP-DEVICE",
+          "item": "Laptop/Tablet",
+          "description": "Laptop or tablet computer",
+          "item_symbol": "laptopcomputer",
+          "criticality": "mandatory",
+          "display_group": "laptop_essentials"
+        },
+        "ELE-LAPTOP-CHARGER": {
+          "item_id": "ELE-LAPTOP-CHARGER",
+          "item": "Laptop Charger",
+          "description": "Power adapter for laptop/tablet",
+          "item_symbol": "bolt.fill",
+          "criticality": "mandatory",
+          "display_group": "laptop_essentials"
+        },
+        "ELE-LAPTOP-CABLE": {
+          "item_id": "ELE-LAPTOP-CABLE",
+          "item": "Laptop Charging Cable",
+          "description": "Charging/power cable for laptop",
+          "item_symbol": "cable.connector",
+          "criticality": "mandatory",
+          "display_group": "laptop_essentials"
+        },
+        "ELE-CAM-BODY": {
+          "item_id": "ELE-CAM-BODY",
+          "item": "Camera Body",
+          "description": "Digital camera body",
+          "item_symbol": "camera.fill",
+          "criticality": "nice_to_have",
+          "display_group": "camera_gear"
+        },
+        "ELE-CAM-MEM": {
+          "item_id": "ELE-CAM-MEM",
+          "item": "Memory Card",
+          "description": "SD or CFexpress memory card",
+          "item_symbol": "sdcard.fill",
+          "criticality": "nice_to_have",
+          "display_group": "camera_gear"
+        },
+        "ELE-CAM-BATT": {
+          "item_id": "ELE-CAM-BATT",
+          "item": "Camera Battery",
+          "description": "Spare rechargeable battery",
+          "item_symbol": "battery.100",
+          "criticality": "nice_to_have",
+          "display_group": "camera_gear",
+          "flags": [
+            "lithium_battery"
+          ],
+          "placement": "carry_on_only"
+        },
+        "ELE-CAM-CHARGER": {
+          "item_id": "ELE-CAM-CHARGER",
+          "item": "Camera Battery Charger",
+          "description": "Charger for camera batteries",
+          "item_symbol": "bolt.fill",
+          "criticality": "nice_to_have",
+          "display_group": "camera_gear"
+        },
+        "ELE-POWER": {
+          "item_id": "ELE-POWER",
+          "item": "Portable Power Bank",
+          "description": "External battery pack (must be in carry-on)",
+          "item_symbol": "battery.100.bolt",
+          "criticality": "nice_to_have",
+          "flags": [
+            "lithium_battery"
+          ],
+          "placement": "carry_on_only"
+        },
+        "ELE-ADAPT": {
+          "item_id": "ELE-ADAPT",
+          "item": "Power Adapter",
+          "description": "International power adapter/converter",
+          "item_symbol": "powerplug.fill",
+          "criticality": "important"
+        },
+        "ELE-HEADPHONES": {
+          "item_id": "ELE-HEADPHONES",
+          "item": "Headphones/Earbuds",
+          "description": "Headphones or wireless earbuds",
+          "item_symbol": "headphones",
+          "criticality": "nice_to_have"
+        },
+        "ELE-WATCH": {
+          "item_id": "ELE-WATCH",
+          "item": "Smart Watch",
+          "description": "Smart watch with charger",
+          "item_symbol": "applewatch",
+          "criticality": "nice_to_have"
+        },
+        "ELE-KINDLE": {
+          "item_id": "ELE-KINDLE",
+          "item": "E-Reader/Tablet",
+          "description": "E-reader or entertainment tablet",
+          "item_symbol": "book.fill",
+          "criticality": "nice_to_have"
+        },
+        "ELE-AIRTAG": {
+          "item_id": "ELE-AIRTAG",
+          "item": "AirTag / Luggage Tracker",
+          "description": "AirTag or luggage tracker device",
+          "item_symbol": "dot.radiowaves.left.and.right",
+          "criticality": "recommended"
+        },
+        "ELE-BLUE-LIGHT": {
+          "item_id": "ELE-BLUE-LIGHT",
+          "item": "Blue-Light Blocking Glasses",
+          "description": "Blue-light blocking glasses for screens",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-BT-SPEAKER": {
+          "item_id": "ELE-BT-SPEAKER",
+          "item": "Bluetooth Speaker (Portable)",
+          "description": "Portable Bluetooth speaker",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-CABLE-ORG": {
+          "item_id": "ELE-CABLE-ORG",
+          "item": "Cable Organizer",
+          "description": "Cable organizer pouch",
+          "item_symbol": "cable.connector",
+          "criticality": "recommended"
+        },
+        "ELE-CAM-LENS": {
+          "item_id": "ELE-CAM-LENS",
+          "item": "Camera Lens",
+          "description": "Additional camera lens",
+          "item_symbol": "camera.aperture",
+          "criticality": "recommended"
+        },
+        "ELE-CAM-CLEAN": {
+          "item_id": "ELE-CAM-CLEAN",
+          "item": "Camera Lens Cleaning Kit",
+          "description": "Camera lens cleaning kit",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-CABLES-EXTRA": {
+          "item_id": "ELE-CABLES-EXTRA",
+          "item": "Extra Charging Cables",
+          "description": "Extra charging cables for devices",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-HDMI": {
+          "item_id": "ELE-HDMI",
+          "item": "HDMI / USB Adapter",
+          "description": "HDMI or USB adapter",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-HEADPHONES-NC": {
+          "item_id": "ELE-HEADPHONES-NC",
+          "item": "Noise-Canceling Headphones",
+          "description": "Noise-canceling headphones",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-HEADPHONES-WIRE": {
+          "item_id": "ELE-HEADPHONES-WIRE",
+          "item": "Wired Headphones",
+          "description": "Wired headphones (backup)",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-HDD": {
+          "item_id": "ELE-HDD",
+          "item": "Portable Hard Drive / USB Drive",
+          "description": "Portable hard drive or USB drive",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-LAPTOP-SLEEVE": {
+          "item_id": "ELE-LAPTOP-SLEEVE",
+          "item": "Laptop Sleeve",
+          "description": "Protective laptop sleeve",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-POWER-STRIP": {
+          "item_id": "ELE-POWER-STRIP",
+          "item": "Power Strip (Travel-Sized)",
+          "description": "Travel-sized power strip",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-TABLET-STAND": {
+          "item_id": "ELE-TABLET-STAND",
+          "item": "Tablet Stand / Keyboard",
+          "description": "Tablet stand or keyboard",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-ADAPTER-UNIV": {
+          "item_id": "ELE-ADAPTER-UNIV",
+          "item": "Universal Travel Adapter",
+          "description": "Universal travel power adapter",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-PHONE-POUCH": {
+          "item_id": "ELE-PHONE-POUCH",
+          "item": "Waterproof Phone Pouch",
+          "description": "Waterproof phone pouch",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-WATCH-STRAP": {
+          "item_id": "ELE-WATCH-STRAP",
+          "item": "Waterproof Watch Strap",
+          "description": "Waterproof watch strap",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ELE-BATTERY-CASE": {
+          "item_id": "ELE-BATTERY-CASE",
+          "item": "Battery Storage Case",
+          "description": "Battery storage case to prevent short circuit (TSA safety requirement)",
+          "item_symbol": "battery.100",
+          "criticality": "important",
+          "flags": [
+            "tsa_safety",
+            "electronics"
+          ],
+          "placement": "carry_on"
+        }
+      }
+    },
+    "MED": {
+      "category": "Medical & Health",
+      "description": "Medications and medical supplies",
+      "items": {
+        "MED-RX": {
+          "item_id": "MED-RX",
+          "item": "Prescription Medications",
+          "description": "Your prescription meds (in original containers)",
+          "item_symbol": "pill.fill",
+          "criticality": "mandatory"
+        },
+        "MED-OTC": {
+          "item_id": "MED-OTC",
+          "item": "OTC Medications",
+          "description": "Pain relief, allergy meds, antacids, etc.",
+          "item_symbol": "pills.fill",
+          "criticality": "important"
+        },
+        "MED-FIRSTAID": {
+          "item_id": "MED-FIRSTAID",
+          "item": "First Aid Kit",
+          "description": "Bandages, antiseptic wipes, gauze, etc.",
+          "item_symbol": "cross.case.fill",
+          "criticality": "nice_to_have"
+        },
+        "MED-THERMOMETER": {
+          "item_id": "MED-THERMOMETER",
+          "item": "Thermometer",
+          "description": "Digital thermometer",
+          "item_symbol": "thermometer",
+          "criticality": "nice_to_have"
+        },
+        "MED-MASK": {
+          "item_id": "MED-MASK",
+          "item": "Face Masks",
+          "description": "Disposable or cloth face masks",
+          "item_symbol": "facemask.fill",
+          "criticality": "important"
+        },
+        "MED-SANITIZER": {
+          "item_id": "MED-SANITIZER",
+          "item": "Hand Sanitizer",
+          "description": "Hand sanitizer (≤3.4oz for carry-on)",
+          "item_symbol": "hands.sparkles.fill",
+          "criticality": "important",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "MED-VITAMINS": {
+          "item_id": "MED-VITAMINS",
+          "item": "Vitamins/Supplements",
+          "description": "Daily vitamins or supplements",
+          "item_symbol": "capsule.fill",
+          "criticality": "nice_to_have"
+        },
+        "MED-INSECT": {
+          "item_id": "MED-INSECT",
+          "item": "Insect Repellent",
+          "description": "Bug spray or repellent wipes",
+          "item_symbol": "ant.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "tsa_liquid"
+          ]
+        },
+        "MED-ALLERGY": {
+          "item_id": "MED-ALLERGY",
+          "item": "Allergy Medication",
+          "description": "Allergy medication (antihistamines)",
+          "item_symbol": "allergens",
+          "criticality": "recommended"
+        },
+        "MED-ALTITUDE": {
+          "item_id": "MED-ALTITUDE",
+          "item": "Altitude Sickness Medication",
+          "description": "Altitude sickness medication",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-ANTIBAC-OINT": {
+          "item_id": "MED-ANTIBAC-OINT",
+          "item": "Antibacterial Ointment",
+          "description": "Antibacterial ointment",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-ANTISEPTIC": {
+          "item_id": "MED-ANTISEPTIC",
+          "item": "Antiseptic Wipes",
+          "description": "Antiseptic wipes",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-BANDAIDS": {
+          "item_id": "MED-BANDAIDS",
+          "item": "Band-Aids",
+          "description": "Adhesive bandages (Band-Aids)",
+          "item_symbol": "bandage.fill",
+          "criticality": "recommended"
+        },
+        "MED-EYE-DROPS": {
+          "item_id": "MED-EYE-DROPS",
+          "item": "Compression Eye Drops",
+          "description": "Eye drops for dry eyes",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-EPIPEN": {
+          "item_id": "MED-EPIPEN",
+          "item": "EpiPen / Allergy Injector",
+          "description": "EpiPen or allergy injector",
+          "item_symbol": "syringe.fill",
+          "criticality": "recommended"
+        },
+        "MED-GAUZE": {
+          "item_id": "MED-GAUZE",
+          "item": "Gauze",
+          "description": "Medical gauze",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-HYDRATION": {
+          "item_id": "MED-HYDRATION",
+          "item": "Hydration Tablets",
+          "description": "Electrolyte/hydration tablets",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-IMMUNITY": {
+          "item_id": "MED-IMMUNITY",
+          "item": "Immunity Supplements",
+          "description": "Immunity boost supplements",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-KNEE-BRACE": {
+          "item_id": "MED-KNEE-BRACE",
+          "item": "Knee Brace / Support",
+          "description": "Knee brace or support",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-ALERT": {
+          "item_id": "MED-ALERT",
+          "item": "Medical Alert Bracelet",
+          "description": "Medical alert bracelet",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-MOTION": {
+          "item_id": "MED-MOTION",
+          "item": "Motion Sickness Medication",
+          "description": "Motion sickness medication",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-PAIN": {
+          "item_id": "MED-PAIN",
+          "item": "OTC Pain Relievers",
+          "description": "Over-the-counter pain relievers",
+          "item_symbol": "pills.fill",
+          "criticality": "recommended"
+        },
+        "MED-PILL-ORG": {
+          "item_id": "MED-PILL-ORG",
+          "item": "Refillable Pill Organizer",
+          "description": "Refillable pill organizer",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-SLEEP-AID": {
+          "item_id": "MED-SLEEP-AID",
+          "item": "Sleep Aid (Melatonin)",
+          "description": "Sleep aid (melatonin)",
+          "item_symbol": "moon.zzz.fill",
+          "criticality": "recommended"
+        },
+        "MED-NECK-COLLAR": {
+          "item_id": "MED-NECK-COLLAR",
+          "item": "Neck Support Collar",
+          "description": "Neck support collar for travel",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-MASKS-FACE": {
+          "item_id": "MED-MASKS-FACE",
+          "item": "Masks",
+          "description": "Face masks (medical or N95)",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-EAR-PLUGS": {
+          "item_id": "MED-EAR-PLUGS",
+          "item": "Ear Pressure Relief Earplugs",
+          "description": "Earplugs for ear pressure relief",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "MED-BABY-FORMULA": {
+          "item_id": "MED-BABY-FORMULA",
+          "item": "Baby Formula / Breast Milk",
+          "description": "Baby formula or breast milk (TSA medical exemption - any quantity allowed)",
+          "item_symbol": "drop.fill",
+          "criticality": "mandatory",
+          "flags": [
+            "medical_exemption",
+            "tsa_liquid_exempt",
+            "children"
+          ],
+          "placement": "carry_on"
+        }
+      }
+    },
+    "TRV": {
+      "category": "Travel Essentials",
+      "description": "Travel accessories and essentials",
+      "items": {
+        "TRV-LUGGAGE": {
+          "item_id": "TRV-LUGGAGE",
+          "item": "Luggage/Suitcase",
+          "description": "Main suitcase or travel bag",
+          "item_symbol": "suitcase.fill",
+          "criticality": "mandatory"
+        },
+        "TRV-BACKPACK": {
+          "item_id": "TRV-BACKPACK",
+          "item": "Backpack/Daypack",
+          "description": "Small backpack or personal item",
+          "item_symbol": "backpack.fill",
+          "criticality": "important"
+        },
+        "TRV-WALLET": {
+          "item_id": "TRV-WALLET",
+          "item": "Wallet",
+          "description": "Wallet with cards and cash",
+          "item_symbol": "creditcard.fill",
+          "criticality": "mandatory"
+        },
+        "TRV-CASH": {
+          "item_id": "TRV-CASH",
+          "item": "Cash/Currency",
+          "description": "Local currency or USD",
+          "item_symbol": "dollarsign.circle.fill",
+          "criticality": "important"
+        },
+        "TRV-CARD": {
+          "item_id": "TRV-CARD",
+          "item": "Credit/Debit Cards",
+          "description": "Payment cards (notify bank of travel)",
+          "item_symbol": "creditcard.fill",
+          "criticality": "mandatory"
+        },
+        "TRV-LOCKS": {
+          "item_id": "TRV-LOCKS",
+          "item": "TSA Locks",
+          "description": "TSA-approved luggage locks",
+          "item_symbol": "lock.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-TAGS": {
+          "item_id": "TRV-TAGS",
+          "item": "Luggage Tags",
+          "description": "Luggage identification tags",
+          "item_symbol": "tag.fill",
+          "criticality": "important"
+        },
+        "TRV-PILLOW": {
+          "item_id": "TRV-PILLOW",
+          "item": "Travel Pillow",
+          "description": "Neck pillow for flights",
+          "item_symbol": "moon.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-BLANKET": {
+          "item_id": "TRV-BLANKET",
+          "item": "Travel Blanket",
+          "description": "Compact travel blanket",
+          "item_symbol": "rectangle.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-EYEMASK": {
+          "item_id": "TRV-EYEMASK",
+          "item": "Eye Mask",
+          "description": "Sleep mask for flights",
+          "item_symbol": "eye.slash.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-EARPLUGS": {
+          "item_id": "TRV-EARPLUGS",
+          "item": "Earplugs",
+          "description": "Noise-blocking earplugs",
+          "item_symbol": "ear.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-WATER": {
+          "item_id": "TRV-WATER",
+          "item": "Reusable Water Bottle",
+          "description": "Empty reusable bottle (fill after security)",
+          "item_symbol": "drop.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-SNACKS": {
+          "item_id": "TRV-SNACKS",
+          "item": "Travel Snacks",
+          "description": "Non-perishable snacks for travel",
+          "item_symbol": "leaf.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-UMBRELLA": {
+          "item_id": "TRV-UMBRELLA",
+          "item": "Compact Umbrella",
+          "description": "Small folding umbrella",
+          "item_symbol": "umbrella.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "weather",
+            "rain"
+          ]
+        },
+        "TRV-LAUNDRY": {
+          "item_id": "TRV-LAUNDRY",
+          "item": "Laundry Bag",
+          "description": "Bag for dirty clothes",
+          "item_symbol": "bag.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-COMPRESS": {
+          "item_id": "TRV-COMPRESS",
+          "item": "Packing Cubes",
+          "description": "Packing cubes or compression bags",
+          "item_symbol": "cube.fill",
+          "criticality": "nice_to_have"
+        },
+        "TRV-BEACH-TOWEL": {
+          "item_id": "TRV-BEACH-TOWEL",
+          "item": "Beach Towel (Compact)",
+          "description": "Compact beach towel",
+          "item_symbol": "rectangle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-BINOCULAR-CLOTH": {
+          "item_id": "TRV-BINOCULAR-CLOTH",
+          "item": "Binocular Cleaning Cloth",
+          "description": "Cleaning cloth for binoculars/glasses",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-CARABINER": {
+          "item_id": "TRV-CARABINER",
+          "item": "Carabiner Clips",
+          "description": "Carabiner clips for attaching items",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-CLOTHESLINE": {
+          "item_id": "TRV-CLOTHESLINE",
+          "item": "Clothesline / Travel Washing Line",
+          "description": "Travel clothesline for drying",
+          "item_symbol": "line.diagonal",
+          "criticality": "recommended"
+        },
+        "TRV-SHOPPING-BAG": {
+          "item_id": "TRV-SHOPPING-BAG",
+          "item": "Collapsible Shopping Bag",
+          "description": "Collapsible reusable shopping bag",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-DAY-SLING": {
+          "item_id": "TRV-DAY-SLING",
+          "item": "Day Sling / Crossbody Bag",
+          "description": "Day sling or crossbody bag",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-DIRTY-POUCH": {
+          "item_id": "TRV-DIRTY-POUCH",
+          "item": "Dirty Clothes Pouch",
+          "description": "Pouch for dirty clothes",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-DRY-BAG": {
+          "item_id": "TRV-DRY-BAG",
+          "item": "Dry Bag",
+          "description": "Waterproof dry bag",
+          "item_symbol": "bag.fill.badge.questionmark",
+          "criticality": "recommended"
+        },
+        "TRV-DRY-BAG-SM": {
+          "item_id": "TRV-DRY-BAG-SM",
+          "item": "Small Dry Bag",
+          "description": "Small waterproof dry bag",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-DUCT-TAPE": {
+          "item_id": "TRV-DUCT-TAPE",
+          "item": "Duct Tape (Small Roll)",
+          "description": "Small roll of duct tape",
+          "item_symbol": "bandage.fill",
+          "criticality": "recommended"
+        },
+        "TRV-TOTE": {
+          "item_id": "TRV-TOTE",
+          "item": "Foldable Tote Bag",
+          "description": "Foldable tote bag",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-FOOT-HAMMOCK": {
+          "item_id": "TRV-FOOT-HAMMOCK",
+          "item": "Foot Hammock",
+          "description": "Airplane foot hammock",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-CURRENCY": {
+          "item_id": "TRV-CURRENCY",
+          "item": "Local Currency",
+          "description": "Local currency for destination",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-LUGGAGE-SCALE": {
+          "item_id": "TRV-LUGGAGE-SCALE",
+          "item": "Luggage Scale",
+          "description": "Portable luggage scale",
+          "item_symbol": "scalemass.fill",
+          "criticality": "recommended"
+        },
+        "TRV-PACKING-FOLDER": {
+          "item_id": "TRV-PACKING-FOLDER",
+          "item": "Packing Folder",
+          "description": "Packing folder for organization",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-PEN": {
+          "item_id": "TRV-PEN",
+          "item": "Pen",
+          "description": "Pen for forms and writing",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-CARDS": {
+          "item_id": "TRV-CARDS",
+          "item": "Playing Cards",
+          "description": "Playing cards for entertainment",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-SPRAY-BOTTLE": {
+          "item_id": "TRV-SPRAY-BOTTLE",
+          "item": "Refillable Travel Spray Bottle",
+          "description": "Refillable spray bottle",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-ZIPLOCK": {
+          "item_id": "TRV-ZIPLOCK",
+          "item": "Resealable Plastic Bags",
+          "description": "Resealable plastic bags (Zip-Lock)",
+          "item_symbol": "bag.fill",
+          "criticality": "recommended"
+        },
+        "TRV-CUTLERY": {
+          "item_id": "TRV-CUTLERY",
+          "item": "Reusable Cutlery Set",
+          "description": "Reusable travel cutlery set",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-SAFETY-PINS": {
+          "item_id": "TRV-SAFETY-PINS",
+          "item": "Safety Pins",
+          "description": "Safety pins for emergencies",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-SLEEP-LINER": {
+          "item_id": "TRV-SLEEP-LINER",
+          "item": "Sleeping Bag Liner",
+          "description": "Sleeping bag liner for hostels",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-STAIN": {
+          "item_id": "TRV-STAIN",
+          "item": "Stain Remover Pen",
+          "description": "Stain remover pen",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-LAUNDRY-SHEETS": {
+          "item_id": "TRV-LAUNDRY-SHEETS",
+          "item": "Travel Laundry Detergent Sheets",
+          "description": "Travel laundry detergent sheets",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-STEAMER": {
+          "item_id": "TRV-STEAMER",
+          "item": "Travel Clothes Steamer",
+          "description": "Travel clothes steamer",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-MONEY-BELT": {
+          "item_id": "TRV-MONEY-BELT",
+          "item": "Waist Pack / Money Belt",
+          "description": "Waist pack or money belt for security",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-ZIPLOCK-BAGS": {
+          "item_id": "TRV-ZIPLOCK-BAGS",
+          "item": "Zip-Lock Bags",
+          "description": "Zip-lock bags (various sizes)",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "TRV-TSA-QUART-BAG": {
+          "item_id": "TRV-TSA-QUART-BAG",
+          "item": "TSA Quart-Size Liquids Bag",
+          "description": "TSA-compliant clear quart-size bag for liquids (3-1-1 rule)",
+          "item_symbol": "bag.fill",
+          "criticality": "mandatory",
+          "flags": [
+            "tsa_required",
+            "carry_on_only"
+          ],
+          "placement": "carry_on"
+        },
+        "TRV-CHECKPOINT-FRIENDLY-BAG": {
+          "item_id": "TRV-CHECKPOINT-FRIENDLY-BAG",
+          "item": "TSA Checkpoint-Friendly Laptop Bag",
+          "description": "TSA checkpoint-friendly bag (laptop unfolds flat for X-ray)",
+          "item_symbol": "briefcase.fill",
+          "criticality": "nice_to_have",
+          "flags": [
+            "tsa_optimized",
+            "convenience"
+          ],
+          "placement": "carry_on"
+        },
+        "TRV-ICE-PACK": {
+          "item_id": "TRV-ICE-PACK",
+          "item": "Reusable Ice Pack",
+          "description": "Reusable ice pack (must be frozen solid for carry-on)",
+          "item_symbol": "snowflake",
+          "criticality": "recommended",
+          "flags": [
+            "tsa_conditional",
+            "medical_support"
+          ],
+          "placement": "carry_on"
+        }
+      }
+    },
+    "ACT": {
+      "category": "Activities & Recreation",
+      "description": "Activity-specific gear and recreation items",
+      "items": {
+        "ACT-HIKING-BOOTS": {
+          "item_id": "ACT-HIKING-BOOTS",
+          "item": "Hiking Boots",
+          "description": "Sturdy hiking boots or trail shoes",
+          "item_symbol": "figure.hiking",
+          "criticality": "important"
+        },
+        "ACT-HIKING-PACK": {
+          "item_id": "ACT-HIKING-PACK",
+          "item": "Hiking Backpack",
+          "description": "Day pack for hiking",
+          "item_symbol": "backpack.fill",
+          "criticality": "important"
+        },
+        "ACT-GYM": {
+          "item_id": "ACT-GYM",
+          "item": "Gym Clothes",
+          "description": "Workout clothes and shoes",
+          "item_symbol": "figure.run",
+          "criticality": "nice_to_have"
+        },
+        "ACT-YOGA": {
+          "item_id": "ACT-YOGA",
+          "item": "Yoga Mat",
+          "description": "Travel yoga mat",
+          "item_symbol": "figure.mind.and.body",
+          "criticality": "nice_to_have"
+        },
+        "ACT-BINOCULARS": {
+          "item_id": "ACT-BINOCULARS",
+          "item": "Binoculars",
+          "description": "Compact binoculars for wildlife/sightseeing",
+          "item_symbol": "binoculars.fill",
+          "criticality": "nice_to_have"
+        },
+        "ACT-SNORKEL": {
+          "item_id": "ACT-SNORKEL",
+          "item": "Snorkel Gear",
+          "description": "Mask, snorkel, and fins",
+          "item_symbol": "figure.pool.swim",
+          "criticality": "nice_to_have"
+        },
+        "ACT-BOOK": {
+          "item_id": "ACT-BOOK",
+          "item": "Books/Reading Material",
+          "description": "Physical books or magazines",
+          "item_symbol": "book.fill",
+          "criticality": "nice_to_have"
+        },
+        "ACT-JOURNAL": {
+          "item_id": "ACT-JOURNAL",
+          "item": "Journal/Notebook",
+          "description": "Travel journal and pen",
+          "item_symbol": "book.closed.fill",
+          "criticality": "nice_to_have"
+        },
+        "ACT-GAMES": {
+          "item_id": "ACT-GAMES",
+          "item": "Travel Games/Cards",
+          "description": "Playing cards or compact games",
+          "item_symbol": "gamecontroller.fill",
+          "criticality": "nice_to_have"
+        },
+        "ACT-BEACH-TOYS": {
+          "item_id": "ACT-BEACH-TOYS",
+          "item": "Beach Toys",
+          "description": "Beach toys for children",
+          "item_symbol": "beach.umbrella.fill",
+          "criticality": "recommended"
+        },
+        "ACT-BICYCLE": {
+          "item_id": "ACT-BICYCLE",
+          "item": "Bicycle Accessories",
+          "description": "Bicycle accessories (helmet, lock, etc.)",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ACT-CLIMBING": {
+          "item_id": "ACT-CLIMBING",
+          "item": "Climbing Gear",
+          "description": "Climbing gear (harness, carabiners, etc.)",
+          "item_symbol": "figure.climbing",
+          "criticality": "recommended"
+        },
+        "ACT-FISHING": {
+          "item_id": "ACT-FISHING",
+          "item": "Fishing Gear",
+          "description": "Fishing gear (rod, tackle, etc.)",
+          "item_symbol": "fish.fill",
+          "criticality": "recommended"
+        },
+        "ACT-SKI": {
+          "item_id": "ACT-SKI",
+          "item": "Ski / Snowboard Gear",
+          "description": "Ski or snowboard gear",
+          "item_symbol": "figure.skiing.downhill",
+          "criticality": "recommended"
+        },
+        "ACT-WORKOUT-BANDS": {
+          "item_id": "ACT-WORKOUT-BANDS",
+          "item": "Workout Resistance Bands",
+          "description": "Workout resistance bands",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        },
+        "ACT-SEWING": {
+          "item_id": "ACT-SEWING",
+          "item": "Sewing Kit",
+          "description": "Mini sewing kit for repairs",
+          "item_symbol": "circle.fill",
+          "criticality": "recommended"
+        }
+      }
+    }
+  }
+}

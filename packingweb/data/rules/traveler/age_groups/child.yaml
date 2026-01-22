@@ -1,0 +1,50 @@
+# Child traveler rules (ages 3-12)
+# Family: traveler
+# Priority: Medium (110-118)
+
+rules:
+- id: rule.demographic.age.child.entertainment.v1
+  family: traveler
+  priority: 118
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: child_care
+    evidence_type: expert_knowledge
+    context_keys:
+    - age
+    - special_needs
+  description: Children need entertainment for long trips
+  when:
+    any:
+    - field: context.age
+      operator: '>='
+      value: 3
+      and:
+      - field: context.age
+        operator: <=
+        value: 12
+    - field: facts
+      operator: contains_fact
+      value:
+        predicate: has_special_need
+        args:
+        - Children
+  then:
+    emit_items:
+    - item_id: TRV-COLORING-BOOKS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - child
+      - entertainment
+      - age_specific
+      reason: Child - coloring books and crayons for entertainment
+    - item_id: TRV-KIDS-TOYS
+      criticality: optional
+      placement: carry_on
+      flags:
+      - child
+      - entertainment
+      - age_specific
+      reason: Child - small toys or games for entertainment

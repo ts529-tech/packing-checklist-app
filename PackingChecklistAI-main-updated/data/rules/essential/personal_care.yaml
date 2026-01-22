@@ -1,0 +1,181 @@
+# Essential personal care items
+# Family: essential
+# Priority: Medium-High (145-170)
+
+rules:
+  # ========================================================================
+  # DENTAL CARE
+  # ========================================================================
+  - id: "rule.essentials.dental_care.v1"
+    family: "essential"
+    priority: 155
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+
+    description: "Dental floss for oral hygiene on multi-day trips"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 3
+
+    then:
+      emit_items:
+        - item_id: "PER-DENTAL-FLOSS"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "oral_care"]
+          reason: "Dental floss - essential for oral hygiene on multi-day trips"
+
+  # ========================================================================
+  # GROOMING ESSENTIALS
+  # ========================================================================
+  - id: "rule.essentials.grooming.v1"
+    family: "essential"
+    priority: 145
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+
+    description: "Basic grooming items for longer trips"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 5
+
+    then:
+      emit_items:
+        - item_id: "PER-NAIL-CLIPPER"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "grooming"]
+          reason: "Nail clippers - basic grooming for longer trips"
+
+        - item_id: "PER-HAIR-BRUSH"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["toiletries", "grooming"]
+          reason: "Hair brush/comb - daily grooming essential"
+
+  # ========================================================================
+  # CONTACT LENSES (User-specific - placeholder)
+  # ========================================================================
+  # NOTE: This rule is disabled by default. Enable when Stage 2 user profiles available.
+  - id: "rule.essentials.contacts.v1"
+    family: "essential"
+    priority: 170
+    confidence: 1.0
+    enabled: false  # Enable in Stage 2 with user profile
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "user_profile"
+      context_keys: ["duration_days"]
+      requires_user_profile: true  # Needs fact: wears_contacts
+
+    description: "Contact lenses for contact wearers (requires user profile)"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 1
+        # Future: Add condition for fact.wears_contacts when user profiles exist
+        # - field: "facts"
+        #   operator: "contains_fact"
+        #   value:
+        #     predicate: "wears_contacts"
+        #     args: [true]
+
+    then:
+      emit_items:
+        - item_id: "PER-CONTACTS"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["medical", "vision", "essential"]
+          reason: "Contact lenses - essential for vision correction"
+
+  # ========================================================================
+  # FEMININE HYGIENE (User-specific - placeholder)
+  # ========================================================================
+  # NOTE: This rule is disabled by default. Enable when Stage 2 user profiles available.
+  - id: "rule.essentials.feminine_hygiene.v1"
+    family: "essential"
+    priority: 170
+    confidence: 1.0
+    enabled: false  # Enable in Stage 2 with user profile
+
+    metadata:
+      generalization_class: "essential"
+      evidence_type: "user_profile"
+      context_keys: ["duration_days"]
+      requires_user_profile: true  # Needs fact: needs_feminine_products
+
+    description: "Feminine hygiene products (requires user profile)"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 1
+        # Future: Add condition for fact.needs_feminine_products when user profiles exist
+        # - field: "facts"
+        #   operator: "contains_fact"
+        #   value:
+        #     predicate: "needs_feminine_products"
+        #     args: [true]
+
+    then:
+      emit_items:
+        - item_id: "PER-FEMININE"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["toiletries", "hygiene", "essential"]
+          reason: "Feminine hygiene products essential for menstruating travelers"
+
+  # ========================================================================
+  # LIP BALM (Environmental conditions)
+  # ========================================================================
+  - id: "rule.comfort.lip_balm.v1"
+    family: "essential"
+    priority: 105
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "comfort"
+      evidence_type: "expert_knowledge"
+      context_keys: ["climate_zone", "temperature_f"]
+      parameterizable: true
+
+    description: "Lip balm for dry climate or cold weather"
+
+    when:
+      any:
+        - field: "context.climate_zone"
+          operator: "in"
+          value: ["arid", "desert", "polar"]
+        - field: "context.temperature_f"
+          operator: "<="
+          value: 40
+        - field: "context.temp_category"
+          operator: "in"
+          value: ["freezing", "cold"]
+
+    then:
+      emit_items:
+        - item_id: "PER-LIP-BALM"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["comfort", "toiletries"]
+          reason: "Lip balm - prevents chapped lips in dry/cold conditions"

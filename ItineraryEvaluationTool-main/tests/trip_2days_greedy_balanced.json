@@ -1,0 +1,65 @@
+{
+  "itinerary_id": "a4c3297a-be35-4720-bb3a-3f0c79ae1d08",
+  "places": [
+    {
+      "place_id": "LosAngeles-CA-US-3",
+      "place_name": "Santa Monica Pier",
+      "from_timestamp_sec": 1736960400,
+      "to_timestamp_sec": 1736967600,
+      "place_category": [
+        "amusement",
+        "beach",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-1",
+      "place_name": "The Getty Center",
+      "from_timestamp_sec": 1736968200,
+      "to_timestamp_sec": 1736979000,
+      "place_category": [
+        "culture",
+        "museum",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-27",
+      "place_name": "The Annenberg Space for Photography",
+      "from_timestamp_sec": 1736979900,
+      "to_timestamp_sec": 1736985300,
+      "place_category": [
+        "culture",
+        "museum"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-19",
+      "place_name": "Griffith Park",
+      "from_timestamp_sec": 1737046800,
+      "to_timestamp_sec": 1737061200,
+      "place_category": [
+        "culture",
+        "park",
+        "landmark"
+      ]
+    },
+    {
+      "place_id": "LosAngeles-CA-US-17",
+      "place_name": "La Brea Tar Pits and Museum",
+      "from_timestamp_sec": 1737062100,
+      "to_timestamp_sec": 1737069300,
+      "place_category": [
+        "culture",
+        "museum",
+        "history",
+        "landmark"
+      ]
+    }
+  ],
+  "planning_algo": "GREEDY",
+  "algo_version": "0.5-multiday-adapted",
+  "trip_start_date": "2025-01-15T09:00:00",
+  "days_requested": 2,
+  "note": "Trip planning with 2 day(s)"
+}

@@ -1,0 +1,308 @@
+# Duration-based packing optimization rules
+# Family: contextual_duration
+# Priority: Medium (100-130)
+
+rules:
+  # ========================================================================
+  # OVERNIGHT / SHORT TRIPS (1-2 days)
+  # ========================================================================
+  - id: "rule.duration.overnight.minimal_packing.v1"
+    family: "contextual_duration"
+    priority: 120
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days", "duration_category"]
+
+    description: "Overnight trips can skip many items"
+
+    when:
+      any:
+        - field: "context.duration_days"
+          operator: "<="
+          value: 1
+        - field: "context.duration_category"
+          operator: "=="
+          value: "overnight"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.overnight_minimal"
+
+  # ========================================================================
+  # WEEKEND TRIPS (2-4 days)
+  # ========================================================================
+  - id: "rule.duration.weekend.carry_on_sufficient.v1"
+    family: "contextual_duration"
+    priority: 118
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days", "duration_category", "luggage"]
+
+    description: "Weekend trips fit in carry-on luggage"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: "<="
+          value: 4
+        - field: "context.duration_category"
+          operator: "in"
+          value: ["weekend"]
+        - field: "context.luggage"
+          operator: "=="
+          value: "Carry-on"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.weekend_carry_on"
+
+  # ========================================================================
+  # WEEK-LONG TRIPS (5-7 days)
+  # ========================================================================
+  - id: "rule.duration.week.laundry_consideration.v1"
+    family: "contextual_duration"
+    priority: 125
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days", "luggage"]
+
+    description: "Week-long trips with light luggage need laundry plan"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 5
+        - field: "context.duration_days"
+          operator: "<="
+          value: 7
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-LAUNDRY"
+          criticality: "optional"
+          placement: "any"
+          flags: ["duration", "convenience"]
+          reason: "Week trip with light luggage - laundry bag for organizing dirty clothes"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.week_laundry_plan"
+
+  - id: "rule.duration.week.packing_cubes.v1"
+    family: "contextual_duration"
+    priority: 115
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days"]
+      parameterizable: true
+
+    description: "Longer trips benefit from packing organization"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 5
+
+    then:
+      emit_items:
+        - item_id: "TRV-COMPRESS"
+          criticality: "optional"
+          placement: "any"
+          flags: ["duration", "organization"]
+          reason: "Multi-day trip - packing cubes help organize and compress clothing"
+
+  # ========================================================================
+  # LONG TRIPS (8+ days)
+  # ========================================================================
+  - id: "rule.duration.long.checked_bag_consideration.v1"
+    family: "contextual_duration"
+    priority: 122
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days", "luggage"]
+
+    description: "Long trips may benefit from checked luggage"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 8
+        - field: "context.luggage"
+          operator: "=="
+          value: "Carry-on"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.long_trip_luggage"
+
+  - id: "rule.duration.long.extra_supplies.v1"
+    family: "contextual_duration"
+    priority: 128
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days"]
+
+    description: "Long trips need extra supplies and buffers"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 10
+
+    then:
+      emit_items:
+        - item_id: "MED-OTC"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["duration", "safety"]
+          reason: "Long trip - extra OTC meds for illness that may occur"
+
+        - item_id: "TRV-LAUNDRY"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["duration", "convenience"]
+          reason: "Long trip - laundry bag essential for managing dirty clothes"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.long_trip_prescription_buffer"
+
+  # ========================================================================
+  # EXTENDED STAYS (2+ weeks)
+  # ========================================================================
+  - id: "rule.duration.extended.local_purchases.v1"
+    family: "contextual_duration"
+    priority: 110
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days"]
+
+    description: "Extended stays can buy some items at destination"
+
+    when:
+      - field: "context.duration_days"
+        operator: ">="
+        value: 14
+
+    then:
+      # Task catalog references
+
+      emit_tasks:
+
+        - "task.extended_local_shopping"
+
+        - "task.extended_laundry_access"
+
+  # ========================================================================
+  # TRIP LENGTH vs LUGGAGE TYPE MISMATCHES
+  # ========================================================================
+  - id: "rule.duration.short_trip_checked_warning.v1"
+    family: "contextual_duration"
+    priority: 105
+    confidence: 0.6
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "common_sense"
+      context_keys: ["duration_days", "luggage"]
+
+    description: "Short trips rarely need checked luggage"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: "<="
+          value: 3
+        - field: "context.luggage"
+          operator: "=="
+          value: "Checked"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.short_trip_overpack_warning"
+
+  # ========================================================================
+  # SEASONAL DURATION CONSIDERATIONS
+  # ========================================================================
+  - id: "rule.duration.seasonal_clothing_rotation.v1"
+    family: "contextual_duration"
+    priority: 112
+    confidence: 0.65
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["duration_days", "temp_category"]
+
+    description: "Long trips in moderate climates can layer same items"
+
+    when:
+      all:
+        - field: "context.duration_days"
+          operator: ">="
+          value: 7
+        - field: "context.temp_category"
+          operator: "in"
+          value: ["mild", "warm"]
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.clothing_layering_strategy"

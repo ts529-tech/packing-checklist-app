@@ -1,0 +1,360 @@
+{
+  "version": "1.0",
+  "updated": "2024-12-23",
+  "description": "Country and destination metadata for travel context enrichment",
+  "destinations": {
+    "Iceland": {
+      "country": "Iceland",
+      "country_code": "IS",
+      "continent": "Europe",
+      "region": "Nordic",
+      "voltage": 230,
+      "frequency_hz": 50,
+      "plug_types": ["C", "F"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "Icelandic",
+      "english_widely_spoken": true,
+      "currency": "ISK",
+      "currency_name": "Icelandic Króna",
+      "capital": "Reykjavík",
+      "climate_zone": "subarctic",
+      "typical_weather": {
+        "winter": {"temp_f_low": 28, "temp_f_high": 36, "precip_prob": 0.7},
+        "spring": {"temp_f_low": 36, "temp_f_high": 48, "precip_prob": 0.6},
+        "summer": {"temp_f_low": 48, "temp_f_high": 57, "precip_prob": 0.5},
+        "fall": {"temp_f_low": 36, "temp_f_high": 46, "precip_prob": 0.7}
+      },
+      "special_considerations": [
+        "Weather changes rapidly - layers essential",
+        "Geothermal pools popular - bring swimwear",
+        "Northern lights viewing (winter)"
+      ]
+    },
+    "Japan": {
+      "country": "Japan",
+      "country_code": "JP",
+      "continent": "Asia",
+      "region": "East Asia",
+      "voltage": 100,
+      "frequency_hz": 50,
+      "plug_types": ["A", "B"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "Japanese",
+      "english_widely_spoken": false,
+      "currency": "JPY",
+      "currency_name": "Japanese Yen",
+      "capital": "Tokyo",
+      "climate_zone": "temperate",
+      "typical_weather": {
+        "winter": {"temp_f_low": 36, "temp_f_high": 50, "precip_prob": 0.3},
+        "spring": {"temp_f_low": 50, "temp_f_high": 68, "precip_prob": 0.4},
+        "summer": {"temp_f_low": 72, "temp_f_high": 86, "precip_prob": 0.5},
+        "fall": {"temp_f_low": 54, "temp_f_high": 70, "precip_prob": 0.4}
+      },
+      "special_considerations": [
+        "Cash still widely used - carry yen",
+        "Remove shoes indoors - easy-on shoes helpful",
+        "Typhoon season June-October",
+        "Cherry blossom season March-April"
+      ]
+    },
+    "India": {
+      "country": "India",
+      "country_code": "IN",
+      "continent": "Asia",
+      "region": "South Asia",
+      "voltage": 230,
+      "frequency_hz": 50,
+      "plug_types": ["C", "D", "M"],
+      "tap_water_safe": false,
+      "visa_required_us": true,
+      "visa_required_uk": true,
+      "primary_language": "Hindi",
+      "english_widely_spoken": true,
+      "currency": "INR",
+      "currency_name": "Indian Rupee",
+      "capital": "New Delhi",
+      "climate_zone": "tropical",
+      "typical_weather": {
+        "winter": {"temp_f_low": 50, "temp_f_high": 75, "precip_prob": 0.1},
+        "spring": {"temp_f_low": 70, "temp_f_high": 95, "precip_prob": 0.2},
+        "summer": {"temp_f_low": 80, "temp_f_high": 105, "precip_prob": 0.6},
+        "fall": {"temp_f_low": 68, "temp_f_high": 86, "precip_prob": 0.3}
+      },
+      "special_considerations": [
+        "E-visa required for US/UK travelers",
+        "Don't drink tap water - bring water purification",
+        "Modest dress recommended - cover shoulders/knees",
+        "Monsoon season June-September",
+        "Vaccinations recommended - consult doctor"
+      ]
+    },
+    "United Kingdom": {
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "continent": "Europe",
+      "region": "Western Europe",
+      "voltage": 230,
+      "frequency_hz": 50,
+      "plug_types": ["G"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "English",
+      "english_widely_spoken": true,
+      "currency": "GBP",
+      "currency_name": "British Pound",
+      "capital": "London",
+      "climate_zone": "temperate_oceanic",
+      "typical_weather": {
+        "winter": {"temp_f_low": 36, "temp_f_high": 46, "precip_prob": 0.6},
+        "spring": {"temp_f_low": 43, "temp_f_high": 57, "precip_prob": 0.5},
+        "summer": {"temp_f_low": 55, "temp_f_high": 72, "precip_prob": 0.4},
+        "fall": {"temp_f_low": 46, "temp_f_high": 59, "precip_prob": 0.6}
+      },
+      "special_considerations": [
+        "Rain common year-round - bring waterproof jacket",
+        "Unique plug type G - adapter essential",
+        "Contactless payment ubiquitous"
+      ]
+    },
+    "France": {
+      "country": "France",
+      "country_code": "FR",
+      "continent": "Europe",
+      "region": "Western Europe",
+      "voltage": 230,
+      "frequency_hz": 50,
+      "plug_types": ["C", "E"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "French",
+      "english_widely_spoken": false,
+      "currency": "EUR",
+      "currency_name": "Euro",
+      "capital": "Paris",
+      "climate_zone": "temperate",
+      "typical_weather": {
+        "winter": {"temp_f_low": 37, "temp_f_high": 46, "precip_prob": 0.5},
+        "spring": {"temp_f_low": 46, "temp_f_high": 64, "precip_prob": 0.4},
+        "summer": {"temp_f_low": 59, "temp_f_high": 77, "precip_prob": 0.3},
+        "fall": {"temp_f_low": 48, "temp_f_high": 63, "precip_prob": 0.5}
+      },
+      "special_considerations": [
+        "Learn basic French phrases - helpful",
+        "Walking shoes essential for cities",
+        "August is vacation month - crowds"
+      ]
+    },
+    "Mexico": {
+      "country": "Mexico",
+      "country_code": "MX",
+      "continent": "North America",
+      "region": "Central America",
+      "voltage": 127,
+      "frequency_hz": 60,
+      "plug_types": ["A", "B"],
+      "tap_water_safe": false,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "Spanish",
+      "english_widely_spoken": false,
+      "currency": "MXN",
+      "currency_name": "Mexican Peso",
+      "capital": "Mexico City",
+      "climate_zone": "tropical_subtropical",
+      "typical_weather": {
+        "winter": {"temp_f_low": 61, "temp_f_high": 79, "precip_prob": 0.2},
+        "spring": {"temp_f_low": 66, "temp_f_high": 86, "precip_prob": 0.2},
+        "summer": {"temp_f_low": 72, "temp_f_high": 88, "precip_prob": 0.6},
+        "fall": {"temp_f_low": 68, "temp_f_high": 82, "precip_prob": 0.5}
+      },
+      "special_considerations": [
+        "Don't drink tap water - bottled only",
+        "Sun protection essential",
+        "Hurricane season June-November (coastal areas)",
+        "Travel insurance recommended"
+      ]
+    },
+    "Australia": {
+      "country": "Australia",
+      "country_code": "AU",
+      "continent": "Oceania",
+      "region": "Australasia",
+      "voltage": 230,
+      "frequency_hz": 50,
+      "plug_types": ["I"],
+      "tap_water_safe": true,
+      "visa_required_us": true,
+      "visa_required_uk": true,
+      "primary_language": "English",
+      "english_widely_spoken": true,
+      "currency": "AUD",
+      "currency_name": "Australian Dollar",
+      "capital": "Canberra",
+      "climate_zone": "varied",
+      "typical_weather": {
+        "summer_dec_feb": {"temp_f_low": 65, "temp_f_high": 79, "precip_prob": 0.4},
+        "fall_mar_may": {"temp_f_low": 58, "temp_f_high": 72, "precip_prob": 0.3},
+        "winter_jun_aug": {"temp_f_low": 46, "temp_f_high": 63, "precip_prob": 0.4},
+        "spring_sep_nov": {"temp_f_low": 54, "temp_f_high": 72, "precip_prob": 0.3}
+      },
+      "special_considerations": [
+        "Seasons reversed (Southern Hemisphere)",
+        "Sun protection essential - UV index high",
+        "Unique plug type I - adapter required",
+        "ETA (electronic visa) required for US/UK"
+      ]
+    },
+    "Thailand": {
+      "country": "Thailand",
+      "country_code": "TH",
+      "continent": "Asia",
+      "region": "Southeast Asia",
+      "voltage": 220,
+      "frequency_hz": 50,
+      "plug_types": ["A", "B", "C"],
+      "tap_water_safe": false,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "Thai",
+      "english_widely_spoken": false,
+      "currency": "THB",
+      "currency_name": "Thai Baht",
+      "capital": "Bangkok",
+      "climate_zone": "tropical",
+      "typical_weather": {
+        "hot_season": {"temp_f_low": 77, "temp_f_high": 95, "precip_prob": 0.2},
+        "rainy_season": {"temp_f_low": 75, "temp_f_high": 88, "precip_prob": 0.8},
+        "cool_season": {"temp_f_low": 70, "temp_f_high": 88, "precip_prob": 0.1}
+      },
+      "special_considerations": [
+        "Don't drink tap water",
+        "Modest dress for temples - cover shoulders/knees",
+        "Monsoon season May-October",
+        "Remove shoes before entering homes/temples",
+        "Insect repellent recommended"
+      ]
+    },
+    "Canada": {
+      "country": "Canada",
+      "country_code": "CA",
+      "continent": "North America",
+      "region": "North America",
+      "voltage": 120,
+      "frequency_hz": 60,
+      "plug_types": ["A", "B"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "English",
+      "english_widely_spoken": true,
+      "currency": "CAD",
+      "currency_name": "Canadian Dollar",
+      "capital": "Ottawa",
+      "climate_zone": "varied_continental",
+      "typical_weather": {
+        "winter": {"temp_f_low": 5, "temp_f_high": 25, "precip_prob": 0.6},
+        "spring": {"temp_f_low": 32, "temp_f_high": 55, "precip_prob": 0.5},
+        "summer": {"temp_f_low": 59, "temp_f_high": 77, "precip_prob": 0.4},
+        "fall": {"temp_f_low": 37, "temp_f_high": 59, "precip_prob": 0.5}
+      },
+      "special_considerations": [
+        "Extreme cold in winter - serious insulation needed",
+        "Layer clothing for temperature swings",
+        "Same plugs as US - no adapter needed"
+      ]
+    },
+    "Miami": {
+      "country": "United States",
+      "country_code": "US",
+      "city": "Miami",
+      "state": "Florida",
+      "continent": "North America",
+      "region": "Southeast US",
+      "voltage": 120,
+      "frequency_hz": 60,
+      "plug_types": ["A", "B"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "English",
+      "english_widely_spoken": true,
+      "currency": "USD",
+      "currency_name": "US Dollar",
+      "climate_zone": "tropical_monsoon",
+      "typical_weather": {
+        "winter": {"temp_f_low": 65, "temp_f_high": 77, "precip_prob": 0.2},
+        "spring": {"temp_f_low": 72, "temp_f_high": 84, "precip_prob": 0.3},
+        "summer": {"temp_f_low": 77, "temp_f_high": 90, "precip_prob": 0.7},
+        "fall": {"temp_f_low": 73, "temp_f_high": 86, "precip_prob": 0.6}
+      },
+      "special_considerations": [
+        "Hurricane season June-November",
+        "Beach activities year-round",
+        "Sun protection essential",
+        "High humidity in summer"
+      ]
+    },
+    "New York": {
+      "country": "United States",
+      "country_code": "US",
+      "city": "New York",
+      "state": "New York",
+      "continent": "North America",
+      "region": "Northeast US",
+      "voltage": 120,
+      "frequency_hz": 60,
+      "plug_types": ["A", "B"],
+      "tap_water_safe": true,
+      "visa_required_us": false,
+      "visa_required_uk": false,
+      "primary_language": "English",
+      "english_widely_spoken": true,
+      "currency": "USD",
+      "currency_name": "US Dollar",
+      "climate_zone": "humid_continental",
+      "typical_weather": {
+        "winter": {"temp_f_low": 27, "temp_f_high": 39, "precip_prob": 0.5},
+        "spring": {"temp_f_low": 45, "temp_f_high": 64, "precip_prob": 0.5},
+        "summer": {"temp_f_low": 68, "temp_f_high": 84, "precip_prob": 0.4},
+        "fall": {"temp_f_low": 50, "temp_f_high": 66, "precip_prob": 0.4}
+      },
+      "special_considerations": [
+        "Extensive walking - comfortable shoes essential",
+        "Layer clothing for buildings vs outdoors",
+        "Winter can be very cold and snowy"
+      ]
+    }
+  },
+  "visa_requirements": {
+    "description": "Common visa requirements by nationality",
+    "us_passport": {
+      "visa_required": ["India", "Australia", "Russia", "China", "Vietnam", "Brazil"],
+      "visa_waiver": ["Canada", "Mexico", "UK", "France", "Germany", "Japan", "Iceland"],
+      "visa_on_arrival": ["Thailand", "Egypt", "Turkey"]
+    },
+    "uk_passport": {
+      "visa_required": ["India", "Australia", "Russia", "China", "Vietnam"],
+      "visa_waiver": ["USA", "Canada", "EU", "Japan", "Iceland"],
+      "visa_on_arrival": ["Thailand", "Egypt", "Turkey"]
+    }
+  },
+  "vaccination_recommendations": {
+    "routine": {
+      "description": "Routine vaccines recommended for all destinations",
+      "vaccines": ["MMR", "DPT", "Polio", "COVID-19"]
+    },
+    "by_region": {
+      "tropical_africa": ["Yellow Fever", "Typhoid", "Hepatitis A/B", "Malaria prophylaxis"],
+      "southeast_asia": ["Typhoid", "Hepatitis A/B", "Japanese Encephalitis"],
+      "south_america": ["Yellow Fever", "Typhoid", "Hepatitis A/B"],
+      "middle_east": ["Typhoid", "Hepatitis A/B"]
+    }
+  }
+}

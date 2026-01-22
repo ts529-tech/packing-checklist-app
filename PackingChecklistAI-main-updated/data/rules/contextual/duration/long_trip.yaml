@@ -1,0 +1,61 @@
+# Long trip duration rules (8+ days)
+# Family: contextual
+# Priority: Medium (115-130)
+
+rules:
+- id: rule.duration.long.checked_bag_consideration.v1
+  family: contextual
+  priority: 122
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - luggage
+  description: Long trips may benefit from checked luggage
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 8
+    - field: context.luggage
+      operator: ==
+      value: Carry-on
+  then:
+    emit_tasks:
+    - task.long_trip_luggage
+- id: rule.duration.long.extra_supplies.v1
+  family: contextual
+  priority: 128
+  confidence: 0.8
+  enabled: true
+  metadata:
+    generalization_class: safety
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+  description: Long trips need extra supplies and buffers
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 10
+  then:
+    emit_items:
+    - item_id: MED-OTC
+      criticality: recommended
+      placement: any
+      flags:
+      - duration
+      - safety
+      reason: Long trip - extra OTC meds for illness that may occur
+    - item_id: TRV-LAUNDRY
+      criticality: recommended
+      placement: any
+      flags:
+      - duration
+      - convenience
+      reason: Long trip - laundry bag essential for managing dirty clothes
+    emit_tasks:
+    - task.long_trip_prescription_buffer

@@ -1,0 +1,126 @@
+# TSA PreCheck optimization rules
+# Family: contextual_tsa_precheck
+# Priority: Medium (135-145)
+
+rules:
+  - id: "rule.tsa.precheck.expedited_screening.v1"
+    family: "contextual_tsa_precheck"
+    priority: 145
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["has_tsa_precheck", "luggage"]
+      parameterizable: false
+
+    description: "TSA PreCheck allows expedited screening with fewer restrictions"
+
+    when:
+      all:
+        - field: "context.has_tsa_precheck"
+          operator: "=="
+          value: true
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      emit_items:
+        - item_id: "DOC-GLOBAL-ENTRY-CARD"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["documents", "tsa_precheck", "expedited_screening"]
+          reason: "TSA PreCheck - bring Known Traveler Number card or have it in airline profile"
+
+      # Task catalog reference (new format)
+      emit_tasks:
+        - "task.tsa_precheck_benefits"
+
+      add_facts:
+        - predicate: "tsa_precheck_enrolled"
+          args: [true]
+
+        - predicate: "laptop_removal_waived"
+          args: [true]
+
+        - predicate: "liquids_bag_waived"
+          args: [true]
+
+  - id: "rule.tsa.precheck.laptop_stays_in_bag.v1"
+    family: "contextual_tsa_precheck"
+    priority: 140
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["has_tsa_precheck"]
+
+    description: "TSA PreCheck members can keep laptops in bag during screening"
+
+    when:
+      - field: "context.has_tsa_precheck"
+        operator: "=="
+        value: true
+
+    then:
+      # Task catalog reference (new format)
+      emit_tasks:
+        - "task.tsa_precheck_laptop_in_bag"
+
+  - id: "rule.tsa.precheck.liquids_relaxed.v1"
+    family: "contextual_tsa_precheck"
+    priority: 138
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["has_tsa_precheck"]
+
+    description: "TSA PreCheck members still follow 3-1-1 but don't need to remove liquids bag"
+
+    when:
+      - field: "context.has_tsa_precheck"
+        operator: "=="
+        value: true
+
+    then:
+      # Task catalog reference (new format)
+      emit_tasks:
+        - "task.tsa_precheck_liquids_note"
+
+  - id: "rule.tsa.no_precheck.standard_screening.v1"
+    family: "contextual_tsa_precheck"
+    priority: 135
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "regulatory"
+      context_keys: ["has_tsa_precheck", "luggage"]
+
+    description: "Without TSA PreCheck, prepare for standard screening procedures"
+
+    when:
+      all:
+        - field: "context.has_tsa_precheck"
+          operator: "=="
+          value: false
+        - field: "context.luggage"
+          operator: "in"
+          value: ["Carry-on", "Personal"]
+
+    then:
+      # Task catalog reference (new format)
+      emit_tasks:
+        - "task.tsa_standard_screening_prep"
+
+      add_facts:
+        - predicate: "standard_tsa_screening"
+          args: [true]

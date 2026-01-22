@@ -1,0 +1,138 @@
+# Medium trip duration rules (4-7 days)
+# Family: contextual
+# Priority: Medium (110-125)
+
+rules:
+- id: rule.duration.weekend.carry_on_sufficient.v1
+  family: contextual
+  priority: 118
+  confidence: 0.85
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+    - duration_category
+    - luggage
+  description: Weekend trips fit in carry-on luggage
+  when:
+    all:
+    - field: context.duration_days
+      operator: <=
+      value: 4
+    - field: context.duration_category
+      operator: in
+      value:
+      - weekend
+    - field: context.luggage
+      operator: ==
+      value: Carry-on
+  then:
+    emit_tasks:
+    - task.weekend_carry_on
+- id: rule.duration.week.laundry_consideration.v1
+  family: contextual
+  priority: 125
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    - luggage
+  description: Week-long trips with light luggage need laundry plan
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 5
+    - field: context.duration_days
+      operator: <=
+      value: 7
+    - field: context.luggage
+      operator: in
+      value:
+      - Carry-on
+      - Personal
+  then:
+    emit_items:
+    - item_id: TRV-LAUNDRY
+      criticality: optional
+      placement: any
+      flags:
+      - duration
+      - convenience
+      reason: Week trip with light luggage - laundry bag for organizing dirty clothes
+    emit_tasks:
+    - task.week_laundry_plan
+- id: rule.duration.week.packing_cubes.v1
+  family: contextual
+  priority: 115
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    parameterizable: true
+  description: Longer trips benefit from packing organization
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 5
+  then:
+    emit_items:
+    - item_id: TRV-COMPRESS
+      criticality: optional
+      placement: any
+      flags:
+      - duration
+      - organization
+      reason: Multi-day trip - packing cubes help organize and compress clothing
+- id: rule.duration.extended.local_purchases.v1
+  family: contextual
+  priority: 110
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - duration_days
+  description: Extended stays can buy some items at destination
+  when:
+  - field: context.duration_days
+    operator: '>='
+    value: 14
+  then:
+    emit_tasks:
+    - task.extended_local_shopping
+    - task.extended_laundry_access
+- id: rule.duration.seasonal_clothing_rotation.v1
+  family: contextual
+  priority: 112
+  confidence: 0.65
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: expert_knowledge
+    context_keys:
+    - duration_days
+    - temp_category
+  description: Long trips in moderate climates can layer same items
+  when:
+    all:
+    - field: context.duration_days
+      operator: '>='
+      value: 7
+    - field: context.temp_category
+      operator: in
+      value:
+      - mild
+      - warm
+  then:
+    emit_tasks:
+    - task.clothing_layering_strategy

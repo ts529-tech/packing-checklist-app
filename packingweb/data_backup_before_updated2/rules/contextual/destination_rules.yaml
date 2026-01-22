@@ -1,0 +1,516 @@
+# Destination-specific packing rules
+# Family: contextual_destination
+# Priority: Medium-High (120-150)
+
+rules:
+  # ========================================================================
+  # POWER & ELECTRONICS ADAPTERS
+  # ========================================================================
+  - id: "rule.destination.power_adapter_voltage_mismatch.v1"
+    family: "contextual_destination"
+    priority: 145
+    confidence: 0.95
+    enabled: true
+
+    metadata:
+      generalization_class: "essential_equipment"
+      evidence_type: "technical_requirement"
+      context_keys: ["destination_voltage", "plug_types"]
+
+    description: "Different voltage or plug type requires adapter"
+
+    when:
+      any:
+        - field: "context.destination_voltage"
+          operator: "!="
+          value: 120
+        - field: "context.plug_types"
+          operator: "not_contains"
+          value: "A"
+
+    then:
+      emit_items:
+        - item_id: "ELE-ADAPTER"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["electronics", "destination_specific"]
+          reason: "Destination uses different voltage or plug types - adapter required"
+
+      # Task catalog reference
+      emit_tasks:
+        - "task.verify_voltage_compatibility"
+
+  - id: "rule.destination.universal_adapter_multiple_destinations.v1"
+    family: "contextual_destination"
+    priority: 140
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["travelType"]
+
+    description: "International travel benefits from universal adapter"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.universal_adapter_recommendation"
+
+  # ========================================================================
+  # CULTURAL & RELIGIOUS CONSIDERATIONS
+  # ========================================================================
+  - id: "rule.destination.conservative_dress_middle_east.v1"
+    family: "contextual_destination"
+    priority: 148
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "cultural_respect"
+      evidence_type: "cultural_norms"
+      context_keys: ["destination_region", "continent"]
+
+    description: "Conservative dress required for Middle East destinations"
+
+    when:
+      - field: "context.destination_region"
+        operator: "=="
+        value: "Middle East"
+
+    then:
+      emit_items:
+        - item_id: "CLO-MODEST"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["cultural", "destination_specific"]
+          reason: "Middle East destination - modest clothing for cultural respect"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.cultural_dress_codes"
+
+  - id: "rule.destination.scarf_religious_sites.v1"
+    family: "contextual_destination"
+    priority: 138
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "cultural_respect"
+      evidence_type: "cultural_norms"
+      context_keys: ["activities", "destination_region"]
+
+    description: "Scarf for covering head at religious sites"
+
+    when:
+      any:
+        - field: "context.activities"
+          operator: "contains"
+          value: "sightseeing"
+        - field: "context.destination_region"
+          operator: "in"
+          value: ["Middle East", "South Asia", "Southeast Asia"]
+
+    then:
+      emit_items:
+        - item_id: "CLO-SCARF"
+          criticality: "optional"
+          placement: "any"
+          flags: ["cultural", "versatile"]
+          reason: "Sightseeing - scarf for head covering at religious sites, also sun protection"
+
+  - id: "rule.destination.shoe_removal_asia.v1"
+    family: "contextual_destination"
+    priority: 130
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "cultural_respect"
+      evidence_type: "cultural_norms"
+      context_keys: ["continent", "destination"]
+
+    description: "Easy-remove shoes for Asian destinations with temple visits"
+
+    when:
+      - field: "context.continent"
+        operator: "=="
+        value: "Asia"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.easy_remove_shoes"
+
+  # ========================================================================
+  # CLIMATE ZONE SPECIFICS
+  # ========================================================================
+  - id: "rule.destination.tropical_monsoon_rain_gear.v1"
+    family: "contextual_destination"
+    priority: 135
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "weather_protection"
+      evidence_type: "climate_data"
+      context_keys: ["climate_zone"]
+
+    description: "Tropical monsoon climates need rain protection"
+
+    when:
+      - field: "context.climate_zone"
+        operator: "in"
+        value: ["tropical_monsoon", "tropical_subtropical"]
+
+    then:
+      emit_items:
+        - item_id: "CLO-RAIN-JACKET"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["weather", "rain_protection"]
+          reason: "Tropical monsoon climate - rain gear essential for sudden downpours"
+
+        - item_id: "TRV-UMBRELLA"
+          criticality: "optional"
+          placement: "any"
+          flags: ["weather", "rain_protection"]
+          reason: "Tropical climate - umbrella for rain and sun protection"
+
+  - id: "rule.destination.desert_climate_sun_protection.v1"
+    family: "contextual_destination"
+    priority: 142
+    confidence: 0.9
+    enabled: true
+
+    metadata:
+      generalization_class: "safety"
+      evidence_type: "climate_data"
+      context_keys: ["climate_zone"]
+
+    description: "Desert climates require extra sun protection"
+
+    when:
+      - field: "context.climate_zone"
+        operator: "in"
+        value: ["desert", "arid"]
+
+    then:
+      emit_items:
+        - item_id: "PER-SUNSCREEN"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["safety", "sun_protection"]
+          reason: "Desert climate - high UV exposure requires sun protection"
+
+        - item_id: "CLO-HAT"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["safety", "sun_protection"]
+          reason: "Desert climate - hat essential for sun protection"
+
+        - item_id: "PER-LIPBALM"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["comfort", "dry_climate"]
+          reason: "Desert climate - dry conditions require lip protection"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.desert_hydration"
+
+  # ========================================================================
+  # LANGUAGE & COMMUNICATION
+  # ========================================================================
+  - id: "rule.destination.low_english_prevalence.v1"
+    family: "contextual_destination"
+    priority: 125
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "communication"
+      evidence_type: "language_data"
+      context_keys: ["english_prevalence"]
+
+    description: "Low English prevalence destinations benefit from translation tools"
+
+    when:
+      - field: "context.english_prevalence"
+        operator: "=="
+        value: "low"
+
+    then:
+      # Task catalog references
+
+      emit_tasks:
+
+        - "task.translation_app"
+
+        - "task.phrasebook"
+
+  - id: "rule.destination.non_latin_alphabet.v1"
+    family: "contextual_destination"
+    priority: 122
+    confidence: 0.65
+    enabled: true
+
+    metadata:
+      generalization_class: "communication"
+      evidence_type: "language_data"
+      context_keys: ["primary_language"]
+
+    description: "Non-Latin alphabet destinations need navigation aids"
+
+    when:
+      - field: "context.primary_language"
+        operator: "in"
+        value: ["Arabic", "Mandarin", "Japanese", "Korean", "Hindi", "Thai", "Russian"]
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.address_cards"
+
+  # ========================================================================
+  # CURRENCY & PAYMENTS
+  # ========================================================================
+  - id: "rule.destination.foreign_currency.v1"
+    family: "contextual_destination"
+    priority: 128
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "financial"
+      evidence_type: "common_sense"
+      context_keys: ["travelType", "destination_currency"]
+
+    description: "International travel requires currency preparation"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      emit_items:
+        - item_id: "TRV-CASH"
+          criticality: "recommended"
+          placement: "carry_on"
+          flags: ["financial", "security"]
+          reason: "International travel - local currency for tips, small vendors"
+
+      # Task catalog references
+
+
+      emit_tasks:
+
+
+        - "task.notify_credit_card"
+
+
+        - "task.exchange_currency"
+
+  # ========================================================================
+  # SAFETY & SECURITY
+  # ========================================================================
+  - id: "rule.destination.theft_risk_cities.v1"
+    family: "contextual_destination"
+    priority: 132
+    confidence: 0.75
+    enabled: true
+
+    metadata:
+      generalization_class: "security"
+      evidence_type: "travel_advisory"
+      context_keys: ["destination"]
+      parameterizable: true
+
+    description: "High-theft destinations benefit from anti-theft gear"
+
+    when:
+      - field: "context.destination"
+        operator: "in"
+        value: ["Barcelona", "Rome", "Paris", "Buenos Aires", "Rio de Janeiro"]
+
+    then:
+      emit_items:
+        - item_id: "TRV-LOCK"
+          criticality: "recommended"
+          placement: "any"
+          flags: ["security", "theft_prevention"]
+          reason: "High pickpocket risk destination - luggage locks important"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.anti_theft_precautions"
+
+  - id: "rule.destination.rfid_blocking.v1"
+    family: "contextual_destination"
+    priority: 120
+    confidence: 0.6
+    enabled: true
+
+    metadata:
+      generalization_class: "security"
+      evidence_type: "expert_knowledge"
+      context_keys: ["travelType"]
+      parameterizable: true
+
+    description: "International travel benefits from RFID protection"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      emit_items:
+        - item_id: "TRV-RFID-WALLET"
+          criticality: "optional"
+          placement: "carry_on"
+          flags: ["security", "technology"]
+          reason: "International travel - RFID blocking prevents electronic pickpocketing"
+
+  # ========================================================================
+  # VISA & ENTRY REQUIREMENTS
+  # ========================================================================
+  - id: "rule.destination.visa_required.v1"
+    family: "contextual_destination"
+    priority: 150
+    confidence: 1.0
+    enabled: true
+
+    metadata:
+      generalization_class: "safety_critical"
+      evidence_type: "regulatory"
+      context_keys: ["visa_required"]
+
+    description: "Visa required for destination"
+
+    when:
+      - field: "context.visa_required"
+        operator: "=="
+        value: true
+
+    then:
+      emit_items:
+        - item_id: "DOC-VISA"
+          criticality: "mandatory"
+          placement: "carry_on"
+          flags: ["documentation", "legal_requirement"]
+          reason: "Destination requires visa for entry"
+
+      # Task catalog reference
+
+
+      emit_tasks:
+
+
+        - "task.obtain_visa"
+
+  - id: "rule.destination.proof_of_onward_travel.v1"
+    family: "contextual_destination"
+    priority: 144
+    confidence: 0.85
+    enabled: true
+
+    metadata:
+      generalization_class: "documentation"
+      evidence_type: "regulatory"
+      context_keys: ["travelType"]
+
+    description: "Some countries require proof of onward travel"
+
+    when:
+      - field: "context.travelType"
+        operator: "=="
+        value: "International"
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.onward_travel_proof"
+
+  # ========================================================================
+  # SPECIAL DESTINATION CONSIDERATIONS
+  # ========================================================================
+  - id: "rule.destination.high_altitude.v1"
+    family: "contextual_destination"
+    priority: 137
+    confidence: 0.8
+    enabled: true
+
+    metadata:
+      generalization_class: "health"
+      evidence_type: "medical_necessity"
+      context_keys: ["destination"]
+
+    description: "High-altitude destinations require preparation"
+
+    when:
+      - field: "context.destination"
+        operator: "in"
+        value: ["La Paz", "Cusco", "Quito", "Lhasa", "Denver"]
+
+    then:
+      # Task catalog references
+
+      emit_tasks:
+
+        - "task.altitude_preparation"
+
+        - "task.altitude_hydration"
+
+  - id: "rule.destination.island_nation_limited_shopping.v1"
+    family: "contextual_destination"
+    priority: 126
+    confidence: 0.7
+    enabled: true
+
+    metadata:
+      generalization_class: "convenience"
+      evidence_type: "expert_knowledge"
+      context_keys: ["continent", "destination"]
+
+    description: "Island nations may have limited shopping options"
+
+    when:
+      - field: "context.destination"
+        operator: "in"
+        value: ["Maldives", "Seychelles", "Iceland", "Fiji", "Easter Island"]
+
+    then:
+      # Task catalog reference
+
+      emit_tasks:
+
+        - "task.pack_complete"

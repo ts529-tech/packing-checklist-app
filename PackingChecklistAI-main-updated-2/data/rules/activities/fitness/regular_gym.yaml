@@ -1,0 +1,59 @@
+# Gym and fitness activity rules
+# Family: activities
+# Priority: Medium (120-135)
+
+rules:
+- id: rule.activity.fitness.gym_clothes.v1
+  family: activities
+  priority: 115
+  confidence: 0.75
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - activities
+    parameterizable: true
+  description: Gym/fitness activities need workout clothes
+  when:
+    any:
+    - field: context.activities
+      operator: intersects
+      value:
+      - gym
+      - fitness
+      - running
+      - yoga
+  then:
+    emit_items:
+    - item_id: ACT-GYM
+      criticality: optional
+      placement: any
+      flags:
+      - activity
+      - fitness
+      reason: Fitness activity - workout clothes and shoes
+- id: rule.activity.yoga.mat.v1
+  family: activities
+  priority: 110
+  confidence: 0.7
+  enabled: true
+  metadata:
+    generalization_class: convenience
+    evidence_type: common_sense
+    context_keys:
+    - activities
+  description: Yoga activity benefits from personal mat
+  when:
+  - field: context.activities
+    operator: contains
+    value: yoga
+  then:
+    emit_items:
+    - item_id: ACT-YOGA
+      criticality: optional
+      placement: checked
+      flags:
+      - activity
+      - fitness
+      reason: Yoga activity - travel mat more hygienic than studio mats
