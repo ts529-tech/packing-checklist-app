@@ -17,6 +17,10 @@ python test_browser_comprehensive.py
 # Code formatting before commits
 cd ItineraryEvaluationTool-main && black .
 cd packingweb && black .
+
+# Deploy packing web to App Engine
+chmod +x deploy_packing_to_appengine.sh
+./deploy_packing_to_appengine.sh [PROJECT_ID]
 ```
 
 ### Project Structure
@@ -300,6 +304,7 @@ cd packingweb/packing_checklist/
 - **Virtual Environment**: All projects share `packingweb_env` from root directory
 - **Code Formatting**: Use `black .` for Python code formatting before commits
 - **Testing Strategy**: Both unit tests in individual project directories and integration tests in root directory
+- **Deployment**: Use `deploy_packing_to_appengine.sh` for App Engine deployment with automatic versioning
 
 ## Dependencies
 
