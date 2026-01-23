@@ -1,0 +1,3286 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate Packing Checklist{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-2">
+                        <i class="fas fa-route me-2"></i>
+                        Generate Your Packing Checklist
+                    </h3>
+                    <span class="badge bg-primary">{{ user.username }}</span>
+                </div>
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Click "Generate New Random Inputs" to auto-fill: <strong>Purpose, Luggage, Activities, Special Needs, and Accommodation</strong>. All other fields (Username, Source, Destination, Dates, Gender, Age) are for you to enter manually.
+                </small>
+            </div>
+            <div class="card-body">
+                <form id="packingForm" method="post" action="#" onsubmit="return false;">
+                    {% csrf_token %}
+                    
+                    <!-- Manual User Inputs Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">
+                                <i class="fas fa-user-edit me-2"></i>Your Travel Details
+                                <small class="text-muted ms-2">(Please fill in manually)</small>
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <!-- Username Row -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label fw-bold">Username</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="username" name="username" 
+                                                   placeholder="Enter your username" required>
+                                            <span class="input-group-text" id="userFeedbackBadge" style="display: none; background-color: #e3f2fd; border-color: #2196f3;">
+                                                <small class="text-primary">📊 <span id="feedbackCount">0</span> submissions</small>
+                                            </span>
+                                        </div>
+                                        <small class="text-muted">This will be remembered for future visits</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Source and Destination Row -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="source" class="form-label fw-bold">Traveling From</label>
+                                        <div class="autocomplete-wrapper">
+                                            <input type="text" class="form-control" id="source" name="source" 
+                                                   placeholder="e.g., New York, USA" required autocomplete="off">
+                                            <div id="sourceAutocomplete" class="autocomplete-dropdown"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="destination" class="form-label fw-bold">Traveling To</label>
+                                        <div class="autocomplete-wrapper">
+                                            <input type="text" class="form-control" id="destination" name="destination" 
+                                                   placeholder="e.g., Paris, France" required autocomplete="off">
+                                            <div id="destinationAutocomplete" class="autocomplete-dropdown"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dates and Demographics Row -->
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="start_date" class="form-label fw-bold">Start Date</label>
+                                        <input type="date" class="form-control" id="start_date" name="start_date" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="end_date" class="form-label fw-bold">End Date</label>
+                                        <input type="date" class="form-control" id="end_date" name="end_date" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="gender" class="form-label fw-bold">Gender <small class="text-muted">(Optional)</small></label>
+                                        <select class="form-select" id="gender" name="gender">
+                                            <option value="">Prefer not to specify</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Non-binary">Non-binary</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="age" class="form-label fw-bold">Age <small class="text-muted">(Optional)</small></label>
+                                        <input type="number" class="form-control" id="age" name="age" 
+                                               min="1" max="120" placeholder="e.g., 25">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Generated Inputs Section -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">
+                                <i class="fas fa-magic me-2"></i>Trip Preferences
+                                <small class="text-muted ms-2">(Auto-filled by "Generate Random Inputs" or select manually)</small>
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <!-- Purpose -->
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="purpose" class="form-label fw-bold">Purpose</label>
+                                        <select class="form-select" id="purpose" name="purpose" required>
+                                            <option value="">Select purpose...</option>
+                                            {% for value, display in purposes %}
+                                            <option value="{{ value }}">{{ display }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="accommodation" class="form-label fw-bold">Accommodation</label>
+                                        <select class="form-select" id="accommodation" name="accommodation">
+                                            <option value="">Select</option>
+                                            {% for value, display in accommodations %}
+                                            <option value="{{ value }}">{{ display }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Luggage Selection -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Luggage (Select all that apply)</label>
+                                <div class="d-flex gap-4 justify-content-start" style="flex-wrap: wrap;">
+                                    {% for value, display in luggage_types %}
+                                    <div class="form-check me-3">
+                                        <input class="form-check-input" type="checkbox" name="luggage_types" 
+                                               value="{{ value }}" id="luggage_{{ value }}">
+                                        <label class="form-check-label" for="luggage_{{ value }}" style="white-space: nowrap; font-size: 0.9rem;">
+                                            {{ display }}
+                                        </label>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- Activities Selection -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Preferred Destination Activities (Select all that apply)</label>
+                                <div class="row">
+                                    {% for value, display in activities %}
+                                    <div class="col-md-4 col-sm-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="activities" 
+                                                   value="{{ value }}" id="{{ value }}">
+                                            <label class="form-check-label" for="{{ value }}">
+                                                {{ display }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- Special Needs Selection -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Special Needs (Select all that apply)</label>
+                                <div class="row">
+                                    {% for value, display in special_needs %}
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="special_needs" 
+                                                   value="{{ value }}" id="{{ value|slugify }}">
+                                            <label class="form-check-label" for="{{ value|slugify }}">
+                                                {{ display }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <small class="form-text text-muted">Leave unchecked if none apply</small>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-secondary" onclick="generateRandomInputs()">
+                            <i class="fas fa-dice me-2"></i>
+                            Generate New Random Inputs
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic me-2"></i>
+                            Generate Packing Checklist
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="resultsContainer" class="mt-4" style="display: none;">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Add Custom Item Modal -->
+<div class="modal fade" id="addItemModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-plus me-2"></i>Add Custom Item
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Search Existing Items -->
+                <div class="mb-3">
+                    <label for="itemSearch" class="form-label fw-bold">Search Catalog Items</label>
+                    <input type="text" class="form-control" id="itemSearch" 
+                           placeholder="Type to search existing items...">
+                    <small class="text-muted">Search for items from the catalog first</small>
+                </div>
+                
+                <!-- Search Results -->
+                <div id="searchResults" style="display: none;">
+                    <div class="border rounded p-2 mb-3" style="max-height: 200px; overflow-y: auto;">
+                        <div id="searchResultsList"></div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <!-- Custom Item Form -->
+                <h6>Or Add Custom Item</h6>
+                <form id="customItemForm">
+                    <div class="mb-3">
+                        <label for="customItemName" class="form-label fw-bold">Item Name *</label>
+                        <input type="text" class="form-control" id="customItemName" 
+                               placeholder="Enter item name" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="customItemCategory" class="form-label fw-bold">Category</label>
+                                <select class="form-select" id="customItemCategory">
+                                    <option value="PER">Personal Care</option>
+                                    <option value="CLO">Clothing</option>
+                                    <option value="ELE">Electronics</option>
+                                    <option value="DOC">Documents</option>
+                                    <option value="MED">Medical</option>
+                                    <option value="TRV">Travel Gear</option>
+                                    <option value="ACT">Activities</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="customItemQuantity" class="form-label fw-bold">Quantity</label>
+                                <input type="number" class="form-control" id="customItemQuantity" 
+                                       value="1" min="1" max="50">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-primary" onclick="submitCustomItem()">
+                    <i class="fas fa-plus me-2"></i>Add Item
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Instructions Modal -->
+<div class="modal fade" id="instructionsModal" tabindex="-1" aria-labelledby="instructionsModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h4 class="modal-title" id="instructionsModalLabel">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Instructions for the Checklist Labeling Task
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="instructions-content">
+                    <p class="lead">Welcome to the checklist labeling tool. In this task, you will <strong>create travel scenarios</strong> and <strong>edit a system-generated packing checklist</strong> so it reflects what is most important for that scenario.</p>
+                    
+                    <p>You will complete <strong>20 scenarios</strong> by choosing different combinations of user inputs (e.g., trip type, luggage type, special needs, activities, etc.). For each scenario:</p>
+                    
+                    <ol class="mb-4">
+                        <li>Select an input combination of your choice.</li>
+                        <li>Click <strong>"Generate Packing Checklist."</strong> A checklist will appear in the Left Box.</li>
+                        <li><strong>Move items</strong> from the Left Box to the Middle Box.</li>
+                        <li><strong>Order items</strong> in the Middle Box by importance (most important at the top).</li>
+                        <li>If an item is not important for that scenario, <strong>leave it in the Left Box or delete it</strong>.</li>
+                        <li>If something is missing, you may <strong>add an item</strong> (either by creating a custom item or selecting from the inventory).</li>
+                        <li>You can also <strong>increase or decrease the quantity</strong> of the items.</li>
+                    </ol>
+
+                    <div class="alert alert-info mb-4">
+                        <h5><i class="fas fa-layer-group me-2"></i>Because many items repeat across scenarios, the task has two stages:</h5>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <h6 class="mb-0"><i class="fas fa-seedling me-2"></i>Stage 1 — Seed Ordering (1 scenario)</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="mb-0">
+                                        <li>Create <strong>one scenario</strong> where you travel from an US city to outside of the US (any destination of your choice).</li>
+                                        <li>Generate the checklist and <strong>carefully move and rank items</strong> in the Middle Box.</li>
+                                        <li><strong>Take time on this stage</strong>—your ordering will be used as a starting point for later scenarios.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-header bg-success text-white">
+                                    <h6 class="mb-0"><i class="fas fa-sync-alt me-2"></i>Stage 2 — Scenario Rounds (19 scenarios)</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="mb-0">
+                                        <li>For each new scenario, <strong>items shared with Stage 1 will already appear in the Middle Box</strong>.</li>
+                                        <li>Focus on the remaining items in the Left Box and <strong>move/reorder/add/delete items</strong> as needed for that scenario.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <h5><i class="fas fa-handshake me-2"></i>Consent</h5>
+                        <p class="mb-3">Participation is <strong>voluntary</strong>. You may stop at any time without penalty. Your responses will be used for research and/or product improvement. We will store your labeling actions (e.g., selected inputs, item moves, deletions, additions, and ranking order). <strong>Do not include personal or sensitive information</strong> in any custom items you create.</p>
+                        
+                        <p class="mb-3"><strong>Please choose one:</strong></p>
+                        
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="consent" id="consentAgree" value="agree">
+                            <label class="form-check-label fw-bold text-success" for="consentAgree">
+                                <i class="fas fa-check-circle me-1"></i>
+                                I have read the instructions and I agree to participate in this voluntary task.
+                            </label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="consent" id="consentDecline" value="decline">
+                            <label class="form-check-label text-danger" for="consentDecline">
+                                <i class="fas fa-times-circle me-1"></i>
+                                I do not want to participate.
+                            </label>
+                        </div>
+                        
+                        <div id="consentError" class="alert alert-danger d-none">
+                            <i class="fas fa-exclamation-triangle me-1"></i>
+                            Please select one of the options above to continue.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="continueBtn" disabled>
+                    <i class="fas fa-arrow-right me-1"></i>
+                    Continue to Checklist Tool
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Get CSRF token for AJAX requests
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Setup CSRF for AJAX requests
+$.ajaxSetup({
+    beforeSend: function(xhr, settings) {
+        if (!(/^http:.*/.test(settings.url) || /^https:.*/.test(settings.url))) {
+            // Only send the token to relative URLs i.e. locally.
+            xhr.setRequestHeader("X-CSRFToken", getCookie('csrftoken'));
+        }
+    }
+});
+
+// Determine travel type based on source and destination
+function determineTravelType(source, destination) {
+    // Simple logic: if both locations contain common country indicators, it's domestic
+    // Otherwise, assume international. This is a basic implementation.
+    const sourceNormalized = source.toLowerCase();
+    const destNormalized = destination.toLowerCase();
+    
+    // List of common US state/city indicators
+    const usIndicators = ['usa', 'united states', 'us', 'new york', 'california', 'texas', 'florida', 'illinois', 'pennsylvania', 'ohio', 'georgia', 'north carolina', 'michigan', 'new jersey', 'virginia', 'washington', 'arizona', 'massachusetts', 'tennessee', 'indiana', 'missouri', 'maryland', 'wisconsin', 'colorado', 'minnesota', 'south carolina', 'alabama', 'louisiana', 'kentucky', 'oregon', 'oklahoma', 'connecticut', 'utah', 'iowa', 'nevada', 'arkansas', 'mississippi', 'kansas', 'new mexico', 'nebraska', 'west virginia', 'idaho', 'hawaii', 'new hampshire', 'maine', 'montana', 'rhode island', 'delaware', 'south dakota', 'north dakota', 'alaska', 'vermont', 'wyoming'];
+    
+    const sourceHasUS = usIndicators.some(indicator => sourceNormalized.includes(indicator));
+    const destHasUS = usIndicators.some(indicator => destNormalized.includes(indicator));
+    
+    // If both source and destination are US locations, it's domestic
+    if (sourceHasUS && destHasUS) {
+        return 'Domestic';
+    }
+    
+    // If either is clearly international, return International
+    return 'International';
+}
+
+// Temperature estimation removed - handled internally by AI engine
+
+function generateChecklist() {
+    console.log('🚀 generateChecklist() called');
+    try {
+        const formData = new FormData(document.getElementById('packingForm'));
+    
+    // Convert activities checkboxes to array
+    const activities = [];
+    $('input[name="activities"]:checked').each(function() {
+        activities.push($(this).val());
+    });
+    
+    // Convert special needs checkboxes to array
+    const specialNeeds = [];
+    $('input[name="special_needs"]:checked').each(function() {
+        specialNeeds.push($(this).val());
+    });
+    
+    // Convert luggage types checkboxes to array
+    const luggageTypes = [];
+    $('input[name="luggage_types"]:checked').each(function() {
+        luggageTypes.push($(this).val());
+    });
+    
+    // Get accommodation value (now a dropdown)
+    const accommodation = formData.get('accommodation') || '';
+    
+    // Calculate duration from start and end dates
+    const startDate = new Date(formData.get('start_date'));
+    const endDate = new Date(formData.get('end_date'));
+    const duration_days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+    
+    // Determine travel type from source and destination
+    const source = formData.get('source');
+    const destination = formData.get('destination');
+    const travel_type = determineTravelType(source, destination);
+    
+    // Temperature will be handled internally by the AI engine
+    
+    // Handle special needs - send the primary/most important one based on updated priority
+    let primarySpecialNeed = 'None';
+    if (specialNeeds.length > 0) {
+        // Updated priority order based on new special needs options
+        const priority = [
+            'Medical Needs', 
+            'Pregnancy Needs', 
+            'With Infant', 
+            'With Child', 
+            'Accessibility Needs', 
+            'With Pet', 
+            'Senior Traveler',
+            'Service Animal',
+            'Athlete Equipment'
+        ];
+        for (const priorityNeed of priority) {
+            if (specialNeeds.includes(priorityNeed)) {
+                primarySpecialNeed = priorityNeed;
+                break;
+            }
+        }
+        // If no priority match found, use first selected
+        if (primarySpecialNeed === 'None') {
+            primarySpecialNeed = specialNeeds[0];
+        }
+    }
+    
+    // Get gender, age and username values
+    const gender = formData.get('gender') || '';
+    const age = formData.get('age') ? parseInt(formData.get('age')) : null;
+    const username = formData.get('username') || '';
+    
+    const data = {
+        travel_type: travel_type,
+        source: source,
+        destination: destination,
+        duration_days: duration_days,
+        purpose: formData.get('purpose'),
+        luggage_types: luggageTypes,  // Updated to array
+        activities: activities,
+        // temperature_f removed - handled internally by AI engine
+        special_needs: primarySpecialNeed,
+        accommodation: accommodation,  // Added accommodation (single value)
+        gender: gender,  // Added gender
+        age: age,  // Added age
+        username: username,  // Added username
+        user_id: null  // No user ID field
+    };
+    
+    // Store user inputs for display
+    currentTripData = {
+        travel_type: travel_type,
+        source: source,
+        destination: destination,
+        start_date: formData.get('start_date'),
+        end_date: formData.get('end_date'),
+        duration_days: duration_days,
+        purpose: data.purpose,
+        luggage_types: luggageTypes,  // Updated to array
+        activities: activities,
+        // temperature_f removed - handled internally by AI engine
+        special_needs: specialNeeds,  // Store array for display
+        accommodation: accommodation,  // Added accommodation (single value)
+        gender: gender,  // Added gender
+        age: age,  // Added age
+        username: username  // Added username
+    };
+
+    // Show loading
+    const submitBtn = $('button[type="submit"]');
+    const originalText = submitBtn.html();
+    submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Generating...').prop('disabled', true);
+
+    $.ajax({
+        url: '/packing_checklist/generate/',
+        method: 'POST',
+        data: JSON.stringify(data),
+        contentType: 'application/json',
+        dataType: 'json',
+        success: function(response) {
+            console.log('Response received:', response);
+            try {
+                if (response.success) {
+                    displayResults(response.checklist, response.stage_info);
+                    $('html, body').animate({
+                        scrollTop: $('#resultsContainer').offset().top
+                    }, 1000);
+                } else {
+                    console.error('Server error:', response.message);
+                    alert('Error: ' + response.message);
+                }
+            } catch (error) {
+                console.error('Error processing response:', error);
+                alert('Error processing response: ' + error.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('AJAX error:', status, error, xhr.responseText);
+            try {
+                const errorResponse = xhr.responseJSON || {};
+                alert('Generation failed: ' + (errorResponse.message || error || 'Unknown error'));
+            } catch (e) {
+                alert('Generation failed: Network or parsing error');
+            }
+        },
+        complete: function() {
+            submitBtn.html(originalText).prop('disabled', false);
+        }
+    });
+    } catch (error) {
+        console.error('❌ Error in generateChecklist():', error);
+        alert('Form submission error: ' + error.message);
+        // Re-enable button if there was an error
+        const submitBtn = $('button[type="submit"]');
+        submitBtn.html('Generate Packing Checklist').prop('disabled', false);
+    }
+}
+
+// Store user inputs globally for display
+let currentTripData = {};
+
+function displayResults(checklist, stageInfo) {
+    console.log('🎯 displayResults called with:', checklist);
+    console.log('🎯 stageInfo:', stageInfo);
+    console.log('🎯 checklist.items length:', checklist.items ? checklist.items.length : 'NO ITEMS');
+    
+    // Clear previous selectedItems to ensure fresh state for intersection calculation
+    console.log('🧹 Clearing selectedItems before intersection calculation');
+    selectedItems.clear();
+    
+    const container = $('#resultsContainer');
+    
+    try {
+        // Update currentTripData with context_summary from AI engine
+        if (checklist.context_summary) {
+            currentTripData.context_summary = checklist.context_summary;
+        }
+        
+        // Initialize interaction tracking
+        initializeChecklistInteractions(checklist);
+        
+        console.log('Grouping items...');
+        
+        // Use server-side P₀ data instead of localStorage for proper stage handling
+        let leftPanelItems = checklist.items; // Items to show on left (default: all items)
+        let rightPanelItems = []; // Items to pre-populate on right (default: empty)
+        
+        // Check for server-side P₀ data (for Stage 2)
+        console.log('🔍 Checking for P₀ data...');
+        console.log('🔍 stageInfo exists:', !!stageInfo);
+        console.log('🔍 stage1_seed_data exists:', !!(stageInfo && stageInfo.stage1_seed_data));
+        console.log('🔍 selected_items exists:', !!(stageInfo && stageInfo.stage1_seed_data && stageInfo.stage1_seed_data.selected_items));
+        
+        if (stageInfo && stageInfo.stage1_seed_data && stageInfo.stage1_seed_data.selected_items) {
+            console.log('✅ Found server-side P₀ data:', stageInfo.stage1_seed_data);
+            // For Stage 2: use server-provided P₀ data
+            const p0Items = stageInfo.stage1_seed_data.selected_items;
+            const p0ItemIds = new Set(p0Items.map(item => item.item_id));
+            
+            // Right panel: P₀ ∩ New Generated Items (intersection only)
+            rightPanelItems = checklist.items.filter(item => p0ItemIds.has(item.item_id))
+                .map(currentItem => {
+                    // Find matching P0 item to get priority and packed status
+                    const p0Item = p0Items.find(p0 => p0.item_id === currentItem.item_id);
+                    return {
+                        ...currentItem,
+                        priority: p0Item ? p0Item.priority : 1, // Preserve P₀ priority
+                        packed: p0Item ? (p0Item.packed || false) : false
+                    };
+                });
+            
+            // Left panel: new items not in P₀
+            leftPanelItems = checklist.items.filter(item => !p0ItemIds.has(item.item_id));
+            
+            console.log(`Server P₀ applied: ${rightPanelItems.length} items to right, ${leftPanelItems.length} items to left`);
+        } else {
+            // Fallback: check localStorage for P₀ data (production mode compatibility)
+            console.log('No server P₀ data - checking localStorage...');
+            const currentUsername = document.getElementById('username')?.value || 'default';
+            const p0StoredData = getStoredP0(currentUsername);
+            const p0Data = p0StoredData ? p0StoredData.items : null;
+            
+            if (p0Data && Array.isArray(p0Data) && p0Data.length > 0) {
+                console.log('✅ Found localStorage P₀ data:', p0Data);
+                const p0ItemIds = new Set(p0Data.map(item => item.item_id));
+                
+                // Right panel: P₀ ∩ New Generated Items (intersection only)
+                rightPanelItems = checklist.items.filter(item => p0ItemIds.has(item.item_id))
+                    .map(currentItem => {
+                        // Find matching P0 item to get priority and packed status
+                        const p0Item = p0Data.find(p0 => p0.item_id === currentItem.item_id);
+                        return {
+                            ...currentItem,
+                            priority: p0Item ? p0Item.priority : 1, // Preserve P₀ priority
+                            packed: p0Item ? (p0Item.packed || false) : false
+                        };
+                    });
+                
+                // Left panel: new items not in P₀
+                leftPanelItems = checklist.items.filter(item => !p0ItemIds.has(item.item_id));
+                
+                console.log(`localStorage P₀ applied: ${rightPanelItems.length} items to right, ${leftPanelItems.length} items to left`);
+            } else {
+                console.log('No P₀ data found - Stage 1 mode (show all items in left panel)');
+            }
+        }
+        
+        // Group LEFT PANEL items by criticality (items available to drag)
+        const itemsByCriticality = {
+            mandatory: leftPanelItems.filter(item => item.criticality === 'mandatory'),
+            important: leftPanelItems.filter(item => item.criticality === 'important'), 
+            recommended: leftPanelItems.filter(item => item.criticality === 'recommended'),
+            optional: leftPanelItems.filter(item => item.criticality === 'optional')
+        };
+        
+        console.log('Items grouped:', {
+            mandatory: itemsByCriticality.mandatory.length,
+            important: itemsByCriticality.important.length,
+            recommended: itemsByCriticality.recommended.length,
+            optional: itemsByCriticality.optional.length
+        });
+
+    // Group tasks by urgency (commented out but kept for reference)
+    /*
+    const tasksByUrgency = {
+        urgent: checklist.tasks.filter(task => task.urgency === 'urgent'),
+        soon: checklist.tasks.filter(task => task.urgency === 'soon'),
+        normal: checklist.tasks.filter(task => task.urgency === 'normal')
+    };
+    */
+
+        console.log('Generating HTML...');
+        
+        const html = `
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-check-circle me-2 text-success"></i>
+                        Your Packing Checklist
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Modification Summary -->
+                    <div id="modificationSummary"></div>
+                    
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <h5><i class="fas fa-list me-2"></i>Generated Items</h5>
+                            <p class="text-muted small">Drag items to "My Packing List" to include them in your trip</p>
+                            ${renderItemsSection('Mandatory', itemsByCriticality.mandatory, 'mandatory', 'fas fa-exclamation-triangle text-danger')}
+                            ${renderItemsSection('Important', itemsByCriticality.important, 'important', 'fas fa-star text-warning')}
+                            ${renderItemsSection('Recommended', itemsByCriticality.recommended, 'recommended', 'fas fa-thumbs-up text-info')}
+                            ${renderItemsSection('Optional', itemsByCriticality.optional, 'optional', 'fas fa-plus text-secondary')}
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="sticky-top" style="top: 20px;">
+                                <!-- My Packing List Window -->
+                                <div class="card my-packing-list-card">
+                                    <div class="card-header bg-success text-white">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-suitcase me-2"></i>My Packing List
+                                            <span id="selectedItemsCount" class="badge bg-light text-success ms-2">0</span>
+                                        </h5>
+                                        <small>Drag items here and reorder by priority</small>
+                                    </div>
+                                    <div class="card-body p-2">
+                                        <div id="selectedItemsList" class="selected-items-container">
+                                            <div class="empty-state text-center text-muted py-5">
+                                                <i class="fas fa-hand-pointer fa-2x mb-3"></i>
+                                                <p>Drag items from the left to add them to your packing list</p>
+                                                <p class="small">You can reorder items by dragging them up or down</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn btn-primary btn-sm w-100 mb-2" onclick="addCustomItem()">
+                                            <i class="fas fa-plus me-2"></i>Add Custom Item
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm w-100" onclick="clearMyPackingList()">
+                                            <i class="fas fa-trash-alt me-2"></i>Clear List
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="sticky-top" style="top: 20px;">
+                                <!-- Trip Details Card -->
+                                <div class="card">
+                                    <div class="card-header bg-info text-white">
+                                        <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Your Trip Details</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        ${renderTripDetailsSection()}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button onclick="submitChecklist('${checklist.checklist_id}')" 
+                           class="btn btn-success btn-lg" id="submitChecklistBtn">
+                            <i class="fas fa-check me-2"></i>Submit My Packing List
+                            <span id="submitItemCount" class="badge bg-light text-success ms-2">0</span>
+                        </button>
+                        <div class="small text-muted mt-2">
+                            Only items in "My Packing List" will be submitted
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        console.log('🏁 Setting HTML content...');
+        console.log('🏁 HTML length:', html.length);
+        console.log('🏁 Container element exists:', container.length > 0);
+        container.html(html).show();
+        console.log('🏁 Container HTML set and shown');
+        
+        // Initialize drag and drop functionality
+        setTimeout(() => {
+            initializeDragAndDrop();
+            
+            // Pre-populate right panel with intersection items (P₀ ∩ new generated items)
+            if (rightPanelItems.length > 0) {
+                console.log(`Pre-populating right panel with ${rightPanelItems.length} items from P₀ intersection`);
+                rightPanelItems.forEach((item, index) => {
+                    selectedItems.set(item.item_id, {
+                        id: item.item_id,
+                        name: item.name,
+                        category: item.category,
+                        criticality: item.criticality,
+                        reasons: item.reasons || [],
+                        quantity: item.quantity || 1,
+                        priority: index + 1,
+                        packed: false
+                    });
+                    
+                    // Hide the pre-populated items from the left panel
+                    const sourceItem = document.querySelector(`.draggable-item[data-item-id="${item.item_id}"]`);
+                    if (sourceItem) {
+                        sourceItem.style.display = 'none';
+                    }
+                });
+                updateMyPackingListDisplay();
+                hideEmptyState();
+            }
+            
+            console.log('Drag and drop initialized');
+        }, 100);
+        
+        console.log('Results displayed successfully');
+        
+    } catch (error) {
+        console.error('Error in displayResults:', error);
+        container.html(`
+            <div class="alert alert-danger">
+                <h4>Error displaying results</h4>
+                <p>There was an error displaying your packing checklist. Please try again.</p>
+                <p><small>Error: ${error.message}</small></p>
+            </div>
+        `).show();
+    }
+}
+
+function renderItemsSection(title, items, criticality, icon) {
+    if (items.length === 0) return '';
+    
+    return `
+        <div class="mb-4">
+            ${items.map(item => `
+                <div class="card mb-1 item-${criticality} draggable-item" 
+                     data-item-id="${item.item_id}" 
+                     data-item-name="${item.name}"
+                     data-item-category="${item.category}"
+                     data-item-criticality="${criticality}"
+                     data-item-reasons="${(item.reasons || []).join(', ')}"
+                     data-item-quantity="${item.quantity}"
+                     draggable="true">
+                    <div class="card-body p-1">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-grip-vertical drag-handle me-2 text-muted"></i>
+                                    <strong>${item.name}</strong>
+                                    <!--<span class="badge bg-secondary ms-2 small">${item.category}</span>
+                                    ${item.user_added ? '<span class="badge bg-info ms-1 small">Custom</span>' : ''}
+                                    <span class="badge badge-${criticality} ms-1 small">${criticality}</span>-->
+                                </div>
+                                <!--${item.reasons && item.reasons.length > 0 ? `
+                                <div class="small text-muted mt-1">
+                                    ${item.reasons.join(', ')}
+                                </div>` : ''}-->
+                            </div>
+                            <div class="text-end">
+                                <span class="small text-muted">Qty: ${item.quantity}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+// Tasks section function - kept for potential future use but not called
+function renderTasksSection(title, tasks, urgency, icon) {
+    if (!tasks || tasks.length === 0) return '';
+    
+    return `
+        <div class="mb-4">
+            <h6><i class="${icon} me-2"></i>${title} (${tasks.length})</h6>
+            ${tasks.map(task => `
+                <div class="card mb-2 task-${urgency}">
+                    <div class="card-body p-3">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" ${task.completed ? 'checked' : ''}>
+                            <label class="form-check-label">
+                                <strong>${task.title}</strong>
+                                <div class="small text-muted">${task.details}</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderTripDetailsSection() {
+    // Helper function to format activities
+    const formatActivities = (activities) => {
+        if (!activities || activities.length === 0) return 'None selected';
+        return activities.map(activity => 
+            activity.charAt(0).toUpperCase() + activity.slice(1).replace('_', ' ')
+        ).join(', ');
+    };
+
+    // Helper function to format special needs
+    const formatSpecialNeeds = (specialNeeds) => {
+        if (!specialNeeds || specialNeeds.length === 0) return 'None';
+        return specialNeeds.join(', ');
+    };
+
+    return `
+        <div class="card trip-details-card">
+            <div class="card-body">
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-plane-departure me-2"></i>From
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.source || 'Not specified'}
+                    </div>
+                </div>
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-plane-arrival me-2"></i>To
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.destination || 'Not specified'}
+                    </div>
+                </div>
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-calendar-alt me-2"></i>Dates
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.start_date && currentTripData.end_date ? 
+                          `${new Date(currentTripData.start_date).toLocaleDateString()} - ${new Date(currentTripData.end_date).toLocaleDateString()}` : 
+                          'Not specified'}
+                    </div>
+                </div>
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-clock me-2"></i>Duration
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.duration_days ? currentTripData.duration_days + ' days' : 'Not calculated'}
+                    </div>
+                </div>
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-globe me-2"></i>Travel Type
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.travel_type || 'Auto-detected'}
+                    </div>
+                </div>
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-briefcase me-2"></i>Purpose
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.purpose || 'Not specified'}
+                    </div>
+                </div>
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-suitcase-rolling me-2"></i>Luggage
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.luggage_types && currentTripData.luggage_types.length > 0 ? 
+                          currentTripData.luggage_types.join(', ') : 'Not specified'}
+                    </div>
+                </div>
+
+                ${currentTripData.context_summary && currentTripData.context_summary.temp_category ? `
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-thermometer-half me-2"></i>Temperature
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.context_summary.temp_category.charAt(0).toUpperCase() + currentTripData.context_summary.temp_category.slice(1)} weather
+                    </div>
+                </div>` : ''}
+
+
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-running me-2"></i>Activities
+                    </div>
+                    <div class="trip-detail-value">
+                        ${formatActivities(currentTripData.activities)}
+                    </div>
+                </div>
+
+                ${currentTripData.special_needs && currentTripData.special_needs.length > 0 ? `
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-heart me-2"></i>Special Needs
+                    </div>
+                    <div class="trip-detail-value">
+                        ${formatSpecialNeeds(currentTripData.special_needs)}
+                    </div>
+                </div>` : ''}
+
+                ${currentTripData.accommodation ? `
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-bed me-2"></i>Accommodation
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.accommodation}
+                    </div>
+                </div>` : ''}
+
+                ${currentTripData.gender ? `
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-user me-2"></i>Gender
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.gender}
+                    </div>
+                </div>` : ''}
+
+                ${currentTripData.age ? `
+                <div class="trip-detail-item">
+                    <div class="trip-detail-label">
+                        <i class="fas fa-birthday-cake me-2"></i>Age
+                    </div>
+                    <div class="trip-detail-value">
+                        ${currentTripData.age} years old
+                    </div>
+                </div>` : ''}
+            </div>
+        </div>
+    `;
+}
+
+// Global variables for tracking modifications
+let modificationCounts = {
+    added: 0,
+    removed: 0,
+    modified: 0
+};
+
+let currentChecklistId = null;
+let originalItemQuantities = {};
+
+// Reset state on page load to prevent conflicts from redirects
+function resetGlobalState() {
+    console.log('Resetting global state...');
+    currentChecklistId = null;
+    modificationCounts = { added: 0, removed: 0, modified: 0 };
+    originalItemQuantities = {};
+}
+
+// Username localStorage functionality
+function initializeUsername() {
+    const usernameInput = document.getElementById('username');
+    if (usernameInput) {
+        // Load saved username
+        const savedUsername = localStorage.getItem('packingapp_username');
+        if (savedUsername) {
+            usernameInput.value = savedUsername;
+        }
+        
+        // Save username when changed and load feedback count
+        usernameInput.addEventListener('blur', function() {
+            if (this.value.trim()) {
+                localStorage.setItem('packingapp_username', this.value.trim());
+                loadUserFeedbackCount(this.value.trim());
+            } else {
+                hideFeedbackBadge();
+            }
+        });
+        
+        // Load feedback count on page load if username exists
+        if (savedUsername) {
+            loadUserFeedbackCount(savedUsername);
+        }
+        
+        // Also save on form submission
+        const form = document.getElementById('packingForm');
+        if (form) {
+            form.addEventListener('submit', function() {
+                if (usernameInput.value.trim()) {
+                    localStorage.setItem('packingapp_username', usernameInput.value.trim());
+                }
+            });
+        }
+    }
+}
+
+// Call reset on page load
+document.addEventListener('DOMContentLoaded', function() {
+    resetGlobalState();
+    
+    // Also reset when form is shown (in case of SPA-like behavior)
+    if (window.location.pathname.includes('generate')) {
+        resetGlobalState();
+    }
+    
+    // Username localStorage functionality
+    initializeUsername();
+});
+
+// Interaction functions
+function togglePacked(itemId) {
+    // Visual feedback only - doesn't affect modification counts
+    const checkbox = event.target;
+    const itemCard = checkbox.closest('.card');
+    const itemName = itemCard.querySelector('strong');
+    
+    if (checkbox.checked) {
+        itemName.classList.add('item-packed');
+        itemCard.style.opacity = '0.7';
+    } else {
+        itemName.classList.remove('item-packed');
+        itemCard.style.opacity = '1';
+    }
+}
+
+function adjustQuantity(itemId, delta) {
+    const quantityInput = document.querySelector(`[data-item-id="${itemId}"] input[type="number"]`);
+    const currentQuantity = parseInt(quantityInput.value);
+    const newQuantity = Math.max(1, currentQuantity + delta);
+    
+    quantityInput.value = newQuantity;
+    setQuantity(itemId, newQuantity);
+}
+
+function setQuantity(itemId, quantity) {
+    quantity = parseInt(quantity);
+    if (quantity < 1) quantity = 1;
+    
+    // Track if this is a modification (not first time setting)
+    if (originalItemQuantities[itemId] && originalItemQuantities[itemId] !== quantity) {
+        if (!document.querySelector(`[data-item-id="${itemId}"]`).dataset.quantityModified) {
+            modificationCounts.modified++;
+            document.querySelector(`[data-item-id="${itemId}"]`).dataset.quantityModified = 'true';
+            updateModificationCountsDisplay();
+        }
+    }
+    
+    // Make API call to update backend
+    if (currentChecklistId) {
+        updateChecklistItem(itemId, 'adjust_quantity', { quantity: quantity });
+    }
+}
+
+function removeItem(itemId) {
+    if (confirm('Are you sure you want to remove this item from your checklist?')) {
+        const itemCard = document.querySelector(`[data-item-id="${itemId}"]`);
+        
+        // Check if it's a user-added item or original item
+        const isUserAdded = itemCard.querySelector('.badge.bg-info');
+        
+        if (isUserAdded) {
+            // If user-added, don't count as "removed", just reverse the "added"
+            modificationCounts.added = Math.max(0, modificationCounts.added - 1);
+        } else {
+            modificationCounts.removed++;
+        }
+        
+        updateModificationCountsDisplay();
+        
+        // Animate removal
+        itemCard.style.transition = 'opacity 0.3s, transform 0.3s';
+        itemCard.style.opacity = '0';
+        itemCard.style.transform = 'translateX(-100%)';
+        
+        setTimeout(() => {
+            itemCard.remove();
+        }, 300);
+        
+        // Make API call to update backend
+        if (currentChecklistId) {
+            updateChecklistItem(itemId, 'remove_item');
+        }
+    }
+}
+
+function removeCustomItem(itemId) {
+    if (confirm('Are you sure you want to remove this custom item?')) {
+        const itemCard = document.querySelector(`[data-item-id="${itemId}"]`);
+        
+        // Decrease added count since this is a custom item
+        modificationCounts.added = Math.max(0, modificationCounts.added - 1);
+        updateModificationCountsDisplay();
+        
+        // Also remove from My Packing List if it's there
+        if (selectedItems.has(itemId)) {
+            selectedItems.delete(itemId);
+            updateMyPackingListDisplay();
+        }
+        
+        // Animate removal
+        itemCard.style.transition = 'opacity 0.3s, transform 0.3s';
+        itemCard.style.opacity = '0';
+        itemCard.style.transform = 'translateX(-100%)';
+        
+        setTimeout(() => {
+            itemCard.remove();
+        }, 300);
+    }
+}
+
+function addCustomItem() {
+    $('#addItemModal').modal('show');
+}
+
+// API functions
+function updateChecklistItem(itemId, action, data = {}) {
+    const payload = {
+        action: action,
+        item_id: itemId,
+        ...data
+    };
+    
+    $.ajax({
+        url: `/packing_checklist/edit/${currentChecklistId}/`,
+        method: 'POST',
+        data: JSON.stringify(payload),
+        contentType: 'application/json',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        success: function(response) {
+            console.log('Item updated successfully');
+        },
+        error: function(xhr) {
+            console.error('Failed to update item:', xhr.responseJSON);
+            alert('Failed to update item. Please try again.');
+        }
+    });
+}
+
+function searchCatalogItems(query, category = null) {
+    const params = new URLSearchParams({ q: query });
+    if (category) params.append('category', category);
+    
+    return $.ajax({
+        url: `/packing_checklist/search/?${params.toString()}`,
+        method: 'GET'
+    });
+}
+
+function addNewCustomItem(itemData) {
+    
+    modificationCounts.added++;
+    updateModificationCountsDisplay();
+    
+    // Generate unique ID for the custom item
+    const itemId = `USER-${Date.now()}`;
+    console.log('📝 Generated item ID:', itemId);
+    
+    // Add to current checklist display (left panel) but hidden since it will be auto-selected
+    const newItemHtml = renderNewCustomItem(itemData, itemId);
+    const customItemsContainer = $('.col-lg-8').find('.mb-4').first();
+    console.log('🎯 Custom items container found:', customItemsContainer.length > 0);
+    customItemsContainer.append(newItemHtml);
+    console.log('✅ Added to left panel');
+    
+    // Automatically add the custom item to "My Packing List"
+    const nextPriority = selectedItems.size + 1;
+    console.log('📊 Current selectedItems size:', selectedItems.size, 'Next priority:', nextPriority);
+    
+    const itemToAdd = {
+        id: itemId,
+        name: itemData.name,
+        category: itemData.category || 'PER',
+        criticality: 'optional',
+        reasons: ['User added custom item'],
+        quantity: itemData.quantity || 1,
+        priority: nextPriority,
+        packed: false,
+        user_added: true
+    };
+    
+    selectedItems.set(itemId, itemToAdd);
+    console.log('✅ Added to selectedItems Map. New size:', selectedItems.size);
+    console.log('📋 Item details:', itemToAdd);
+    
+    console.log('🔄 About to set timeout for hiding item...');
+    // Hide the item in the left panel since it's now selected
+    setTimeout(() => {
+        // Only target items in the left panel (draggable items), not in My Packing List
+        const sourceItem = document.querySelector(`.draggable-item[data-item-id="${itemId}"]:not(.selected-item)`);
+        if (sourceItem) {
+            sourceItem.style.display = 'none';
+            console.log('✅ Hidden item in left panel');
+        } else {
+            console.log('⚠️ Could not find item in left panel to hide');
+        }
+    }, 100);
+    
+    // Update the My Packing List display
+    console.log('🔄 Calling updateMyPackingListDisplay...');
+    console.log('🔍 selectedItems before update:', selectedItems);
+    console.log('🔍 selectedItems size before update:', selectedItems.size);
+    
+    try {
+        console.log('🎯 About to call updateMyPackingListDisplay function...');
+        console.log('🎯 Function exists:', typeof updateMyPackingListDisplay);
+        updateMyPackingListDisplay();
+        console.log('✅ updateMyPackingListDisplay completed successfully');
+        
+        // FIX: Ensure drag-and-drop works after custom item addition
+        setTimeout(() => {
+            const customItem = document.querySelector(`[data-item-id="${itemId}"].selected-item`);
+            if (customItem && !customItem.draggable) {
+                customItem.draggable = true;
+                customItem.setAttribute('draggable', 'true');
+                console.log('🔧 Fixed draggable attribute for custom item:', itemId);
+            }
+            console.log('✅ Post-custom-item drag-and-drop check complete');
+        }, 100);
+        
+    } catch (error) {
+        console.error('❌ Error in updateMyPackingListDisplay:', error);
+        console.error('❌ Error stack:', error.stack);
+        console.error('❌ Error message:', error.message);
+    }
+    
+    // Hide empty state if visible
+    const emptyState = document.querySelector('.empty-state');
+    if (emptyState) {
+        emptyState.style.display = 'none';
+        console.log('✅ Hidden empty state');
+    }
+    
+    // Check if My Packing List container exists
+    const myPackingList = document.getElementById('selectedItemsList');
+    if (myPackingList) {
+        console.log('✅ My Packing List container found');
+        console.log('📋 Current content length:', myPackingList.innerHTML.length);
+        console.log('📋 Current content preview:', myPackingList.innerHTML.substring(0, 200));
+    } else {
+        console.error('❌ My Packing List container NOT found! Looking for #selectedItemsList');
+    }
+    
+    console.log(`🎉 Custom item "${itemData.name}" processed with priority ${nextPriority}`);
+    
+    // Make API call to update backend
+    if (!currentChecklistId) {
+        console.error('❌ No currentChecklistId set! Cannot add item.');
+        alert('Error: No active checklist found. Please generate a checklist first.');
+        return;
+    }
+    
+    if (currentChecklistId) {
+        const payload = {
+            action: 'add_item',
+            item_name: itemData.name,
+            category: itemData.category || 'PER',
+            quantity: itemData.quantity || 1
+        };
+        
+        console.log('Making request to:', `/packing_checklist/edit/${currentChecklistId}/`);
+        console.log('Payload:', payload);
+        
+        $.ajax({
+            url: `/packing_checklist/edit/${currentChecklistId}/`,
+            method: 'POST',
+            data: JSON.stringify(payload),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            success: function(response) {
+                console.log('Item added successfully:', response);
+            },
+            error: function(xhr, status, error) {
+                console.error('Failed to add item:', {
+                    status: xhr.status,
+                    statusText: xhr.statusText,
+                    responseJSON: xhr.responseJSON,
+                    error: error
+                });
+                alert('Failed to add item. Please try again.');
+            }
+        });
+    }
+}
+
+function renderNewCustomItem(itemData, itemId) {
+    // Use provided itemId or generate new one if not provided
+    if (!itemId) {
+        itemId = `USER-${Date.now()}`;
+    }
+    return `
+        <div class="card mb-1 item-optional draggable-item" 
+             data-item-id="${itemId}"
+             data-item-name="${itemData.name}"
+             data-item-category="${itemData.category || 'PER'}"
+             data-item-criticality="optional"
+             data-item-reasons="User added custom item"
+             data-item-quantity="${itemData.quantity || 1}"
+             draggable="true">
+            <div class="card-body p-1">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-grip-vertical drag-handle me-2 text-muted"></i>
+                            <strong>${itemData.name}</strong>
+                            <span class="badge bg-secondary ms-2 small">${itemData.category || 'PER'}</span>
+                            <span class="badge bg-info ms-1 small">Custom</span>
+                        </div>
+                        <div class="small text-muted mt-1">User added • Click and drag to add to packing list</div>
+                    </div>
+                    <div class="text-end">
+                        <div class="input-group input-group-sm" style="width: 70px;">
+                            <span class="input-group-text">x${itemData.quantity || 1}</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger mt-1" onclick="removeCustomItem('${itemId}')">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function updateModificationCountsDisplay() {
+    // Update any visible counters (for when rating form is shown)
+    $('#modificationSummary').html(`
+        <div class="alert alert-info">
+            <strong>Your Modifications:</strong> 
+            Added ${modificationCounts.added} items, 
+            Removed ${modificationCounts.removed} items, 
+            Modified ${modificationCounts.modified} quantities
+        </div>
+    `);
+}
+
+function initializeChecklistInteractions(checklist) {
+    const newId = checklist.checklist_id;
+    console.log('🔄 initializeChecklistInteractions called');
+    console.log('Previous currentChecklistId:', currentChecklistId);
+    console.log('New checklist ID:', newId);
+    
+    currentChecklistId = newId;
+    modificationCounts = { added: 0, removed: 0, modified: 0 };
+    originalItemQuantities = {};
+    
+    // Validate the ID is properly set
+    if (!currentChecklistId || currentChecklistId !== newId) {
+        console.error('❌ Failed to set currentChecklistId properly!');
+        console.error('Expected:', newId, 'Got:', currentChecklistId);
+    } else {
+        console.log('✅ currentChecklistId set successfully to:', currentChecklistId);
+    }
+    
+    // Store original quantities for tracking modifications
+    checklist.items.forEach(item => {
+        originalItemQuantities[item.item_id] = item.quantity;
+    });
+}
+
+// Modal functions
+function setupItemSearchModal() {
+    let searchTimeout;
+    
+    $('#itemSearch').on('input', function() {
+        const query = $(this).val().trim();
+        
+        clearTimeout(searchTimeout);
+        
+        if (query.length >= 2) {
+            searchTimeout = setTimeout(() => {
+                performItemSearch(query);
+            }, 300);
+        } else {
+            $('#searchResults').hide();
+        }
+    });
+}
+
+// Autocomplete functionality for source and destination fields
+function setupAutocomplete() {
+    setupFieldAutocomplete('source', 'sourceAutocomplete');
+    setupFieldAutocomplete('destination', 'destinationAutocomplete');
+}
+
+function setupFieldAutocomplete(fieldId, dropdownId) {
+    const field = document.getElementById(fieldId);
+    const dropdown = document.getElementById(dropdownId);
+    let searchTimeout;
+    
+    if (!field || !dropdown) return;
+    
+    field.addEventListener('input', function() {
+        const query = this.value.trim();
+        clearTimeout(searchTimeout);
+        
+        if (query.length >= 1) {
+            searchTimeout = setTimeout(() => {
+                fetchDestinations(query, dropdown, field);
+            }, 200);
+        } else {
+            hideDropdown(dropdown);
+        }
+    });
+    
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!field.contains(e.target) && !dropdown.contains(e.target)) {
+            hideDropdown(dropdown);
+        }
+    });
+    
+    // Handle keyboard navigation
+    field.addEventListener('keydown', function(e) {
+        const items = dropdown.querySelectorAll('.autocomplete-item');
+        const activeItem = dropdown.querySelector('.autocomplete-item.active');
+        
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (activeItem) {
+                activeItem.classList.remove('active');
+                const nextItem = activeItem.nextElementSibling;
+                if (nextItem) {
+                    nextItem.classList.add('active');
+                } else if (items.length > 0) {
+                    items[0].classList.add('active');
+                }
+            } else if (items.length > 0) {
+                items[0].classList.add('active');
+            }
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (activeItem) {
+                activeItem.classList.remove('active');
+                const prevItem = activeItem.previousElementSibling;
+                if (prevItem) {
+                    prevItem.classList.add('active');
+                } else if (items.length > 0) {
+                    items[items.length - 1].classList.add('active');
+                }
+            } else if (items.length > 0) {
+                items[items.length - 1].classList.add('active');
+            }
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (activeItem) {
+                selectDestination(activeItem.dataset.value, field, dropdown);
+            }
+        } else if (e.key === 'Escape') {
+            hideDropdown(dropdown);
+        }
+    });
+}
+
+function fetchDestinations(query, dropdown, field) {
+    fetch(`/packing_checklist/destinations/?q=${encodeURIComponent(query)}`)
+        .then(response => response.json())
+        .then(data => {
+            displayDestinations(data.destinations || [], dropdown, field);
+        })
+        .catch(error => {
+            console.error('Error fetching destinations:', error);
+            hideDropdown(dropdown);
+        });
+}
+
+function displayDestinations(destinations, dropdown, field) {
+    if (destinations.length === 0) {
+        hideDropdown(dropdown);
+        return;
+    }
+    
+    const html = destinations.map(dest => `
+        <div class="autocomplete-item" data-value="${dest.value}" title="${dest.label}">
+            <div class="autocomplete-item-main">${dest.label}</div>
+            <div class="autocomplete-item-sub">${dest.country}</div>
+        </div>
+    `).join('');
+    
+    dropdown.innerHTML = html;
+    showDropdown(dropdown);
+    
+    // Add click handlers
+    dropdown.querySelectorAll('.autocomplete-item').forEach(item => {
+        item.addEventListener('click', function() {
+            selectDestination(this.dataset.value, field, dropdown);
+        });
+        
+        item.addEventListener('mouseenter', function() {
+            dropdown.querySelectorAll('.autocomplete-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+}
+
+function selectDestination(value, field, dropdown) {
+    field.value = value;
+    hideDropdown(dropdown);
+    
+    // Trigger change event for any listeners
+    field.dispatchEvent(new Event('change'));
+}
+
+function showDropdown(dropdown) {
+    dropdown.style.display = 'block';
+}
+
+function hideDropdown(dropdown) {
+    dropdown.style.display = 'none';
+}
+
+function performItemSearch(query) {
+    searchCatalogItems(query).done(function(response) {
+        displaySearchResults(response.items || []);
+    }).fail(function() {
+        $('#searchResultsList').html('<p class="text-muted">Search failed. Please try again.</p>');
+        $('#searchResults').show();
+    });
+}
+
+function displaySearchResults(results) {
+    const resultsList = $('#searchResultsList');
+    
+    if (results.length === 0) {
+        resultsList.html('<p class="text-muted">No items found. Try different keywords.</p>');
+    } else {
+        const html = results.map(item => `
+            <div class="p-2 border-bottom cursor-pointer search-result-item" 
+                 onclick="selectCatalogItem('${item.item_id}', '${item.name}', '${item.category}')">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <span class="badge bg-secondary ms-2">${item.category}</span>
+                    </div>
+                    <small class="text-muted">${item.criticality}</small>
+                </div>
+                <small class="text-muted">${item.description}</small>
+            </div>
+        `).join('');
+        
+        resultsList.html(html);
+    }
+    
+    $('#searchResults').show();
+}
+
+function selectCatalogItem(itemId, name, category) {
+    $('#customItemName').val(name);
+    $('#customItemCategory').val(category);
+    $('#searchResults').hide();
+    $('#itemSearch').val('');
+}
+
+function submitCustomItem() {
+    const name = $('#customItemName').val().trim();
+    const category = $('#customItemCategory').val();
+    const quantity = parseInt($('#customItemQuantity').val());
+    
+    if (!name) {
+        alert('Please enter an item name');
+        return;
+    }
+    
+    const itemData = {
+        name: name,
+        category: category,
+        quantity: quantity
+    };
+    
+    addNewCustomItem(itemData);
+    
+    // Reset form and close modal
+    $('#customItemForm')[0].reset();
+    $('#customItemQuantity').val(1);
+    $('#addItemModal').modal('hide');
+}
+
+function submitChecklist(checklistId) {
+    // Submit checklist with selected items and priorities
+    console.log('🚀 submitChecklist called');
+    console.log('Selected items:', selectedItems);
+    console.log('Parameter checklistId:', checklistId);
+    console.log('Global currentChecklistId:', currentChecklistId);
+    
+    if (selectedItems.size === 0) {
+        alert('Please add some items to your packing list before submitting.');
+        return;
+    }
+    
+    // Validate the checklist ID
+    if (!checklistId || checklistId !== currentChecklistId) {
+        console.warn('⚠️ Mismatched checklist IDs!');
+        console.warn('Parameter:', checklistId);
+        console.warn('Global:', currentChecklistId);
+    }
+    
+    const submitBtn = event.target;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+    
+    // Convert selected items to array format for backend
+    const selectedItemsArray = Array.from(selectedItems.values()).map(item => ({
+        item_id: item.id,
+        name: item.name,
+        category: item.category,
+        criticality: item.criticality,
+        quantity: item.quantity,
+        priority: item.priority,
+        packed: item.packed,
+        reasons: item.reasons
+    }));
+    
+    const submitUrl = `/packing_checklist/submit/${checklistId}/`;
+    console.log('Submitting to URL:', submitUrl);
+    
+    // Get username from the form
+    const usernameField = document.getElementById('username');
+    const username = usernameField ? usernameField.value.trim() : '';
+    
+    fetch(submitUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            user_id: username || 'web_user',
+            username: username,
+            comments: 'Checklist submitted via drag-and-drop interface',
+            selected_items: selectedItemsArray,
+            total_selected_items: selectedItems.size,
+            items_packed: Array.from(selectedItems.values()).filter(item => item.packed).length
+        })
+    })
+    .then(response => {
+        console.log('Submit response status:', response.status);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Submit response data:', data);
+        if (data.success) {
+            // Store P₀ if this is the user's first submission
+            if (!hasStoredP0(username)) {
+                console.log('First submission detected - storing P₀');
+                storeP0(selectedItemsArray, username);
+            } else {
+                console.log('Subsequent submission - P₀ already exists');
+            }
+            
+            // Show simple success message without stats
+            showSuccessMessage('Packing list submitted successfully!');
+            
+            // Reset the submit button only (keep the selected items)
+            resetChecklistForm();
+            
+            /* COMMENTED OUT - Show submission states (stats)
+            // Store success message and stats in session storage
+            sessionStorage.setItem('submissionSuccess', JSON.stringify({
+                message: 'Packing list submitted successfully!',
+                stats: {
+                    ...data.stats,
+                    items_selected: selectedItems.size,
+                    items_packed: Array.from(selectedItems.values()).filter(item => item.packed).length
+                }
+            }));
+            // Redirect to generate page with fresh form
+            window.location.href = '/packing_checklist/generate/';
+            */
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Submit Checklist';
+            alert('❌ Failed to submit checklist: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error submitting checklist:', error);
+        console.error('Error details:', error.message);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Submit Checklist';
+        alert('❌ Error submitting checklist: ' + error.message + '. Check console for details.');
+    });
+}
+
+function generateRandomInputs() {
+    // Define random options for each field (must match backend enums)
+    const purposes = ['Leisure Trip', 'Business Trip', 'Family Visit', 'Adventure Trip'];
+    const luggageTypes = ['Personal Item', 'Carry-On', 'Checked Baggage'];
+    const activitiesList = ['Hiking', 'Camping', 'Snow Sports', 'Water Sports', 'Business Events', 'Fitness Activities', 'Photography', 'Weddings or Ceremonies', 'Wildlife & Nature'];
+    const specialNeedsOptions = ['Medical Needs', 'Accessibility Needs', 'Pregnancy Needs', 'With Infant', 'With Child', 'With Pet', 'Athlete Equipment', 'Service Animal', 'Senior Traveler'];
+    const accommodationOptions = ['Hotel or Resort', 'Short-Term Rental', 'With Family or Friends'];
+    const genderOptions = ['Female', 'Male', 'Non-binary', 'Other'];
+
+    // Add visual styling to distinguish manual vs auto fields
+    document.getElementById('source').classList.add('manual-input');
+    document.getElementById('destination').classList.add('manual-input');
+    document.getElementById('start_date').classList.add('manual-input');
+    document.getElementById('end_date').classList.add('manual-input');
+
+    // Randomly select purpose
+    const randomPurpose = purposes[Math.floor(Math.random() * purposes.length)];
+    const purposeField = document.getElementById('purpose');
+    if (purposeField) {
+        purposeField.value = randomPurpose;
+        purposeField.classList.add('auto-filled');
+        console.log('Purpose set to:', randomPurpose);
+    } else {
+        console.error('Purpose field not found!');
+    }
+
+    // Randomly select 1-2 luggage types (checkboxes)
+    const numLuggage = Math.floor(Math.random() * 2) + 1; // 1-2 luggage types
+    const shuffledLuggage = [...luggageTypes].sort(() => 0.5 - Math.random());
+    const selectedLuggage = shuffledLuggage.slice(0, numLuggage);
+    
+    // Clear all luggage checkboxes first
+    document.querySelectorAll('input[name="luggage_types"]').forEach(checkbox => {
+        checkbox.checked = false;
+        checkbox.classList.remove('auto-filled');
+        // Remove visual highlighting from parent container
+        const parentFormCheck = checkbox.closest('.form-check');
+        if (parentFormCheck) {
+            parentFormCheck.classList.remove('auto-filled-container');
+        }
+    });
+    
+    // Check randomly selected luggage types
+    selectedLuggage.forEach(luggage => {
+        const checkbox = document.querySelector(`input[name="luggage_types"][value="${luggage}"]`);
+        if (checkbox) {
+            checkbox.checked = true;
+            checkbox.classList.add('auto-filled');
+            // Add visual highlighting to the parent form-check container
+            const parentFormCheck = checkbox.closest('.form-check');
+            if (parentFormCheck) {
+                parentFormCheck.classList.add('auto-filled-container');
+            }
+            console.log('Luggage checkbox checked:', luggage);
+        } else {
+            console.error('Luggage checkbox not found for:', luggage);
+        }
+    });
+
+    // Randomly select 2-4 activities
+    const numActivities = Math.floor(Math.random() * 3) + 2; // 2-4 activities
+    const shuffledActivities = [...activitiesList].sort(() => 0.5 - Math.random());
+    const selectedActivities = shuffledActivities.slice(0, numActivities);
+    
+    // Clear all activity checkboxes first
+    document.querySelectorAll('input[name="activities"]').forEach(checkbox => {
+        checkbox.checked = false;
+        checkbox.classList.remove('auto-filled');
+    });
+    
+    // Check randomly selected activities
+    selectedActivities.forEach(activity => {
+        const checkbox = document.querySelector(`input[name="activities"][value="${activity}"]`);
+        if (checkbox) {
+            checkbox.checked = true;
+            checkbox.classList.add('auto-filled');
+            // Add visual highlighting to the parent form-check container
+            const parentFormCheck = checkbox.closest('.form-check');
+            if (parentFormCheck) {
+                parentFormCheck.classList.add('auto-filled-container');
+            }
+            console.log('Activity checkbox checked:', activity);
+        } else {
+            console.error('Activity checkbox not found for:', activity);
+        }
+    });
+
+    // Randomly select 0-2 special needs (or none)
+    const numSpecialNeeds = Math.floor(Math.random() * 3); // 0-2 special needs
+    
+    // Clear all special needs checkboxes first
+    document.querySelectorAll('input[name="special_needs"]').forEach(checkbox => {
+        checkbox.checked = false;
+        checkbox.classList.remove('auto-filled');
+    });
+    
+    const selectedSpecialNeeds = [];
+    if (numSpecialNeeds > 0) {
+        const shuffledSpecialNeeds = [...specialNeedsOptions].sort(() => 0.5 - Math.random());
+        const selectedList = shuffledSpecialNeeds.slice(0, numSpecialNeeds);
+        selectedSpecialNeeds.push(...selectedList);
+        
+        selectedList.forEach(specialNeed => {
+            const checkbox = document.querySelector(`input[name="special_needs"][value="${specialNeed}"]`);
+            if (checkbox) {
+                checkbox.checked = true;
+                checkbox.classList.add('auto-filled');
+                // Add visual highlighting to the parent form-check container
+                const parentFormCheck = checkbox.closest('.form-check');
+                if (parentFormCheck) {
+                    parentFormCheck.classList.add('auto-filled-container');
+                }
+                console.log('Special needs checkbox checked:', specialNeed);
+            } else {
+                console.error('Special needs checkbox not found for:', specialNeed);
+            }
+        });
+    }
+
+    // Randomly select accommodation (70% chance of setting a value)
+    const includeAccommodation = Math.random() > 0.3;
+    let selectedAccommodation = '';
+    if (includeAccommodation) {
+        selectedAccommodation = accommodationOptions[Math.floor(Math.random() * accommodationOptions.length)];
+        const accommodationField = document.getElementById('accommodation');
+        if (accommodationField) {
+            accommodationField.value = selectedAccommodation;
+            accommodationField.classList.add('auto-filled');
+            console.log('Accommodation set to:', selectedAccommodation);
+        }
+    } else {
+        const accommodationField = document.getElementById('accommodation');
+        if (accommodationField) {
+            accommodationField.value = '';
+            accommodationField.classList.remove('auto-filled');
+        }
+    }
+
+    // Don't set gender randomly - leave it for user to choose
+    const genderField = document.getElementById('gender');
+    if (genderField) {
+        genderField.value = '';
+        genderField.classList.remove('auto-filled');
+    }
+
+    // Don't set age randomly - leave it for user to choose
+    const ageField = document.getElementById('age');
+    if (ageField) {
+        ageField.value = '';
+        ageField.classList.remove('auto-filled');
+    }
+
+    console.log('✅ Random inputs generated successfully:', {
+        purpose: randomPurpose,
+        luggage: selectedLuggage,
+        activities: selectedActivities,
+        specialNeeds: selectedSpecialNeeds.length > 0 ? selectedSpecialNeeds : 'None',
+        accommodation: selectedAccommodation || 'None',
+        gender: 'User choice (not auto-filled)',
+        age: 'User choice (not auto-filled)'
+    });
+}
+
+// Drag and Drop Functionality
+let selectedItems = new Map(); // Map to store selected items with priority order
+let draggedElement = null;
+
+function initializeDragAndDrop() {
+    console.log('Initializing drag and drop...');
+    
+    // Add event listeners to all draggable items
+    document.addEventListener('dragstart', function(e) {
+        if (e.target.classList.contains('draggable-item')) {
+            draggedElement = e.target;
+            e.target.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', e.target.outerHTML);
+        }
+    });
+    
+    document.addEventListener('dragend', function(e) {
+        if (e.target.classList.contains('draggable-item')) {
+            e.target.style.opacity = '1';
+            draggedElement = null;
+        }
+    });
+    
+    // Setup drop zone for "My Packing List"
+    const selectedItemsList = document.getElementById('selectedItemsList');
+    if (selectedItemsList) {
+        selectedItemsList.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            
+            // Check if this is internal reordering (dragging a selected-item within the list)
+            const dragging = document.querySelector('.selected-item.dragging');
+            
+            if (dragging) {
+                // This is internal reordering - handle positioning
+                const afterElement = getDragAfterElement(this, e.clientY);
+                
+                if (afterElement == null) {
+                    this.appendChild(dragging);
+                } else {
+                    this.insertBefore(dragging, afterElement);
+                }
+                
+                // Don't show drop-zone-active for internal reordering
+            } else {
+                // This is external drop (from left panel) - show visual feedback
+                this.classList.add('drop-zone-active');
+            }
+        });
+        
+        selectedItemsList.addEventListener('dragleave', function(e) {
+            // Only remove the class if we're leaving the container entirely
+            if (!this.contains(e.relatedTarget)) {
+                this.classList.remove('drop-zone-active');
+            }
+        });
+        
+        selectedItemsList.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('drop-zone-active');
+            
+            if (draggedElement) {
+                const itemId = draggedElement.dataset.itemId;
+                
+                // Check if item is already selected
+                if (!selectedItems.has(itemId)) {
+                    // Calculate insertion position - if dropping near existing items, insert there
+                    // Otherwise, add to end (current behavior)
+                    const afterElement = getDragAfterElement(this, e.clientY);
+                    addToMyPackingList(draggedElement, afterElement);
+                } else {
+                    console.log('Item already in packing list');
+                }
+            }
+        });
+    }
+}
+
+function addToMyPackingList(itemElement, afterElement = null) {
+    const itemData = {
+        id: itemElement.dataset.itemId,
+        name: itemElement.dataset.itemName,
+        category: itemElement.dataset.itemCategory,
+        criticality: itemElement.dataset.itemCriticality,
+        reasons: itemElement.dataset.itemReasons,
+        quantity: parseInt(itemElement.dataset.itemQuantity) || 1
+    };
+    
+    let insertPriority;
+    
+    if (afterElement) {
+        // Insert at specific position based on afterElement
+        const afterItemId = afterElement.dataset.itemId;
+        const afterItem = selectedItems.get(afterItemId);
+        insertPriority = afterItem ? afterItem.priority : selectedItems.size + 1;
+        
+        // Shift priorities of items that come after the insertion point
+        selectedItems.forEach((item, id) => {
+            if (item.priority >= insertPriority) {
+                item.priority += 1;
+            }
+        });
+    } else {
+        // Add to end (current behavior)
+        insertPriority = selectedItems.size + 1;
+    }
+    
+    // Add to selected items map
+    selectedItems.set(itemData.id, {
+        ...itemData,
+        priority: insertPriority,
+        packed: false
+    });
+    
+    // Hide the item from the left panel (generated items)
+    const sourceItem = document.querySelector(`.draggable-item[data-item-id="${itemData.id}"]`);
+    if (sourceItem) {
+        sourceItem.style.display = 'none';
+    }
+    
+    // Update the display
+    updateMyPackingListDisplay();
+    
+    // Hide the empty state
+    const emptyState = document.querySelector('.empty-state');
+    if (emptyState) {
+        emptyState.style.display = 'none';
+    }
+    
+    console.log(`Added ${itemData.name} to packing list at priority ${insertPriority}`);
+}
+
+// Performance optimization: DOM update throttling
+let updateScheduled = false;
+let lastUpdateTime = 0;
+const UPDATE_THROTTLE_MS = 16; // ~60fps throttling
+
+function updateMyPackingListDisplay() {
+    // Throttle updates to prevent excessive DOM manipulation
+    const now = Date.now();
+    if (updateScheduled || (now - lastUpdateTime) < UPDATE_THROTTLE_MS) {
+        if (!updateScheduled) {
+            updateScheduled = true;
+            requestAnimationFrame(() => {
+                updateScheduled = false;
+                lastUpdateTime = Date.now();
+                performPackingListUpdate();
+            });
+        }
+        return;
+    }
+    
+    lastUpdateTime = now;
+    performPackingListUpdate();
+}
+
+function performPackingListUpdate() {
+    console.log('🔄 updateMyPackingListDisplay called (throttled)');
+    console.log('📊 selectedItems.size:', selectedItems.size);
+    console.log('📋 selectedItems contents:', Array.from(selectedItems.entries()));
+    
+    const container = document.getElementById('selectedItemsList');
+    const countBadge = document.getElementById('selectedItemsCount');
+    const submitCountBadge = document.getElementById('submitItemCount');
+    
+    console.log('🎯 Container found:', !!container);
+    console.log('🎯 Count badge found:', !!countBadge);
+    
+    // Update count badges
+    countBadge.textContent = selectedItems.size;
+    if (submitCountBadge) {
+        submitCountBadge.textContent = selectedItems.size;
+    }
+    console.log('✅ Updated count badges to:', selectedItems.size);
+    
+    if (selectedItems.size === 0) {
+        console.log('📭 No items - showing empty state');
+        // Show empty state
+        container.innerHTML = `
+            <div class="empty-state text-center text-muted py-5">
+                <i class="fas fa-hand-pointer fa-2x mb-3"></i>
+                <p>Drag items from the left to add them to your packing list</p>
+                <p class="small">You can reorder items by dragging them up or down</p>
+            </div>
+        `;
+        return;
+    }
+    
+    console.log('📊 Processing items for display...');
+    // Sort items by priority
+    const sortedItems = Array.from(selectedItems.values()).sort((a, b) => a.priority - b.priority);
+    console.log('🔢 Sorted items:', sortedItems.map(item => `${item.name} (priority: ${item.priority})`));
+    
+    // Performance optimization: Use virtual scrolling for large lists
+    const VIRTUAL_SCROLL_THRESHOLD = 80; // Enable virtual scrolling for 80+ items
+    const useVirtualScrolling = sortedItems.length > VIRTUAL_SCROLL_THRESHOLD;
+    
+    if (useVirtualScrolling) {
+        console.log('🚀 Using virtual scrolling for', sortedItems.length, 'items');
+        renderVirtualScrollList(container, sortedItems);
+    } else {
+        console.log('🏗️ Generating HTML for', sortedItems.length, 'items (standard rendering)');
+        const html = sortedItems.map((item, index) => {
+            console.log(`🔧 Processing item ${index + 1}:`, item.name, 'ID:', item.id, 'Priority:', item.priority);
+            return renderItemHTML(item);
+        }).join('');
+        
+        console.log('📝 Generated HTML length:', html.length);
+        console.log('📝 HTML preview:', html.substring(0, 500));
+        
+        container.innerHTML = html;
+        console.log('✅ Set container innerHTML');
+        console.log('🔍 Container content after update:', container.innerHTML.length, 'characters');
+        console.log('🎯 Container visible?', container.offsetHeight > 0);
+        console.log('🎯 Container display style:', window.getComputedStyle(container).display);
+        console.log('🎯 Container visibility:', window.getComputedStyle(container).visibility);
+    }
+    
+    // Setup drag and drop for reordering within the selected items
+    setupSelectedItemsReordering();
+}
+
+// Helper function to render a single item's HTML
+function renderItemHTML(item) {
+    return `
+        <div class="selected-item card mb-1 virtual-scroll-item" 
+             data-item-id="${item.id}" 
+             data-priority="${item.priority}"
+             draggable="true">
+            <div class="card-body p-1">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-grip-vertical drag-handle me-2 text-muted"></i>
+                            <input type="checkbox" class="form-check-input me-2 packing-list-checkbox" 
+                                   ${item.packed ? 'checked' : ''}
+                                   data-item-id="${item.id}">
+                            <strong class="${item.packed ? 'item-packed' : ''}">${item.name}</strong>
+                            <span class="text-muted ms-2 small">x${item.quantity}</span>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary packing-list-btn-decrease" data-item-id="${item.id}">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary packing-list-btn-increase" data-item-id="${item.id}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger ms-1 packing-list-btn-remove" data-item-id="${item.id}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Virtual scrolling implementation for large lists
+let virtualScrollState = {
+    itemHeight: 70, // Average item height in pixels
+    visibleItems: 8, // Number of items visible in viewport
+    bufferSize: 3, // Extra items to render outside viewport
+    scrollTop: 0,
+    containerHeight: 600
+};
+
+function renderVirtualScrollList(container, items) {
+    console.log('🚀 Virtual scrolling: Rendering', items.length, 'items');
+    
+    const totalItems = items.length;
+    const itemHeight = virtualScrollState.itemHeight;
+    const containerHeight = virtualScrollState.containerHeight;
+    const visibleItems = Math.ceil(containerHeight / itemHeight) + virtualScrollState.bufferSize;
+    
+    // Create virtual scroll structure
+    const scrollTop = container.scrollTop || 0;
+    const startIndex = Math.floor(scrollTop / itemHeight);
+    const endIndex = Math.min(startIndex + visibleItems, totalItems);
+    
+    const topSpacerHeight = startIndex * itemHeight;
+    const bottomSpacerHeight = (totalItems - endIndex) * itemHeight;
+    
+    console.log('📊 Virtual scroll state:', {
+        totalItems,
+        startIndex, 
+        endIndex,
+        topSpacerHeight,
+        bottomSpacerHeight,
+        scrollTop
+    });
+    
+    // Generate HTML for visible items only
+    const visibleItemsHTML = items.slice(startIndex, endIndex).map((item, index) => {
+        console.log(`🔧 Virtual item ${startIndex + index + 1}:`, item.name);
+        return renderItemHTML(item);
+    }).join('');
+    
+    // Build virtual scroll container
+    container.innerHTML = `
+        <div class="virtual-spacer-top" style="height: ${topSpacerHeight}px;"></div>
+        <div class="virtual-items item-viewport">
+            ${visibleItemsHTML}
+        </div>
+        <div class="virtual-spacer-bottom" style="height: ${bottomSpacerHeight}px;"></div>
+    `;
+    
+    console.log('✅ Virtual scroll rendered:', endIndex - startIndex, 'visible items');
+    
+    // Setup virtual scroll listener if not already set
+    setupVirtualScrolling(container, items);
+}
+
+// Setup virtual scrolling event handling
+let virtualScrollListener = null;
+
+function setupVirtualScrolling(container, items) {
+    // Remove previous listener if exists
+    if (virtualScrollListener) {
+        container.removeEventListener('scroll', virtualScrollListener);
+    }
+    
+    // Throttled scroll handler for virtual scrolling
+    let scrollTimeout = null;
+    virtualScrollListener = function() {
+        if (scrollTimeout) clearTimeout(scrollTimeout);
+        
+        scrollTimeout = setTimeout(() => {
+            console.log('📜 Virtual scroll event - updating visible items');
+            renderVirtualScrollList(container, items);
+        }, 16); // ~60fps throttling
+    };
+    
+    container.addEventListener('scroll', virtualScrollListener, { passive: true });
+    console.log('🎯 Virtual scroll listener attached');
+}
+
+// Store event handler references for proper cleanup
+let myPackingListClickHandler = null;
+let myPackingListChangeHandler = null;
+let myPackingListDragStartHandler = null;
+let myPackingListDragEndHandler = null;
+
+// Performance optimization: Event delegation setup flag
+let selectedItemsEventDelegationSetup = false;
+
+function setupSelectedItemsReordering() {
+    const selectedItemsList = document.getElementById('selectedItemsList');
+    
+    // CRITICAL FIX: Remove existing event listeners to prevent duplicate handlers
+    if (selectedItemsEventDelegationSetup && myPackingListClickHandler) {
+        console.log('🧹 Removing existing event listeners to prevent duplicates');
+        selectedItemsList.removeEventListener('click', myPackingListClickHandler);
+        selectedItemsList.removeEventListener('change', myPackingListChangeHandler);
+        selectedItemsList.removeEventListener('dragstart', myPackingListDragStartHandler);
+        selectedItemsList.removeEventListener('dragend', myPackingListDragEndHandler);
+    }
+    
+    console.log('🚀 Setting up event delegation for My Packing List');
+    
+    // Define event handlers as stored references (enables proper removal)
+    myPackingListClickHandler = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const target = e.target.closest('button, input');
+            if (!target) return;
+            
+            const itemId = target.dataset.itemId;
+            if (!itemId) return;
+            
+            console.log('🎯 Button clicked - Item ID:', itemId, 'Button type:', target.className);
+            
+            if (target.classList.contains('packing-list-btn-decrease')) {
+                console.log('🔽 Decrease quantity for item:', itemId);
+                adjustSelectedItemQuantity(itemId, -1);
+            } else if (target.classList.contains('packing-list-btn-increase')) {
+                console.log('🔼 Increase quantity for item:', itemId);
+                adjustSelectedItemQuantity(itemId, 1);
+            } else if (target.classList.contains('packing-list-btn-remove')) {
+                console.log('🗑️ Remove item:', itemId);
+                removeFromMyPackingList(itemId);
+            }
+    };
+    
+    myPackingListChangeHandler = function(e) {
+            if (e.target.classList.contains('packing-list-checkbox')) {
+                const itemId = e.target.dataset.itemId;
+                if (itemId) {
+                    console.log('✅ Toggle packed status for item:', itemId);
+                    toggleSelectedItemPacked(itemId);
+                }
+            }
+    };
+    
+    myPackingListDragStartHandler = function(e) {
+            if (e.target.classList.contains('selected-item')) {
+                e.target.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                console.log('🏁 Drag started for item:', e.target.dataset.itemId);
+            }
+    };
+    
+    myPackingListDragEndHandler = function(e) {
+            if (e.target.classList.contains('selected-item')) {
+                e.target.classList.remove('dragging');
+                updateItemPriorities();
+                console.log('🏁 Drag ended for item:', e.target.dataset.itemId);
+            }
+    };
+    
+    // Add event listeners with stored references
+    selectedItemsList.addEventListener('click', myPackingListClickHandler);
+    selectedItemsList.addEventListener('change', myPackingListChangeHandler);
+    selectedItemsList.addEventListener('dragstart', myPackingListDragStartHandler);
+    selectedItemsList.addEventListener('dragend', myPackingListDragEndHandler);
+    
+    selectedItemsEventDelegationSetup = true;
+    console.log('✅ Event delegation setup complete with proper cleanup support');
+    
+    // Note: dragover functionality is now handled in the unified dragover listener 
+    // in initializeDragAndDrop() function to avoid conflicts
+}
+
+function getDragAfterElement(container, y) {
+    const draggableElements = [...container.querySelectorAll('.selected-item:not(.dragging)')];
+    
+    return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        
+        if (offset < 0 && offset > closest.offset) {
+            return { offset: offset, element: child };
+        } else {
+            return closest;
+        }
+    }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+function updateItemPriorities() {
+    const selectedItemElements = document.querySelectorAll('.selected-item');
+    
+    selectedItemElements.forEach((element, index) => {
+        const itemId = element.dataset.itemId;
+        if (selectedItems.has(itemId)) {
+            selectedItems.get(itemId).priority = index + 1;
+        }
+    });
+    
+    // Update display to reflect new priorities
+    updateMyPackingListDisplay();
+}
+
+function toggleSelectedItemPacked(itemId) {
+    if (selectedItems.has(itemId)) {
+        selectedItems.get(itemId).packed = !selectedItems.get(itemId).packed;
+        updateMyPackingListDisplay();
+    }
+}
+
+function adjustSelectedItemQuantity(itemId, delta) {
+    if (selectedItems.has(itemId)) {
+        const item = selectedItems.get(itemId);
+        item.quantity = Math.max(1, item.quantity + delta);
+        updateMyPackingListDisplay();
+    }
+}
+
+function removeFromMyPackingList(itemId) {
+    selectedItems.delete(itemId);
+    
+    // Show the item again in the left panel (generated items)
+    const sourceItem = document.querySelector(`.draggable-item[data-item-id="${itemId}"]`);
+    if (sourceItem) {
+        sourceItem.style.display = 'block';
+    }
+    
+    updateMyPackingListDisplay();
+}
+
+function selectAllRecommended() {
+    // Find all mandatory and recommended items and add them to the list
+    document.querySelectorAll('.draggable-item[data-item-criticality="mandatory"], .draggable-item[data-item-criticality="important"], .draggable-item[data-item-criticality="recommended"]').forEach(item => {
+        const itemId = item.dataset.itemId;
+        if (!selectedItems.has(itemId)) {
+            addToMyPackingList(item);
+        }
+    });
+}
+
+function clearMyPackingList() {
+    if (selectedItems.size > 0) {
+        if (confirm('Are you sure you want to clear your packing list?')) {
+            // Show all hidden items again in the left panel
+            selectedItems.forEach((item, itemId) => {
+                const sourceItem = document.querySelector(`.draggable-item[data-item-id="${itemId}"]`);
+                if (sourceItem) {
+                    sourceItem.style.display = 'block';
+                }
+            });
+            
+            selectedItems.clear();
+            updateMyPackingListDisplay();
+        }
+    }
+}
+
+function showSuccessMessage(message) {
+    // Remove any existing success messages
+    const existingAlerts = document.querySelectorAll('.submission-success-alert');
+    existingAlerts.forEach(alert => alert.remove());
+    
+    // Create success alert
+    const alertDiv = document.createElement('div');
+    alertDiv.className = 'alert alert-success alert-dismissible fade show mb-4 submission-success-alert';
+    alertDiv.innerHTML = `
+        <i class="fas fa-check-circle me-2"></i>
+        <strong>${message}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    // Insert at the top of the page
+    const cardBody = document.querySelector('.card-body');
+    cardBody.insertBefore(alertDiv, cardBody.firstChild);
+    
+    // Auto-dismiss after 5 seconds
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+
+function resetChecklistForm() {
+    // Reset the submit button
+    const submitBtn = document.getElementById('submitChecklistBtn');
+    if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Submit My Packing List <span id="submitItemCount" class="badge bg-light text-success ms-2">0</span>';
+    }
+    
+    // Hide the results container
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (resultsContainer) {
+        resultsContainer.style.display = 'none';
+    }
+    
+    // CRITICAL FIX: Reset and re-establish event delegation to prevent button issues
+    console.log('🔄 Resetting drag-and-drop event delegation after submission');
+    selectedItemsEventDelegationSetup = false;
+    
+    // ALWAYS re-setup event delegation (regardless of current items) 
+    // This ensures buttons work for subsequently generated checklists
+    console.log('🔧 Re-initializing event delegation for future checklist interactions');
+    setupSelectedItemsReordering();
+    
+    // Force refresh draggable attributes for any existing items
+    const items = document.querySelectorAll('.selected-item');
+    if (items.length > 0) {
+        console.log('🔧 Refreshing draggable attributes for', items.length, 'existing items');
+        items.forEach(item => {
+            if (!item.draggable) {
+                item.draggable = true;
+                item.setAttribute('draggable', 'true');
+                console.log('🔧 Fixed draggable attribute for:', item.dataset.itemId);
+            }
+        });
+    }
+    
+    console.log('✅ Event delegation reset complete - buttons will work for future checklists');
+}
+
+// P₀ (initial submission) persistence functionality
+function getStoredP0(username) {
+    const key = `packingAppP0_${username || 'default'}`;
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : null;
+}
+
+function storeP0(p0Items, username) {
+    const key = `packingAppP0_${username || 'default'}`;
+    const p0Data = {
+        items: p0Items,
+        timestamp: Date.now(),
+        version: '1.0'
+    };
+    localStorage.setItem(key, JSON.stringify(p0Data));
+    console.log(`P₀ stored for user ${username || 'default'}:`, p0Items);
+}
+
+function hasStoredP0(username) {
+    return getStoredP0(username) !== null;
+}
+
+function hideEmptyState() {
+    const emptyState = document.querySelector('.empty-state');
+    if (emptyState) {
+        emptyState.style.display = 'none';
+    }
+}
+
+// Progress saving functionality
+function saveProgressToServer() {
+    const selectedItemsArray = Array.from(selectedItems.values()).map(item => ({
+        item_id: item.id,
+        name: item.name,
+        category: item.category,
+        criticality: item.criticality,
+        quantity: item.quantity,
+        priority: item.priority,
+        packed: item.packed,
+        reasons: item.reasons
+    }));
+
+    fetch('/packing_checklist/save-progress/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            selected_items: selectedItemsArray
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            console.log('Progress saved successfully');
+        }
+    })
+    .catch(error => {
+        console.error('Failed to save progress:', error);
+    });
+}
+
+// Auto-save progress every 30 seconds
+setInterval(() => {
+    if (selectedItems.size > 0) {
+        saveProgressToServer();
+    }
+}, 30000);
+
+// Save progress when items are modified
+function saveProgressAfterChange() {
+    setTimeout(saveProgressToServer, 1000); // Debounce saves
+}
+
+// Restore saved form data
+function restoreSavedFormData() {
+    const savedData = {% if saved_form_data %}{{ saved_form_data|safe }}{% else %}null{% endif %};
+    if (savedData && Object.keys(savedData).length > 0) {
+        console.log('Restoring saved form data:', savedData);
+        
+        // Restore form field values
+        Object.keys(savedData).forEach(fieldName => {
+            const value = savedData[fieldName];
+            const field = document.querySelector(`[name="${fieldName}"]`);
+            
+            if (field) {
+                if (field.type === 'checkbox') {
+                    // Handle checkbox arrays (activities, special_needs, luggage_types)
+                    if (Array.isArray(value)) {
+                        value.forEach(v => {
+                            const checkbox = document.querySelector(`[name="${fieldName}"][value="${v}"]`);
+                            if (checkbox) checkbox.checked = true;
+                        });
+                    }
+                } else if (field.type === 'radio') {
+                    const radio = document.querySelector(`[name="${fieldName}"][value="${value}"]`);
+                    if (radio) radio.checked = true;
+                } else {
+                    field.value = value;
+                }
+            }
+        });
+    }
+}
+
+// Restore saved selected items (for Stage 2)
+function restoreSavedSelectedItems() {
+    console.log('🔧 restoreSavedSelectedItems() called');
+    try {
+        const savedItems = {% if saved_selected_items %}{{ saved_selected_items|safe }}{% else %}null{% endif %};
+        const stage1Seed = {% if stage1_seed_data %}{{ stage1_seed_data|safe }}{% else %}null{% endif %};
+        
+        console.log('🔧 savedItems:', savedItems);
+        console.log('🔧 stage1Seed:', stage1Seed);
+        console.log('🔧 is_stage1:', {{ stage_info.is_stage1|yesno:"true,false" }});
+        
+        // For Stage 1, restore any saved progress
+        if ({{ stage_info.is_stage1|yesno:"true,false" }} && savedItems && savedItems.length > 0) {
+            console.log('🔧 Restoring Stage 1 progress:', savedItems);
+            if (typeof restoreItemsToSelectedList === 'function') {
+                restoreItemsToSelectedList(savedItems);
+            } else {
+                console.warn('⚠️ restoreItemsToSelectedList function not found');
+            }
+        }
+        // For Stage 2, pre-populate with Stage 1 seed data (intersection only)
+        else if (!{{ stage_info.is_stage1|yesno:"true,false" }} && stage1Seed && stage1Seed.selected_items) {
+            console.log('🔧 Stage 2 detected - will use intersection logic instead of direct restoration');
+            // Don't use restoreItemsToSelectedList here - let the intersection logic in displayResults handle it
+            // This prevents adding all P0 items before intersection filtering
+        }
+        console.log('🔧 restoreSavedSelectedItems() completed successfully');
+    } catch (error) {
+        console.error('❌ Error in restoreSavedSelectedItems():', error);
+        // Don't let this break the initialization
+    }
+}
+
+function restoreItemsToSelectedList(items) {
+    items.forEach(item => {
+        selectedItems.set(item.item_id || item.id, {
+            id: item.item_id || item.id,
+            name: item.name,
+            category: item.category,
+            criticality: item.criticality,
+            quantity: item.quantity,
+            priority: item.priority,
+            packed: item.packed || false,
+            reasons: item.reasons
+        });
+    });
+    
+    updateMyPackingListDisplay();
+}
+
+// Username persistence functionality (simplified for authenticated users)
+function setupUsernamePeristence() {
+    // Username is now handled by authentication system
+    console.log('User authenticated as: {{ user.username }}');
+}
+
+// Instructions Modal functionality
+function checkInstructionsConsent() {
+    const hasSeenInstructions = localStorage.getItem('packingapp_instructions_seen');
+    const currentUsername = document.getElementById('username')?.value || '{{ user.username }}' || 'default';
+    const userConsentKey = `packingapp_consent_${currentUsername}`;
+    const hasUserConsented = localStorage.getItem(userConsentKey);
+    
+    console.log('🔍 Checking instructions consent...');
+    console.log(`   Global instructions seen: ${!!hasSeenInstructions}`);
+    console.log(`   User consent for ${currentUsername}: ${hasUserConsented}`);
+    
+    // Show instructions if user hasn't given consent yet
+    if (!hasUserConsented) {
+        console.log('📋 Showing instructions modal for first-time user');
+        const instructionsModal = new bootstrap.Modal(document.getElementById('instructionsModal'), {
+            backdrop: 'static',
+            keyboard: false
+        });
+        instructionsModal.show();
+        return false;
+    }
+    return true;
+}
+
+function setupInstructionsModal() {
+    console.log('🚀 Setting up instructions modal...');
+    
+    // Handle consent radio button changes
+    $('input[name="consent"]').on('change', function() {
+        const selectedValue = $('input[name="consent"]:checked').val();
+        const continueBtn = $('#continueBtn');
+        const errorDiv = $('#consentError');
+        
+        if (selectedValue) {
+            continueBtn.prop('disabled', false);
+            errorDiv.addClass('d-none');
+            
+            if (selectedValue === 'agree') {
+                continueBtn.removeClass('btn-secondary').addClass('btn-primary');
+                continueBtn.html('<i class="fas fa-arrow-right me-1"></i>Continue to Checklist Tool');
+            } else {
+                continueBtn.removeClass('btn-primary').addClass('btn-secondary');
+                continueBtn.html('<i class="fas fa-times me-1"></i>Exit Task');
+            }
+        }
+    });
+    
+    // Handle continue button click
+    $('#continueBtn').on('click', function() {
+        const selectedValue = $('input[name="consent"]:checked').val();
+        const errorDiv = $('#consentError');
+        
+        if (!selectedValue) {
+            errorDiv.removeClass('d-none');
+            return;
+        }
+        
+        const currentUsername = document.getElementById('username')?.value || '{{ user.username }}' || 'default';
+        const userConsentKey = `packingapp_consent_${currentUsername}`;
+        
+        if (selectedValue === 'agree') {
+            // Store consent
+            localStorage.setItem(userConsentKey, 'agreed');
+            localStorage.setItem('packingapp_instructions_seen', 'true');
+            console.log('✅ User agreed to participate - consent stored');
+            
+            // Close modal
+            const instructionsModal = bootstrap.Modal.getInstance(document.getElementById('instructionsModal'));
+            instructionsModal.hide();
+            
+            // Enable the form
+            $('#packingForm input, #packingForm select, #packingForm textarea, #packingForm button').prop('disabled', false);
+            
+        } else {
+            // Store decline and redirect away or show message
+            localStorage.setItem(userConsentKey, 'declined');
+            console.log('❌ User declined to participate');
+            
+            // You could redirect to another page or show a message
+            alert('Thank you for your time. You have chosen not to participate in this task.');
+            // window.location.href = '/'; // Redirect to homepage if desired
+        }
+    });
+}
+
+// Initialize modal functionality when page loads
+$(document).ready(function() {
+    console.log('🚀 Document ready - initializing...');
+    
+    try {
+        console.log('🚀 Step 1: setupItemSearchModal');
+        setupItemSearchModal();
+        
+        console.log('🚀 Step 2: setupAutocomplete');
+        setupAutocomplete();
+        
+        console.log('🚀 Step 3: setupUsernamePeristence');
+        setupUsernamePeristence();
+        
+        // Restore saved form data and selected items
+        console.log('🚀 Step 4: restoreSavedFormData');
+        restoreSavedFormData();
+        
+        console.log('🚀 Step 5: restoreSavedSelectedItems');
+        restoreSavedSelectedItems();
+        
+        console.log('🚀 Step 6: setupInstructionsModal');
+        setupInstructionsModal();
+        
+        console.log('🚀 Step 7: checkInstructionsConsent');
+        const hasConsent = checkInstructionsConsent();
+        
+        // Disable form initially if user hasn't given consent
+        if (!hasConsent) {
+            console.log('⏸️  Disabling form until user gives consent');
+            $('#packingForm input, #packingForm select, #packingForm textarea, #packingForm button').prop('disabled', true);
+        }
+    
+    // Hook into drag-drop functions to save progress
+    const originalAddToMyPackingList = addToMyPackingList;
+    addToMyPackingList = function(...args) {
+        originalAddToMyPackingList.apply(this, args);
+        saveProgressAfterChange();
+    };
+    
+    const originalRemoveFromMyPackingList = removeFromMyPackingList;
+    removeFromMyPackingList = function(...args) {
+        originalRemoveFromMyPackingList.apply(this, args);
+        saveProgressAfterChange();
+    };
+    
+    /* COMMENTED OUT - Show submission states (stats)
+    // Check for submission success message
+    const submissionSuccess = sessionStorage.getItem('submissionSuccess');
+    if (submissionSuccess) {
+        const successData = JSON.parse(submissionSuccess);
+        // Clear the session storage
+        sessionStorage.removeItem('submissionSuccess');
+        
+        // Show success message with stats
+        const stats = successData.stats;
+        const statsText = `📊 Submission Stats: Total items: ${stats.total_items} • Items added: ${stats.items_added} • Items removed: ${stats.items_removed} • Items modified: ${stats.items_modified} • Items packed: ${stats.items_packed}`;
+        
+        // Create a nice success alert
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show mb-4';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>
+            <strong>${successData.message}</strong>
+            <br><small class="text-muted">${statsText}</small>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        // Insert the alert at the top of the form
+        const cardBody = document.querySelector('.card-body');
+        cardBody.insertBefore(alertDiv, cardBody.firstChild);
+    }
+    */
+        
+        // Generate random inputs on page load (only if no meaningful saved data)
+        console.log('🚀 Step 6: Check for random inputs');
+        const savedFormData = {% if saved_form_data %}{{ saved_form_data|safe }}{% else %}null{% endif %};
+        const hasSavedInputs = savedFormData && Object.keys(savedFormData).length > 2; // More than just username + csrf
+        if (!hasSavedInputs) {
+            console.log('🚀 Step 7: Generating random inputs');
+            generateRandomInputs();
+        }
+        
+        console.log('🚀 Step 8: Attaching form submit handler');
+        $('#packingForm').on('submit', function(e) {
+            console.log('📝 Form submit event triggered');
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('📝 Default prevented, calling generateChecklist()');
+            generateChecklist();
+            return false;
+        });
+        
+        console.log('✅ Document ready initialization completed successfully');
+        
+    } catch (error) {
+        console.error('❌ Error during document ready initialization:', error);
+        // Still try to attach form handler as fallback
+        try {
+            $('#packingForm').on('submit', function(e) {
+                console.log('📝 Fallback form submit handler triggered');
+                e.preventDefault();
+                e.stopPropagation();
+                generateChecklist();
+                return false;
+            });
+            console.log('✅ Fallback form handler attached');
+        } catch (fallbackError) {
+            console.error('❌ Even fallback form handler failed:', fallbackError);
+        }
+    }
+});
+
+// User feedback count functions
+function loadUserFeedbackCount(username) {
+    if (!username || username.trim().length === 0) {
+        hideFeedbackBadge();
+        return;
+    }
+    
+    console.log('📊 Loading feedback count for username:', username);
+    
+    fetch(`/packing_checklist/user-feedback-count/?username=${encodeURIComponent(username)}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log('📊 Feedback count response:', data);
+            
+            const badge = document.getElementById('userFeedbackBadge');
+            const countSpan = document.getElementById('feedbackCount');
+            
+            if (badge && countSpan) {
+                countSpan.textContent = data.count || 0;
+                
+                if (data.count > 0) {
+                    badge.style.display = 'flex';
+                } else {
+                    // Still show badge but with 0 count for transparency
+                    badge.style.display = 'flex';
+                }
+            }
+        })
+        .catch(error => {
+            console.error('❌ Error loading feedback count:', error);
+            hideFeedbackBadge();
+        });
+}
+
+function hideFeedbackBadge() {
+    const badge = document.getElementById('userFeedbackBadge');
+    if (badge) {
+        badge.style.display = 'none';
+    }
+}
+</script>
+
+<style>
+.item-packed {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Auto-filled form inputs styling */
+.auto-filled {
+    background-color: #f8f9fa !important;
+    border-left: 3px solid #28a745;
+}
+
+.manual-input {
+    border-left: 3px solid #007bff;
+}
+
+/* Enhanced checkbox styling for auto-filled checkboxes */
+.form-check-input.auto-filled:checked {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important;
+}
+
+.form-check-input.auto-filled:checked + .form-check-label {
+    font-weight: 600;
+    color: #28a745;
+}
+
+.form-check.auto-filled-container {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    border-left: 3px solid #28a745;
+}
+
+/* Make all checkbox tick marks more visible */
+.form-check-input:checked {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+.form-check-input:checked[type=checkbox] {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") !important;
+    background-size: 80% !important;
+}
+
+/* Confidence bar removed for compact view */
+
+.search-result-item:hover {
+    background-color: #f8f9fa;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.item-custom {
+    border-left: 4px solid #17a2b8;
+}
+
+.item-mandatory {
+    border-left: 4px solid #dc3545;
+}
+
+.item-important {
+    border-left: 4px solid #ffc107;
+}
+
+.item-recommended {
+    border-left: 4px solid #17a2b8;
+}
+
+.item-optional {
+    border-left: 4px solid #6c757d;
+}
+
+/* Trip Details Styling */
+.trip-details-card {
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.trip-detail-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.trip-detail-item:last-child {
+    border-bottom: none;
+}
+
+.trip-detail-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.trip-detail-label i {
+    width: 20px;
+    color: #6c757d;
+}
+
+.trip-detail-value {
+    font-size: 0.95rem;
+    color: #212529;
+    margin-left: 32px;
+    word-break: break-word;
+}
+
+.sticky-top {
+    position: sticky;
+    z-index: 10;
+}
+
+/* Drag and Drop Styles */
+.draggable-item {
+    cursor: move;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.draggable-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.draggable-item.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.drag-handle {
+    cursor: grab;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* My Packing List Styles */
+.my-packing-list-card {
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.selected-items-container {
+    min-height: 300px;
+    max-height: 600px;
+    overflow-y: auto;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+/* Virtual scrolling container styles */
+.virtual-container {
+    position: relative;
+    overflow-y: auto;
+    max-height: 600px;
+}
+
+.virtual-spacer-top {
+    height: 0px;
+    pointer-events: none;
+}
+
+.virtual-spacer-bottom {
+    height: 0px;
+    pointer-events: none;
+}
+
+.virtual-items {
+    position: relative;
+    z-index: 1;
+}
+
+.virtual-scroll-item {
+    min-height: 70px; /* Consistent item height for virtual scrolling */
+}
+
+/* Performance optimization styles */
+.item-viewport {
+    transform: translateZ(0); /* Enable hardware acceleration */
+    will-change: transform;
+}
+
+.drop-zone-active {
+    background-color: #e8f5e8 !important;
+    border: 2px dashed #28a745 !important;
+    border-radius: 8px;
+}
+
+.selected-item {
+    border-left: 4px solid #28a745;
+    transition: transform 0.2s ease;
+}
+
+.selected-item:hover {
+    transform: translateX(5px);
+}
+
+.selected-item.dragging {
+    opacity: 0.7;
+    transform: scale(0.98);
+    z-index: 1000;
+}
+
+.empty-state {
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Badge styles for criticality */
+.badge-mandatory {
+    background-color: #dc3545 !important;
+    color: white;
+}
+
+.badge-important {
+    background-color: #ffc107 !important;
+    color: #212529;
+}
+
+.badge-recommended {
+    background-color: #17a2b8 !important;
+    color: white;
+}
+
+.badge-optional {
+    background-color: #6c757d !important;
+    color: white;
+}
+
+/* Visual feedback for drag sources */
+.draggable-item[data-item-criticality="mandatory"] {
+    border-left-color: #dc3545;
+}
+
+.draggable-item[data-item-criticality="important"] {
+    border-left-color: #ffc107;
+}
+
+.draggable-item[data-item-criticality="recommended"] {
+    border-left-color: #17a2b8;
+}
+
+.draggable-item[data-item-criticality="optional"] {
+    border-left-color: #6c757d;
+}
+
+/* Autocomplete Styles */
+.autocomplete-wrapper {
+    position: relative;
+}
+
+.autocomplete-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    background: white;
+    border: 1px solid #ced4da;
+    border-top: none;
+    border-radius: 0 0 0.25rem 0.25rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.autocomplete-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f8f9fa;
+    transition: background-color 0.15s ease;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.active {
+    background-color: #e9ecef;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item-main {
+    font-weight: 500;
+    color: #212529;
+    margin-bottom: 2px;
+}
+
+.autocomplete-item-sub {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Focus states for autocomplete */
+.form-control:focus + .autocomplete-dropdown {
+    border-color: #80bdff;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .col-lg-3, .col-lg-6 {
+        margin-bottom: 20px;
+    }
+    
+    .my-packing-list-card {
+        position: static !important;
+    }
+    
+    .selected-items-container {
+        max-height: 400px;
+    }
+    
+    .autocomplete-dropdown {
+        max-height: 250px;
+    }
+    
+    .autocomplete-item {
+        padding: 10px 12px;
+    }
+}
+</style>
+{% endblock %}

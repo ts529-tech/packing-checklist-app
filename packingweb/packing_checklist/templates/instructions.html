@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Instructions - Checklist Labeling Task{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Instructions for the Checklist Labeling Task
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <p class="lead">Welcome to the checklist labeling tool. In this task, you will create travel scenarios and edit a system-generated packing checklist so it reflects what is most important for that scenario.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4><i class="fas fa-tasks me-2"></i>Task Overview</h4>
+                    <p>You will complete <strong>20 scenarios</strong> by choosing different combinations of user inputs (e.g., trip type, luggage type, special needs, activities, etc.). For each scenario:</p>
+                    <ol>
+                        <li>Select an input combination of your choice.</li>
+                        <li>Click "Generate Packing Checklist." A checklist will appear in the Left Box.</li>
+                        <li>Move items from the Left Box to the Right Box.</li>
+                        <li>Order items in the Right Box by importance (most important at the top).</li>
+                        <li>If an item is not important for that scenario, leave it in the Left Box or delete it.</li>
+                        <li>If something is missing, you may add an item (either by creating a custom item or selecting from the inventory).</li>
+                        <li>You can also increase or decrease the quantity of the items.</li>
+                    </ol>
+                </div>
+
+                <div class="mb-4">
+                    <h4><i class="fas fa-layer-group me-2"></i>Two Stages</h4>
+                    <p>Because many items repeat across scenarios, the task has two stages:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="fas fa-seed me-2"></i>Stage 1 — Seed Ordering (1 scenario)
+                                    </h5>
+                                    <ul class="card-text">
+                                        <li>Create one scenario where you travel from an US city to outside of the US (any destination of your choice).</li>
+                                        <li>Generate the checklist and carefully move and rank items in the Right Box.</li>
+                                        <li><strong>Take time on this stage</strong>—your ordering will be used as a starting point for later scenarios.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title text-success">
+                                        <i class="fas fa-redo-alt me-2"></i>Stage 2 — Scenario Rounds (19 scenarios)
+                                    </h5>
+                                    <ul class="card-text">
+                                        <li>For each new scenario, items shared with Stage 1 will already appear in the Right Box.</li>
+                                        <li>Focus on the remaining items in the Left Box and move/reorder/add/delete items as needed for that scenario.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4><i class="fas fa-shield-alt me-2"></i>Consent</h4>
+                    <p>Participation is voluntary. You may stop at any time without penalty. Your responses will be used for research and/or product improvement. We will store your labeling actions (e.g., selected inputs, item moves, deletions, additions, and ranking order). Do not include personal or sensitive information in any custom items you create.</p>
+                </div>
+
+                <div class="card border-warning">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Please choose one:
+                        </h5>
+                        <form id="consentForm" method="post">
+                            {% csrf_token %}
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="consent" id="consentAgree" value="agree" required>
+                                <label class="form-check-label fw-bold text-success" for="consentAgree">
+                                    <i class="fas fa-check-circle me-2"></i>I have read the instructions and I agree to participate in this voluntary task.
+                                </label>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="radio" name="consent" id="consentDecline" value="decline" required>
+                                <label class="form-check-label fw-bold text-danger" for="consentDecline">
+                                    <i class="fas fa-times-circle me-2"></i>I do not want to participate.
+                                </label>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('consentForm').addEventListener('submit', function(e) {
+    const consent = document.querySelector('input[name="consent"]:checked');
+    if (consent && consent.value === 'decline') {
+        e.preventDefault();
+        alert('Thank you for your time. You may close this window.');
+        return;
+    }
+});
+</script>
+{% endblock %}

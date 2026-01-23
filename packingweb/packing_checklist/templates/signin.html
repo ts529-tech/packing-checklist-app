@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In - Checklist Labeling Task{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    Welcome to the Checklist Labeling Task
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>New users:</strong> Enter a username to begin the task. You'll see the instructions first.<br>
+                        <strong>Returning users:</strong> Enter your existing username to continue where you left off.
+                    </div>
+                </div>
+
+                {% if error_message %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i>{{ error_message }}
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="username" class="form-label fw-bold">
+                            <i class="fas fa-user me-2"></i>Username
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="username" name="username" 
+                               placeholder="Enter your username" required
+                               value="{{ request.POST.username|default:'' }}">
+                        <div class="form-text">
+                            Choose a username you'll remember. This will track your progress through all 20 scenarios.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" name="action" value="signin" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>Continue
+                        </button>
+                    </div>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Your progress will be saved automatically. You can return anytime to continue.
+                    </small>
+                </div>
+
+                {% if existing_users %}
+                <div class="mt-4">
+                    <h6 class="text-muted">Recent users (click to continue):</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for user in existing_users %}
+                        <form method="post" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="username" value="{{ user.username }}">
+                            <button type="submit" name="action" value="signin" class="btn btn-outline-secondary btn-sm">
+                                {{ user.username }}
+                                <small class="text-muted">({{ user.current_scenario_count }}/20)</small>
+                            </button>
+                        </form>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

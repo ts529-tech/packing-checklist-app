@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+
+{% block title %}Rate Packing Checklist{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-star me-2"></i>
+                    Rate Your Packing Checklist
+                </h3>
+            </div>
+            <div class="card-body">
+                <!-- Checklist Summary -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <h5>Generated Checklist Summary</h5>
+                        <p class="text-muted">
+                            <strong>Algorithm:</strong> {{ checklist.algorithm }}<br>
+                            <strong>Items:</strong> {{ checklist.items|length }}<br>
+                            <strong>Tasks:</strong> {{ checklist.tasks|length }}<br>
+                            <strong>Generated:</strong> {{ checklist.generation_time }}
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-end">
+                            <h6>Rule Activations: {{ checklist.rule_activations|length }}</h6>
+                            <h6>Facts Derived: {{ checklist.facts_derived }}</h6>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rating Form -->
+                <form id="ratingForm">
+                    <input type="hidden" name="checklist_id" value="{{ checklist_id }}">
+                    
+                    <!-- Overall Rating -->
+                    <div class="mb-4">
+                        <label class="form-label h5">Overall Rating</label>
+                        <p class="text-muted">How would you rate this packing checklist overall?</p>
+                        <div class="rating-group" data-rating="overall_rating">
+                            {% for i in "12345678910" %}
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="overall_rating" 
+                                       id="overall_{{ forloop.counter }}" value="{{ forloop.counter }}" required>
+                                <label class="form-check-label" for="overall_{{ forloop.counter }}">
+                                    {{ forloop.counter }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Completeness Rating -->
+                    <div class="mb-4">
+                        <label class="form-label h5">Completeness Rating</label>
+                        <p class="text-muted">Did the checklist include all the important items you would need?</p>
+                        <div class="rating-group" data-rating="completeness_rating">
+                            {% for i in "12345678910" %}
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="completeness_rating" 
+                                       id="completeness_{{ forloop.counter }}" value="{{ forloop.counter }}" required>
+                                <label class="form-check-label" for="completeness_{{ forloop.counter }}">
+                                    {{ forloop.counter }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Relevance Rating -->
+                    <div class="mb-4">
+                        <label class="form-label h5">Relevance Rating</label>
+                        <p class="text-muted">How relevant were the suggestions for your specific trip?</p>
+                        <div class="rating-group" data-rating="relevance_rating">
+                            {% for i in "12345678910" %}
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="relevance_rating" 
+                                       id="relevance_{{ forloop.counter }}" value="{{ forloop.counter }}" required>
+                                <label class="form-check-label" for="relevance_{{ forloop.counter }}">
+                                    {{ forloop.counter }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Practicality Rating -->
+                    <div class="mb-4">
+                        <label class="form-label h5">Practicality Rating</label>
+                        <p class="text-muted">How practical and realistic were the suggestions and quantities?</p>
+                        <div class="rating-group" data-rating="practicality_rating">
+                            {% for i in "12345678910" %}
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="practicality_rating" 
+                                       id="practicality_{{ forloop.counter }}" value="{{ forloop.counter }}" required>
+                                <label class="form-check-label" for="practicality_{{ forloop.counter }}">
+                                    {{ forloop.counter }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Usage Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="items_added_count" class="form-label">Items Added</label>
+                                <input type="number" class="form-control" id="items_added_count" 
+                                       name="items_added_count" value="0" min="0">
+                                <small class="text-muted">How many items did you add?</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="items_removed_count" class="form-label">Items Removed</label>
+                                <input type="number" class="form-control" id="items_removed_count" 
+                                       name="items_removed_count" value="0" min="0">
+                                <small class="text-muted">How many items did you remove?</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="items_modified_count" class="form-label">Items Modified</label>
+                                <input type="number" class="form-control" id="items_modified_count" 
+                                       name="items_modified_count" value="0" min="0">
+                                <small class="text-muted">How many quantities did you adjust?</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="mb-4">
+                        <label for="user_comments" class="form-label h5">Additional Comments</label>
+                        <textarea class="form-control" id="user_comments" name="user_comments" rows="4"
+                                  placeholder="Please share any feedback about what was missing, what was unnecessary, or other suggestions..."></textarea>
+                    </div>
+
+                    <!-- User ID -->
+                    <div class="mb-4">
+                        <label for="user_id" class="form-label">User ID (Optional)</label>
+                        <input type="text" class="form-control" id="user_id" name="user_id" 
+                               placeholder="Same ID used for generation (for tracking)">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Submit Rating
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="alert alert-success mt-3" style="display: none;">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Thank you for your feedback! Your rating has been submitted successfully.
+                    <div class="mt-2">
+                        <a href="/packing_checklist/generate/" class="btn btn-sm btn-success">
+                            Generate Another Checklist
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.rating-group .form-check-inline {
+    margin-right: 15px;
+}
+
+.rating-group .form-check-input:checked + .form-check-label {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+.rating-group {
+    border-left: 3px solid #e9ecef;
+    padding-left: 15px;
+    margin-left: 10px;
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    // Load modification counts from session storage
+    loadModificationCounts();
+    
+    $('#ratingForm').on('submit', function(e) {
+        e.preventDefault();
+        submitRating();
+    });
+
+    // Add visual feedback for rating selection
+    $('.rating-group input[type="radio"]').on('change', function() {
+        const group = $(this).closest('.rating-group');
+        const value = parseInt($(this).val());
+        
+        // Color code the border based on rating
+        if (value <= 3) {
+            group.css('border-left-color', '#dc3545'); // Red
+        } else if (value <= 6) {
+            group.css('border-left-color', '#ffc107'); // Yellow
+        } else {
+            group.css('border-left-color', '#28a745'); // Green
+        }
+    });
+});
+
+function loadModificationCounts() {
+    const modificationCounts = sessionStorage.getItem('modificationCounts');
+    if (modificationCounts) {
+        try {
+            const counts = JSON.parse(modificationCounts);
+            $('#items_added_count').val(counts.added || 0);
+            $('#items_removed_count').val(counts.removed || 0);
+            $('#items_modified_count').val(counts.modified || 0);
+            
+            // Show a summary if any modifications were made
+            if (counts.added > 0 || counts.removed > 0 || counts.modified > 0) {
+                showModificationSummary(counts);
+            }
+            
+            // Clear from session storage
+            sessionStorage.removeItem('modificationCounts');
+        } catch (e) {
+            console.warn('Failed to parse modification counts:', e);
+        }
+    }
+}
+
+function showModificationSummary(counts) {
+    const summary = $(`
+        <div class="alert alert-info">
+            <h6><i class="fas fa-edit me-2"></i>Your Modifications Detected</h6>
+            <p class="mb-0">
+                We've automatically detected your checklist modifications:
+                <strong>${counts.added}</strong> items added,
+                <strong>${counts.removed}</strong> items removed,
+                <strong>${counts.modified}</strong> quantities modified.
+            </p>
+        </div>
+    `);
+    
+    $('.card-body').prepend(summary);
+}
+
+function submitRating() {
+    const formData = new FormData(document.getElementById('ratingForm'));
+    
+    const data = {
+        checklist_id: formData.get('checklist_id'),
+        overall_rating: parseInt(formData.get('overall_rating')),
+        completeness_rating: parseInt(formData.get('completeness_rating')),
+        relevance_rating: parseInt(formData.get('relevance_rating')),
+        practicality_rating: parseInt(formData.get('practicality_rating')),
+        items_added_count: parseInt(formData.get('items_added_count')),
+        items_removed_count: parseInt(formData.get('items_removed_count')),
+        items_modified_count: parseInt(formData.get('items_modified_count')),
+        user_comments: formData.get('user_comments') || '',
+        user_id: formData.get('user_id') || null
+    };
+
+    // Show loading
+    const submitBtn = $('button[type="submit"]');
+    const originalText = submitBtn.html();
+    submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Submitting...').prop('disabled', true);
+
+    $.ajax({
+        url: '/packing_checklist/rate/',
+        method: 'POST',
+        data: JSON.stringify(data),
+        contentType: 'application/json',
+        success: function(response) {
+            if (response.success) {
+                $('#ratingForm').hide();
+                $('#successMessage').show();
+                
+                // Scroll to success message
+                $('html, body').animate({
+                    scrollTop: $('#successMessage').offset().top
+                }, 500);
+            } else {
+                alert('Error: ' + response.message);
+            }
+        },
+        error: function(xhr) {
+            const error = xhr.responseJSON || {};
+            alert('Submission failed: ' + (error.message || 'Unknown error'));
+            
+            // Show validation errors if any
+            if (xhr.status === 400 && error.errors) {
+                let errorMsg = 'Please fix the following:\n';
+                for (const [field, messages] of Object.entries(error.errors)) {
+                    errorMsg += `• ${field}: ${messages.join(', ')}\n`;
+                }
+                alert(errorMsg);
+            }
+        },
+        complete: function() {
+            submitBtn.html(originalText).prop('disabled', false);
+        }
+    });
+}
+</script>
+{% endblock %}

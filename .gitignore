@@ -83,13 +83,14 @@ coverage.xml
 *.jpg
 *.jpeg
 *.gif
-*.html
+# Only ignore temporary/test HTML files, not template files
 current_page.html
 debug_*.html
 initial_page.html
 production_page.html
 post_response.html
 browser_test_screenshot.png
+packingweb/debug_page.html
 
 # Jupyter Notebook
 .ipynb_checkpoints
